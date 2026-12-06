@@ -1,8 +1,12 @@
 User-agent: *
 Allow: /
+Disallow: /google-adsense.html
+Disallow: /carbon-ad.html
 
 # Google AdSense crawler
 User-agent: Mediapartners-Google
 Allow: /
+Disallow: /google-adsense.html
+Disallow: /carbon-ad.html
 
 Sitemap: https://www.refboard.org/sitemap.xml
