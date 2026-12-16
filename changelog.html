@@ -1,251 +1,120 @@
-<!DOCTYPE html>
-<html lang="en">
-
+<!doctype html>
+<html lang="ko">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="RefBoard Changelog - Version history and updates for the reference board tool">
-    <meta name="keywords" content="RefBoard updates, changelog, version history, new features">
-    <title>Changelog - RefBoard | Version History & Updates</title>
-    <link rel="stylesheet" href="style.css">
-    <style>
-        .changelog-container {
-            max-width: 900px;
-            margin: 80px auto 40px;
-            padding: 0 20px;
-        }
-
-        .version-block {
-            background: rgba(255, 255, 255, 0.05);
-            border-left: 4px solid #3b82f6;
-            padding: 30px;
-            margin-bottom: 30px;
-            border-radius: 12px;
-        }
-
-        .version-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 20px;
-        }
-
-        .version-number {
-            font-size: 1.8em;
-            font-weight: 700;
-            color: #3b82f6;
-        }
-
-        .version-date {
-            color: #9ca3af;
-            font-size: 0.9em;
-        }
-
-        .change-category {
-            margin: 20px 0;
-        }
-
-        .category-title {
-            color: #60a5fa;
-            font-weight: 600;
-            font-size: 1.1em;
-            margin-bottom: 10px;
-        }
-
-        .change-list {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-        }
-
-        .change-list li {
-            padding-left: 25px;
-            margin-bottom: 8px;
-            color: #d1d5db;
-            position: relative;
-        }
-
-        .change-list li:before {
-            content: "•";
-            position: absolute;
-            left: 8px;
-            color: #60a5fa;
-            font-weight: bold;
-        }
-
-        .badge {
-            display: inline-block;
-            padding: 4px 12px;
-            border-radius: 12px;
-            font-size: 0.8em;
-            font-weight: 600;
-            margin-left: 10px;
-        }
-
-        .badge-new {
-            background: rgba(34, 197, 94, 0.2);
-            color: #4ade80;
-        }
-
-        .badge-fix {
-            background: rgba(239, 68, 68, 0.2);
-            color: #f87171;
-        }
-
-        .badge-improve {
-            background: rgba(59, 130, 246, 0.2);
-            color: #60a5fa;
-        }
-    </style>
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3835772846253175" crossorigin="anonymous"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>업데이트 기록 (Changelog) — amtool · refboard.org</title>
+  <meta name="description" content="amtool 크리에이티브 워크스페이스 출시, 보드 위치 링크 랜딩(/go/), 문서 개편 및 이전 RefBoard 릴리즈 히스토리를 확인하세요.">
+  <link rel="canonical" href="https://www.refboard.org/changelog.html">
+  <link rel="icon" href="/media/app-icon.png">
+  <link rel="stylesheet" href="/am-site.css">
+  <link rel="stylesheet" href="/am-docs.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3835772846253175" crossorigin="anonymous"></script>
 </head>
-
 <body>
-    <nav class="navbar">
-        <div class="nav-container">
-            <a href="index.html" class="nav-brand">RefBoard</a>
-            <div class="nav-links">
-                <a href="guide.html">Guide</a>
-                <a href="faq.html">FAQ</a>
-                <a href="blog/index.html">Blog</a>
-                <a href="changelog.html" class="active">Changelog</a>
-                <a href="contact.html">Contact</a>
-            </div>
-        </div>
+  <header class="nav">
+    <a class="brand" href="/"><img src="/media/app-icon.png" alt="amtool 아이콘" width="32" height="32">amtool</a>
+    <nav aria-label="주 메뉴">
+      <a href="/guide.html">가이드</a>
+      <a href="/blog/">블로그</a>
+      <a href="/faq.html">FAQ</a>
+      <a href="https://dollview.refboard.org/">DollView</a>
+      <a href="/about.html">소개</a>
     </nav>
+    <a class="small primary" href="https://8553517708668.gumroad.com/l/fjymab" target="_blank" rel="noopener">다운로드 ↗</a>
+  </header>
 
-    <div class="changelog-container">
-        <h1 style="text-align: center; margin-bottom: 50px; font-size: 3em;">Changelog</h1>
+  <main class="doc-shell">
+    <div class="doc-narrow">
+      <nav class="breadcrumb" aria-label="현재 위치">
+        <a href="/">홈</a><span>/</span><span>업데이트 기록</span>
+      </nav>
+      <header class="doc-hero">
+        <p class="eyebrow">RELEASE NOTES &amp; CHANGELOG</p>
+        <h1>업데이트 기록</h1>
+        <p class="doc-lead">amtool 워크스페이스와 refboard.org 웹사이트의 주요 변경 이력, 그리고 이전 RefBoard 아카이브 릴리즈 기록을 정리했습니다.</p>
+      </header>
 
-        <div class="version-block">
-            <div class="version-header">
-                <div class="version-number">v1.1.5 <span class="badge badge-new">Latest</span></div>
-                <div class="version-date">January 13, 2026</div>
-            </div>
+      <article class="article-body">
+        <section class="release-entry">
+          <div class="release-entry-head">
+            <span class="release-ver">refboard.org 문서 및 가이드 전면 개편 <span class="meta-pill">최신</span></span>
+            <span class="release-date">2026년 12월 16일</span>
+          </div>
+          <ul>
+            <li><strong>브랜드 및 디자인 통합</strong>: 구버전 RefBoard 문서와 amtool 메인 페이지로 나뉘어 있던 전체 웹사이트를 amtool 기준으로 일원화했습니다.</li>
+            <li><strong>실전 가이드·블로그 10편 전면 개편</strong>: 프로젝트·컷 폴더 설계, 오버레이 드로잉, PSD·EXR 빠른 검수, NAS 보드 위치 링크 공유, 개인 API 키 AI 파이프라인, DollView 연계 활용 가이드를 심화 기술 문서로 작성했습니다.</li>
+            <li><strong>정책 문서 현행화</strong>: 로컬 우선 데이터 처리, Gumroad 배포, Google AdSense 쿠키 안내를 반영해 개인정보처리방침·이용약관·면책공고를 전면 개정했습니다.</li>
+          </ul>
+        </section>
 
-            <div class="change-category">
-                <div class="category-title">✨ New Features</div>
-                <ul class="change-list">
-                    <li>Added low-zoom flickering fix for stable rendering at 6-10% zoom levels</li>
-                    <li>Improved Alt+Right-click zoom sensitivity (reduced by 30% for better control)</li>
-                    <li>Enhanced SelectionBoundingBox with RAF optimization to reduce unnecessary re-renders</li>
-                </ul>
-            </div>
+        <section class="release-entry">
+          <div class="release-entry-head">
+            <span class="release-ver">amtool · DollView 생태계 연동 강화</span>
+            <span class="release-date">2026년 12월 6일</span>
+          </div>
+          <ul>
+            <li>무료 Windows 올인원 미디어·3D·4K HDR10 뷰어 <a href="https://dollview.refboard.org/">DollView</a>와 메인 웹사이트 간 내비게이션 연결을 정비했습니다.</li>
+            <li>사이트맵 및 크롤러 설정(<code>sitemap.xml</code>, <code>robots.txt</code>, <code>ads.txt</code>)을 정비했습니다.</li>
+          </ul>
+        </section>
 
-            <div class="change-category">
-                <div class="category-title">🐛 Bug Fixes</div>
-                <ul class="change-list">
-                    <li>Fixed canvas transform synchronization issues during continuous zooming</li>
-                    <li>Resolved ghost rendering artifacts at low zoom levels</li>
-                    <li>Fixed boards list not updating after login/logout</li>
-                </ul>
-            </div>
+        <section class="release-entry">
+          <div class="release-entry-head">
+            <span class="release-ver">amtool Gumroad 배포 및 워크스페이스 공개</span>
+            <span class="release-date">2026년 9월 24일 ~ 9월 27일</span>
+          </div>
+          <ul>
+            <li><strong>amtool 공개</strong>: 프로젝트·컷 파일 관리(PROJECT), 레퍼런스 보드(REFERENCE), 개인 API 키 기반 AI 이미지·영상 생성(GENERATE)을 하나로 묶은 Windows 크리에이티브 워크스페이스를 선보였습니다.</li>
+            <li><strong>보드 위치 링크 랜딩(<code>/go/</code>) 추가</strong>: <code>.amboard</code> 경로(로컬 드라이브 및 <code>\\NAS</code> UNC 경로)와 <code>(x, y, zoom)</code> 좌표를 안전하게 검증해 <code>amtool://board</code> 프로토콜로 열어주는 클라이언트 전용 랜딩 페이지를 도입했습니다.</li>
+            <li><strong>Gumroad 배포 전환</strong>: Windows용 amtool 상품 안내 및 다운로드 창구를 Gumroad로 통합했습니다.</li>
+          </ul>
+        </section>
 
-            <div class="change-category">
-                <div class="category-title">⚡ Performance</div>
-                <ul class="change-list">
-                    <li>Optimized real-time scale synchronization for smoother zoom experience</li>
-                    <li>Reduced SelectionBoundingBox re-render frequency by 95%</li>
-                </ul>
-            </div>
-        </div>
+        <h2>이전 RefBoard 아카이브 릴리즈 기록 (2025.11 ~ 2026.01)</h2>
+        <p>아래 기록은 amtool 이전 세대인 독립형 레퍼런스 보드 프로젝트 <strong>RefBoard</strong> 시절의 주요 업데이트 내역입니다. 이전 RefBoard 파일의 amtool 자동 호환은 보장되지 않으므로 기존 사용자는 원본 파일을 별도 보관해 주세요.</p>
 
-        <div class="version-block">
-            <div class="version-header">
-                <div class="version-number">v1.1.4</div>
-                <div class="version-date">January 7, 2026</div>
-            </div>
+        <section class="release-entry">
+          <div class="release-entry-head">
+            <span class="release-ver">RefBoard v1.1.6 / v1.1.5 (레거시 아카이브)</span>
+            <span class="release-date">2026년 1월</span>
+          </div>
+          <ul>
+            <li>저배율(6~10%) 줌 상태에서 발생하던 캔버스 깜빡임 및 고스트 렌더링 현상 개선</li>
+            <li><code>Alt + 우클릭</code> 줌 감도 조정 및 선택 바운딩 박스(SelectionBoundingBox) <code>requestAnimationFrame</code> 최적화</li>
+            <li>프롬프트 노드 최소 크기 제약 및 줌 배율과 무관한 그룹 툴바 표시 개선</li>
+          </ul>
+        </section>
 
-            <div class="change-category">
-                <div class="category-title">✨ New Features</div>
-                <ul class="change-list">
-                    <li>Increased default prompt node size by 50% for better visibility</li>
-                    <li>Added minimum size constraints for prompt nodes (400x250px)</li>
-                    <li>Group toolbar now always visible regardless of zoom level</li>
-                </ul>
-            </div>
-
-            <div class="change-category">
-                <div class="category-title">🐛 Bug Fixes</div>
-                <ul class="change-list">
-                    <li>Fixed context menu behavior during right-click+drag panning on groups</li>
-                    <li>Improved canvas panning with right-click on group elements</li>
-                </ul>
-            </div>
-        </div>
-
-        <div class="version-block">
-            <div class="version-header">
-                <div class="version-number">v1.1.0</div>
-                <div class="version-date">December 3, 2025</div>
-            </div>
-
-            <div class="change-category">
-                <div class="category-title">✨ New Features</div>
-                <ul class="change-list">
-                    <li>Added Pen & Eraser drawing tools for canvas annotations</li>
-                    <li>Implemented PenSettingsBar with brush size and color controls</li>
-                    <li>Created DrawingLayer component for smooth drawing rendering</li>
-                    <li>Integrated drawing functionality with zoom and pan features</li>
-                </ul>
-            </div>
-
-            <div class="change-category">
-                <div class="category-title">⚡ Performance</div>
-                <ul class="change-list">
-                    <li>Optimized drawing layer rendering for 60fps performance</li>
-                    <li>Improved pressure sensitivity for stylus/pen inputs</li>
-                </ul>
-            </div>
-        </div>
-
-        <div class="version-block">
-            <div class="version-header">
-                <div class="version-number">v1.0.0</div>
-                <div class="version-date">November 21, 2025</div>
-            </div>
-
-            <div class="change-category">
-                <div class="category-title">🎉 Initial Release</div>
-                <ul class="change-list">
-                    <li>Infinite canvas for unlimited reference organization</li>
-                    <li>Image and video support (JPG, PNG, GIF, WebP, MP4, WebM)</li>
-                    <li>Google Drive integration for secure cloud storage</li>
-                    <li>Real-time collaboration with team members</li>
-                    <li>Grouping and organization features</li>
-                    <li>Keyboard shortcuts for efficient workflow</li>
-                    <li>Export boards as high-resolution images</li>
-                    <li>Cross-platform support (Web, Windows desktop)</li>
-                    <li>Minimap navigation for large boards</li>
-                    <li>Bookmark system for quick navigation</li>
-                </ul>
-            </div>
-        </div>
-
-        <div
-            style="text-align: center; margin-top: 80px; padding: 60px 20px; background: rgba(59, 130, 246, 0.1); border-radius: 16px;">
-            <h2 style="color: #60a5fa; margin-bottom: 20px;">Stay Updated</h2>
-            <p style="color: #d1d5db; font-size: 1.1em; max-width: 600px; margin: 0 auto 30px;">
-                Follow our development progress and get notified of new features
-            </p>
-            <a href="contact.html" class="cta-button"
-                style="display: inline-block; padding: 15px 40px; background: #3b82f6; color: white; text-decoration: none; border-radius: 8px; font-weight: 600;">
-                Subscribe to Updates
-            </a>
-        </div>
+        <section class="release-entry">
+          <div class="release-entry-head">
+            <span class="release-ver">RefBoard v1.1.0 / v1.0.0 (레거시 아카이브)</span>
+            <span class="release-date">2025년 11월 ~ 12월</span>
+          </div>
+          <ul>
+            <li>무한 캔버스 레퍼런스 배치, 이미지·영상 드래그 앤 드롭, 그룹화, 미니맵 및 북마크 탐색 최초 구현</li>
+            <li>펜·지우개 드로잉 어노테이션 레이어 및 필압 입력 지원 추가</li>
+          </ul>
+        </section>
+      </article>
     </div>
+  </main>
 
-    <footer style="margin-top: 100px;">
-        <div class="footer-content">
-            <div class="footer-links">
-                <a href="privacy.html">Privacy</a>
-                <a href="terms.html">Terms</a>
-                <a href="contact.html">Contact</a>
-                <a href="guide.html">Guide</a>
-            </div>
-            <p>&copy; 2024 RefBoard. All rights reserved.</p>
-        </div>
-    </footer>
+  <footer>
+    <a class="brand" href="/">amtool</a>
+    <nav class="footer-links" aria-label="하단 메뉴">
+      <a href="/guide.html">가이드</a>
+      <a href="/blog/">블로그</a>
+      <a href="/faq.html">FAQ</a>
+      <a href="/changelog.html">업데이트</a>
+      <a href="https://dollview.refboard.org/">DollView</a>
+      <a href="/about.html">소개</a>
+      <a href="/contact.html">문의</a>
+      <a href="/privacy.html">개인정보처리방침</a>
+      <a href="/terms.html">이용약관</a>
+      <a href="/disclaimer.html">면책공고</a>
+    </nav>
+    <span>© 2026 amtool · refboard.org</span>
+  </footer>
 </body>
-
 </html>

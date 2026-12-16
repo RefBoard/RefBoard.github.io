@@ -1,432 +1,237 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title data-i18n="meta.title">RefBoard 사용자 가이드 - 시작하기 및 팁</title>
-    <meta name="description" content="RefBoard의 모든 기능을 마스터하세요. 이미지 관리, AI 생성, 실시간 협업 등 상세 사용법을 안내합니다.">
-    <meta name="keywords" content="RefBoard 사용법, RefBoard 가이드, 이미지 관리 툴, 협업 툴 매뉴얼, 디자인 레퍼런스 관리">
-
-    <!-- Google AdSense -->
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3835772846253175"
-        crossorigin="anonymous"></script>
-
-    <link rel="stylesheet"
-        href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="style.css">
-    <style>
-        .guide-container {
-            max-width: 900px;
-            margin: 0 auto;
-            padding: 120px 20px 60px;
-        }
-
-        .guide-section {
-            background: rgba(30, 41, 59, 0.5);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 16px;
-            padding: 40px;
-            margin-bottom: 40px;
-        }
-
-        .guide-title {
-            font-size: 2.5rem;
-            margin-bottom: 2rem;
-            background: linear-gradient(135deg, #60a5fa, #a78bfa);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .section-title {
-            font-size: 1.8rem;
-            color: white;
-            margin-top: 0;
-            margin-bottom: 1.5rem;
-            padding-bottom: 1rem;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        .guide-text {
-            color: #cbd5e1;
-            line-height: 1.8;
-            font-size: 1.1rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .guide-list {
-            list-style-type: none;
-            padding: 0;
-            margin-bottom: 2rem;
-        }
-
-        .guide-list li {
-            position: relative;
-            padding-left: 1.5rem;
-            margin-bottom: 0.8rem;
-            color: #cbd5e1;
-            line-height: 1.6;
-        }
-
-        .guide-list li::before {
-            content: "•";
-            color: #60a5fa;
-            font-weight: bold;
-            position: absolute;
-            left: 0;
-        }
-
-        .shortcut-key {
-            background: rgba(255, 255, 255, 0.1);
-            padding: 2px 8px;
-            border-radius: 4px;
-            font-family: monospace;
-            color: #fff;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-        }
-
-        code {
-            background: rgba(0, 0, 0, 0.3);
-            padding: 2px 6px;
-            border-radius: 4px;
-            color: #a78bfa;
-            font-family: monospace;
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>amtool 완벽 사용 가이드 — 프로젝트 · 레퍼런스 보드 · AI 생성 워크플로우</title>
+  <meta name="description" content="Windows 크리에이티브 워크스페이스 amtool의 초기 설치, 프로젝트·컷 파일 정리, 불투명도·항상 위·클릭 통과 오버레이 드로잉, 좌표 즐겨찾기와 NAS 보드 위치 링크 공유, 개인 API 키 AI 생성 활용법을 단계별로 안내합니다.">
+  <link rel="canonical" href="https://www.refboard.org/guide.html">
+  <link rel="icon" href="/media/app-icon.png">
+  <link rel="stylesheet" href="/am-site.css">
+  <link rel="stylesheet" href="/am-docs.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3835772846253175" crossorigin="anonymous"></script>
 </head>
-
 <body>
-    <header>
-        <div class="container">
-            <a href="index.html" class="logo">
-                <i class="fa-solid fa-layer-group"></i>
-                <span>RefBoard</span>
-            </a>
-            <nav>
-                <a href="index.html" data-i18n="nav.home">홈</a>
-                <a href="guide.html" class="active" data-i18n="nav.guide">가이드</a>
-                <a href="privacy.html" data-i18n="nav.privacy">개인정보처리방침</a>
-                <a href="terms.html" data-i18n="nav.terms">이용약관</a>
-                <a href="disclaimer.html" data-i18n="nav.disclaimer">면책공고</a>
-                <a href="contact.html" data-i18n="nav.contact">문의하기</a>
-                <div class="language-switcher">
-                    <button id="langBtn" class="lang-btn" aria-label="Language">
-                        <i class="fa-solid fa-globe"></i>
-                        <span class="lang-label" data-i18n="lang.korean">한국어</span>
-                        <span class="lang-separator">/</span>
-                        <span class="lang-label" data-i18n="lang.english">English</span>
-                    </button>
-                </div>
-            </nav>
+  <header class="nav">
+    <a class="brand" href="/"><img src="/media/app-icon.png" alt="amtool 아이콘" width="32" height="32">amtool</a>
+    <nav aria-label="주 메뉴">
+      <a href="/guide.html" class="active">가이드</a>
+      <a href="/blog/">블로그</a>
+      <a href="/faq.html">FAQ</a>
+      <a href="https://dollview.refboard.org/">DollView</a>
+      <a href="/about.html">소개</a>
+    </nav>
+    <a class="small primary" href="https://8553517708668.gumroad.com/l/fjymab" target="_blank" rel="noopener">다운로드 ↗</a>
+  </header>
+
+  <main class="doc-shell">
+    <div class="doc-narrow">
+      <nav class="breadcrumb" aria-label="현재 위치">
+        <a href="/">홈</a><span>/</span><span>사용 가이드</span>
+      </nav>
+      <header class="doc-hero">
+        <p class="eyebrow">OFFICIAL USER GUIDE</p>
+        <h1>amtool 완벽 사용 가이드</h1>
+        <p class="doc-lead">AI 생성, 프로젝트·컷 파일 관리, 레퍼런스 보드를 하나의 Windows 작업 공간에서 유기적으로 연결하는 실전 매뉴얼입니다. 처음 설치하는 사용자부터 팀 NAS 협업 환경까지 순서대로 정리했습니다.</p>
+        <div class="doc-meta">
+          <span class="meta-pill">Windows 10 / 11 (x64)</span>
+          <span>최종 업데이트 · 2026년 12월 16일</span>
+          <span>읽기 약 9분</span>
         </div>
-    </header>
+      </header>
 
-    <main>
-        <div class="guide-container">
-            <h1 class="guide-title" data-i18n="guide.title">RefBoard 사용자 가이드</h1>
-            <p class="guide-text" data-i18n="guide.intro">
-                RefBoard를 200% 활용하는 방법을 상세히 안내해 드립니다.
-                이 가이드를 통해 기본적인 사용법부터 고급 기능까지 마스터하여 창작 프로세스를 혁신하세요.
-            </p>
+      <nav class="toc" aria-label="목차">
+        <p class="toc-title">목차</p>
+        <ol>
+          <li><a href="#overview">세 개의 작업 공간 구조 이해하기</a></li>
+          <li><a href="#project">PROJECT — 프로젝트와 컷 단위로 파일 정리하기</a></li>
+          <li><a href="#board">REFERENCE — 레퍼런스 보드 배치·연결·오버레이 드로잉</a></li>
+          <li><a href="#bookmark-link">좌표 즐겨찾기와 보드 위치 링크(amtool://board) 공유</a></li>
+          <li><a href="#generate">GENERATE — 개인 API 키 연결 및 AI 생성 파이프라인</a></li>
+          <li><a href="#shortcuts">단축키 커스터마이징과 집중 모드 세팅 팁</a></li>
+          <li><a href="#migration">이전 RefBoard 사용자 주의사항 &amp; DollView 연계</a></li>
+        </ol>
+      </nav>
 
-            <!-- Section 1: Introduction -->
-            <div class="guide-section">
-                <h2 class="section-title" data-i18n="sec1.title">✨ 시작하기</h2>
-                <p class="guide-text" data-i18n="sec1.desc1">
-                    RefBoard는 단순한 이미지 뷰어가 아닙니다. 무한한 캔버스 공간에서 수천 장의 레퍼런스를 정리하고,
-                    팀원과 실시간으로 아이디어를 발전시키는 통합 비주얼 워크스페이스입니다.
-                </p>
-                <p class="guide-text">
-                    <strong data-i18n="sec1.desc2.strong">설치 및 실행:</strong><br>
-                    <span data-i18n="sec1.desc2.text">Windows 사용자는 [다운로드] 버튼을 통해 설치 파일을 받으실 수 있습니다.
-                        설치 후 Google 계정으로 로그인하면 즉시 Google Drive와 연동되어 클라우드 저장이 활성화됩니다.</span>
-                </p>
-            </div>
+      <article class="article-body">
+        <h2 id="overview">1. 세 개의 작업 공간 구조 이해하기</h2>
+        <p>amtool은 크리에이터가 실제로 한 작품을 완성할 때 거치는 세 단계—<strong>파일 정리(PROJECT)</strong>, <strong>시각 참고·구성(REFERENCE)</strong>, <strong>시안 탐색(GENERATE)</strong>—를 한 창 안에 나란히 배치합니다. 탐색기에서 파일을 찾고, 별도 뷰어에서 레퍼런스를 띄우고, 브라우저에서 AI 이미지를 내려받아 다시 폴더에 옮기던 번거로움을 한 흐름으로 줄이는 것이 핵심입니다.</p>
 
-            <!-- Section 2: Core Features -->
-            <div class="guide-section">
-                <h2 class="section-title" data-i18n="sec2.title">🚀 주요 기능 마스터하기</h2>
+        <div class="diagram-card">
+          <svg viewBox="0 0 760 190" role="img" aria-label="amtool 3단계 워크스페이스 흐름도: PROJECT, REFERENCE BOARD, GENERATE">
+            <rect x="10" y="20" width="210" height="150" rx="12" fill="#191c25" stroke="#577aff" stroke-opacity="0.45"/>
+            <text x="28" y="48" fill="#8da5ff" font-size="11" font-weight="700" letter-spacing="1">01 / PROJECT</text>
+            <text x="28" y="76" fill="#f4f4f7" font-size="16" font-weight="700">프로젝트 · 컷 관리</text>
+            <text x="28" y="102" fill="#a4a7b1" font-size="12">• Cut 001 / Cut 002 계층</text>
+            <text x="28" y="122" fill="#a4a7b1" font-size="12">• .psd / .kra / .amboard</text>
+            <text x="28" y="142" fill="#a4a7b1" font-size="12">• 외부 편집기 바로 실행</text>
 
-                <h3 style="color:#60a5fa; margin-bottom:1rem;" data-i18n="sec2.sub1.title">1. 무한 캔버스 활용</h3>
-                <p class="guide-text" data-i18n="sec2.sub1.desc">
-                    RefBoard의 캔버스는 크기 제한이 없습니다. 화면의 빈 공간을 드래그하여(Pan) 자유롭게 이동하고,
-                    마우스 휠(또는 Ctrl + 휠)로 부드럽게 줌인/줌아웃 할 수 있습니다.
-                    프로젝트의 규모가 아무리 커져도 하나의 보드에 모든 자료를 담을 수 있습니다.
-                </p>
+            <path d="M228 95 L264 95" stroke="#8da5ff" stroke-width="2"/>
+            <polygon points="264,90 274,95 264,100" fill="#8da5ff"/>
 
-                <h3 style="color:#60a5fa; margin-bottom:1rem; margin-top:2rem;" data-i18n="sec2.sub2.title">2. 미디어 가져오기
-                    (Drag & Drop)</h3>
-                <p class="guide-text" data-i18n="sec2.sub2.desc">
-                    가장 빠르고 강력한 기능입니다. 바탕화면의 이미지 파일이나 폴더,
-                    또는 웹 브라우저의 이미지를 RefBoard 창으로 <strong>드래그 앤 드롭</strong>하세요.
-                </p>
-                <ul class="guide-list">
-                    <li data-i18n="sec2.sub2.li1"><strong>이미지(JPG, PNG, GIF, WEBP):</strong> 즉시 로드되어 캔버스에 배치됩니다.</li>
-                    <li data-i18n="sec2.sub2.li2"><strong>비디오(MP4):</strong> 자동 재생/루프 설정이 가능한 플레이어로 삽입됩니다.</li>
-                    <li data-i18n="sec2.sub2.li3"><strong>PSD 파일:</strong> Photoshop 없이도 레이어 미리보기가 가능한 고화질 이미지로 변환되어
-                        표시됩니다.</li>
-                </ul>
+            <rect x="276" y="20" width="210" height="150" rx="12" fill="#191c25" stroke="#577aff" stroke-opacity="0.7"/>
+            <text x="294" y="48" fill="#8da5ff" font-size="11" font-weight="700" letter-spacing="1">02 / REFERENCE</text>
+            <text x="294" y="76" fill="#f4f4f7" font-size="16" font-weight="700">레퍼런스 보드</text>
+            <text x="294" y="102" fill="#a4a7b1" font-size="12">• 이미지·영상·노트·화살표</text>
+            <text x="294" y="122" fill="#a4a7b1" font-size="12">• 불투명도 · 항상 위 · 클릭 통과</text>
+            <text x="294" y="142" fill="#a4a7b1" font-size="12">• 좌표 즐겨찾기 · 위치 링크</text>
 
-                <h3 style="color:#60a5fa; margin-bottom:1rem; margin-top:2rem;" data-i18n="sec2.sub3.title">3. 스마트 그룹 &
-                    정렬</h3>
-                <p class="guide-text" data-i18n="sec2.sub3.desc">
-                    흩어진 이미지를 선택하고 Ctrl + G를 누르면
-                    그룹이 생성됩니다. 그룹 내에서 이미지들은 자동으로 격자(Grid) 형태로 정렬되며,
-                    그룹 제목을 더블 클릭하여 이름을 변경할 수 있습니다 ("캐릭터 시안", "배경 레퍼런스" 등).
-                </p>
-            </div>
+            <path d="M532 95 L496 95" stroke="#8da5ff" stroke-width="2"/>
+            <polygon points="496,90 486,95 496,100" fill="#8da5ff"/>
 
-            <!-- Section 3: AI Features -->
-            <div class="guide-section">
-                <h2 class="section-title" data-i18n="sec3.title">🎨 AI 이미지 생성 (Gemini Pro)</h2>
-                <p class="guide-text" data-i18n="sec3.desc1">
-                    아이디어가 막혔을 때, RefBoard에 내장된 Gemini Pro AI를 활용하세요.
-                    우클릭 메뉴에서 <strong>"AI 이미지 생성"</strong>을 선택하거나 도구 모음의 AI 아이콘을 클릭합니다.
-                </p>
-                <p class="guide-text" data-i18n="sec3.desc2">
-                    프롬프트를 입력하면 고화질의 레퍼런스 이미지가 생성되어 즉시 캔버스에 추가됩니다.
-                    별도의 브라우저를 열 필요 없이, 작업 흐름을 끊지 않고 영감을 얻을 수 있습니다.
-                </p>
-            </div>
-
-            <!-- Section 4: Collaboration -->
-            <div class="guide-section">
-                <h2 class="section-title" data-i18n="sec4.title">🤝 실시간 협업 가이드</h2>
-                <p class="guide-text" data-i18n="sec4.desc">
-                    원격 근무 시대의 필수 기능입니다. 보드 우측 상단의 <strong>[공유]</strong> 버튼을 눌러 팀원을 초대하세요.
-                </p>
-                <ul class="guide-list">
-                    <li data-i18n="sec4.li1"><strong>실시간 커서:</strong> 상대방이 보고 있는 위치와 마우스 움직임이 이름표와 함께 실시간으로 표시됩니다.</li>
-                    <li data-i18n="sec4.li2"><strong>동시 편집:</strong> 누군가 이미지를 옮기거나 크기를 조절하면, 모든 팀원의 화면에 즉시 반영됩니다.</li>
-                    <li data-i18n="sec4.li3"><strong>드로잉 피드백:</strong> 펜 도구(P)를 사용하여 이미지 위에 직접 수정 사항을 그리거나 메모를 남기세요.
-                    </li>
-                </ul>
-            </div>
-
-            <!-- Section 5: Shortcuts -->
-            <div class="guide-section">
-                <h2 class="section-title" data-i18n="sec5.title">⌨️ 필수 단축키 모음</h2>
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
-                    <div>
-                        <ul class="guide-list">
-                            <li><span class="shortcut-key">Space</span> + <span data-i18n="sec5.li1">드래그 : 화면 이동
-                                    (Pan)</span></li>
-                            <li><span class="shortcut-key">Ctrl</span> + <span class="shortcut-key">Z</span> : <span
-                                    data-i18n="sec5.li2">실행 취소</span></li>
-                            <li><span class="shortcut-key">Ctrl</span> + <span class="shortcut-key">Y</span> : <span
-                                    data-i18n="sec5.li3">다시 실행</span></li>
-                            <li><span class="shortcut-key">Del</span> : <span data-i18n="sec5.li4">선택한 아이템 삭제</span>
-                            </li>
-                        </ul>
-                    </div>
-                    <div>
-                        <ul class="guide-list">
-                            <li><span class="shortcut-key">Ctrl</span> + <span class="shortcut-key">C</span> / <span
-                                    class="shortcut-key">V</span> : <span data-i18n="sec5.li5">복사 / 붙여넣기</span></li>
-                            <li><span class="shortcut-key">Ctrl</span> + <span class="shortcut-key">G</span> : <span
-                                    data-i18n="sec5.li6">그룹 만들기</span></li>
-                            <li><span class="shortcut-key">Ctrl</span> + <span class="shortcut-key">Shift</span> + <span
-                                    class="shortcut-key">G</span> : <span data-i18n="sec5.li7">그룹 해제</span></li>
-                            <li><span class="shortcut-key">Alt</span> + <span data-i18n="sec5.li8">드래그 : 아이템 복제
-                                    이동</span></li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-
-            <!-- FAQ Section for SEO -->
-            <div class="guide-section">
-                <h2 class="section-title" data-i18n="sec6.title">❓ 자주 묻는 질문 (FAQ)</h2>
-                <p class="guide-text"><strong data-i18n="sec6.q1">Q. RefBoard는 무료인가요?</strong><br>
-                    <span data-i18n="sec6.a1">A. 네, 현재 모든 핵심 기능은 무료로 제공됩니다. 개인 사용자와 소규모 팀은 비용 부담 없이 무제한으로 보드를 생성할 수
-                        있습니다.</span>
-                </p>
-
-                <p class="guide-text"><strong data-i18n="sec6.q2">Q. 데이터는 어디에 저장되나요?</strong><br>
-                    <span data-i18n="sec6.a2">A. 모든 데이터는 사용자의 Google Drive에 저장되므로 보안이 강력하며, 저희 서버에는 파일을 저장하지 않아 프라이버시가
-                        완벽하게 보호됩니다.</span>
-                </p>
-
-                <p class="guide-text"><strong data-i18n="sec6.q3">Q. Google 계정이 꼭 필요한가요?</strong><br>
-                    <span data-i18n="sec6.a3">A. 네, RefBoard는 Google Drive를 저장소로 사용하기 때문에 Google 계정 로그인이 필요합니다. 덕분에 별도의
-                        회원가입 없이 기존 계정으로 바로 시작할 수 있습니다.</span>
-                </p>
-            </div>
-
+            <rect x="540" y="20" width="210" height="150" rx="12" fill="#191c25" stroke="#577aff" stroke-opacity="0.45"/>
+            <text x="558" y="48" fill="#8da5ff" font-size="11" font-weight="700" letter-spacing="1">03 / GENERATE</text>
+            <text x="558" y="76" fill="#f4f4f7" font-size="16" font-weight="700">AI 생성 (BYOK)</text>
+            <text x="558" y="102" fill="#a4a7b1" font-size="12">• 개인 API 키 직접 연결</text>
+            <text x="558" y="122" fill="#a4a7b1" font-size="12">• 이미지 · 영상 시안 생성</text>
+            <text x="558" y="142" fill="#a4a7b1" font-size="12">• 보드·컷으로 바로 드래그</text>
+          </svg>
+          <p class="diagram-caption">프로젝트 원본 파일과 AI 생성 결과를 중앙 레퍼런스 보드에서 한 번에 연결하는 로컬 우선 구조</p>
         </div>
-    </main>
 
-    <footer>
-        <div class="container">
-            <div class="footer-links" style="margin-bottom: 1rem;">
-                <a href="privacy.html" class="footer-link" data-i18n="nav.privacy">개인정보처리방침</a>
-                <a href="terms.html" class="footer-link" data-i18n="nav.terms">이용약관</a>
-                <a href="disclaimer.html" class="footer-link" data-i18n="nav.disclaimer">면책공고</a>
-                <a href="contact.html" class="footer-link" data-i18n="nav.contact">문의하기</a>
-            </div>
-            <p class="copyright" data-i18n="footer.copyright">&copy; 2024 RefBoard Team. All rights reserved.</p>
-            <p style="margin-top: 0.5rem; font-size: 0.9rem; color: rgba(255,255,255,0.6);">
-                <span data-i18n="footer.contactLabel">문의:</span>
-                <a href="mailto:trackk81@gmail.com"
-                    style="color: #60a5fa; text-decoration: none;">trackk81@gmail.com</a>
-            </p>
+        <p>amtool은 <a href="https://8553517708668.gumroad.com/l/fjymab" target="_blank" rel="noopener">Gumroad 공식 배포 페이지</a>에서 Windows용 설치 파일을 받아 설치합니다. 별도의 클라우드 계정 로그인 없이 로컬 PC 폴더를 바로 프로젝트로 등록해 시작할 수 있습니다.</p>
+
+        <h2 id="project">2. PROJECT — 프로젝트와 컷 단위로 파일 정리하기</h2>
+        <p>작업 파일이 수십 개만 넘어가도 Windows 탐색기에서는 어떤 PSD가 최신 컷인지, 어떤 레퍼런스 보드가 이 장면에 속하는지 파악하기 어려워집니다. amtool의 PROJECT 영역은 <strong>프로젝트 → 컷(Cut) → 작업 파일</strong> 계층을 한눈에 보여줍니다.</p>
+        <div class="code-block">D:\Works\2026_BlueHour\
+├── Mood.amboard                # 작품 전체 컬러·톤앤매너 마스터 보드
+├── Cut_001\
+│   ├── Concept.psd             # Photoshop 콘셉트 원화
+│   ├── Sketch.kra              # Krita 러프 스케치
+│   └── Cut001_Ref.amboard      # Cut 001 전용 소품·포즈 레퍼런스 보드
+└── Cut_002\
+    ├── Lighting_v02.psd
+    └── Cut002_Ref.amboard</div>
+        <ul>
+          <li><strong>편집기 연동</strong>: 프로젝트 목록에서 Photoshop(<code>.psd</code>), Clip Studio Paint, Krita(<code>.kra</code>) 파일을 확인하고 기존 편집기로 자연스럽게 이어서 작업할 수 있습니다. 프로그램별 연동 및 파일 가져오기 지원 방식은 각 편집기 설정에 따라 달라질 수 있습니다.</li>
+          <li><strong>보드와 원본 파일 동거</strong>: 컷 폴더 안에 해당 컷 전용 <code>.amboard</code> 파일을 함께 두면, 몇 달 뒤 수정 요청이 들어와도 작업 파일과 참고 자료를 한 번에 복원할 수 있습니다. 폴더 설계의 세부 규칙은 <a href="/blog/project-management.html">컷 단위 프로젝트 폴더 구조 설계 가이드</a>에서 더 자세히 다룹니다.</li>
+        </ul>
+
+        <h2 id="board">3. REFERENCE — 레퍼런스 보드 배치·연결·오버레이 드로잉</h2>
+        <p>중앙의 레퍼런스 보드는 단순 이미지 나열판이 아니라 <strong>시각적 사고 공간</strong>입니다. 이미지와 영상을 자유롭게 배치하고, 메모 노트와 화살표 커넥터로 "이 사진의 조명 + 이 시안의 실루엣 + 이 팔레트의 채도"처럼 의도를 명확하게 기록해 둘 수 있습니다.</p>
+
+        <h3>작업 화면 위에 겹쳐 놓고 그리기 (오버레이 3종 조합)</h3>
+        <p>모니터가 한 대이거나 액정 타블렛 화면에서 캔버스 면적을 최대한 확보해야 할 때는 아래 세 기능을 조합해 사용하세요.</p>
+        <div class="table-wrap">
+          <table class="doc-table">
+            <thead>
+              <tr>
+                <th>기능</th>
+                <th>역할</th>
+                <th>추천 실무 상황</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>항상 위 (Always on Top)</strong></td>
+                <td>편집기 창을 클릭해도 레퍼런스 보드가 뒤로 숨지 않도록 최상단 유지</td>
+                <td>싱글 모니터 또는 액정 타블렛 구석에 컬러 팔레트·얼굴 레퍼런스 고정</td>
+              </tr>
+              <tr>
+                <td><strong>불투명도 조절</strong></td>
+                <td>보드 창의 투명도를 실시간으로 낮춰 아래 캔버스가 비쳐 보이게 설정</td>
+                <td>인체 비율·투시선·구도 밸런스를 원화 위에 겹쳐 비교할 때</td>
+              </tr>
+              <tr>
+                <td><strong>클릭 통과 (Click-through)</strong></td>
+                <td>보드 위를 펜이나 마우스로 눌러도 아래 편집기 캔버스에 그대로 입력 전달</td>
+                <td>반투명 레퍼런스 바로 위 영역을 방해 없이 브러시로 드로잉할 때</td>
+              </tr>
+              <tr>
+                <td><strong>집중 모드 (Focus Mode)</strong></td>
+                <td>불필요한 툴바·패널을 숨기고 레퍼런스 영역만 깔끔하게 표시</td>
+                <td>장시간 채색·묘사 단계에서 시각적 피로를 줄이고 싶을 때</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
-    </footer>
 
-    <script>
-        // Language translations
-        const translations = {
-            ko: {
-                'nav.home': '홈',
-                'nav.guide': '가이드',
-                'nav.privacy': '개인정보처리방침',
-                'nav.terms': '이용약관',
-                'nav.disclaimer': '면책공고',
-                'nav.contact': '문의하기',
-                'lang.korean': '한국어',
-                'lang.english': 'English',
-                'guide.title': 'RefBoard 사용자 가이드',
-                'guide.intro': 'RefBoard를 200% 활용하는 방법을 상세히 안내해 드립니다. 이 가이드를 통해 기본적인 사용법부터 고급 기능까지 마스터하여 창작 프로세스를 혁신하세요.',
-                'sec1.title': '✨ 시작하기',
-                'sec1.desc1': 'RefBoard는 단순한 이미지 뷰어가 아닙니다. 무한한 캔버스 공간에서 수천 장의 레퍼런스를 정리하고, 팀원과 실시간으로 아이디어를 발전시키는 통합 비주얼 워크스페이스입니다.',
-                'sec1.desc2.strong': '설치 및 실행:',
-                'sec1.desc2.text': 'Windows 사용자는 [다운로드] 버튼을 통해 설치 파일을 받으실 수 있습니다. 설치 후 Google 계정으로 로그인하면 즉시 Google Drive와 연동되어 클라우드 저장이 활성화됩니다.',
-                'sec2.title': '🚀 주요 기능 마스터하기',
-                'sec2.sub1.title': '1. 무한 캔버스 활용',
-                'sec2.sub1.desc': 'RefBoard의 캔버스는 크기 제한이 없습니다. 화면의 빈 공간을 드래그하여(Pan) 자유롭게 이동하고, 마우스 휠(또는 Ctrl + 휠)로 부드럽게 줌인/줌아웃 할 수 있습니다. 프로젝트의 규모가 아무리 커져도 하나의 보드에 모든 자료를 담을 수 있습니다.',
-                'sec2.sub2.title': '2. 미디어 가져오기 (Drag & Drop)',
-                'sec2.sub2.desc': '가장 빠르고 강력한 기능입니다. 바탕화면의 이미지 파일이나 폴더, 또는 웹 브라우저의 이미지를 RefBoard 창으로 <strong>드래그 앤 드롭</strong>하세요.',
-                'sec2.sub2.li1': '<strong>이미지(JPG, PNG, GIF, WEBP):</strong> 즉시 로드되어 캔버스에 배치됩니다.',
-                'sec2.sub2.li2': '<strong>비디오(MP4):</strong> 자동 재생/루프 설정이 가능한 플레이어로 삽입됩니다.',
-                'sec2.sub2.li3': '<strong>PSD 파일:</strong> Photoshop 없이도 레이어 미리보기가 가능한 고화질 이미지로 변환되어 표시됩니다.',
-                'sec2.sub3.title': '3. 스마트 그룹 & 정렬',
-                'sec2.sub3.desc': '흩어진 이미지를 선택하고 Ctrl + G를 누르면 그룹이 생성됩니다. 그룹 내에서 이미지들은 자동으로 격자(Grid) 형태로 정렬되며, 그룹 제목을 더블 클릭하여 이름을 변경할 수 있습니다 ("캐릭터 시안", "배경 레퍼런스" 등).',
-                'sec3.title': '🎨 AI 이미지 생성 (Gemini Pro)',
-                'sec3.desc1': '아이디어가 막혔을 때, RefBoard에 내장된 Gemini Pro AI를 활용하세요. 우클릭 메뉴에서 <strong>"AI 이미지 생성"</strong>을 선택하거나 도구 모음의 AI 아이콘을 클릭합니다.',
-                'sec3.desc2': '프롬프트를 입력하면 고화질의 레퍼런스 이미지가 생성되어 즉시 캔버스에 추가됩니다. 별도의 브라우저를 열 필요 없이, 작업 흐름을 끊지 않고 영감을 얻을 수 있습니다.',
-                'sec4.title': '🤝 실시간 협업 가이드',
-                'sec4.desc': '원격 근무 시대의 필수 기능입니다. 보드 우측 상단의 <strong>[공유]</strong> 버튼을 눌러 팀원을 초대하세요.',
-                'sec4.li1': '<strong>실시간 커서:</strong> 상대방이 보고 있는 위치와 마우스 움직임이 이름표와 함께 실시간으로 표시됩니다.',
-                'sec4.li2': '<strong>동시 편집:</strong> 누군가 이미지를 옮기거나 크기를 조절하면, 모든 팀원의 화면에 즉시 반영됩니다.',
-                'sec4.li3': '<strong>드로잉 피드백:</strong> 펜 도구(P)를 사용하여 이미지 위에 직접 수정 사항을 그리거나 메모를 남기세요.',
-                'sec5.title': '⌨️ 필수 단축키 모음',
-                'sec5.li1': '드래그 : 화면 이동 (Pan)',
-                'sec5.li2': '실행 취소',
-                'sec5.li3': '다시 실행',
-                'sec5.li4': '선택한 아이템 삭제',
-                'sec5.li5': '복사 / 붙여넣기',
-                'sec5.li6': '그룹 만들기',
-                'sec5.li7': '그룹 해제',
-                'sec5.li8': '드래그 : 아이템 복제 이동',
-                'sec6.title': '❓ 자주 묻는 질문 (FAQ)',
-                'sec6.q1': 'Q. RefBoard는 무료인가요?',
-                'sec6.a1': 'A. 네, 현재 모든 핵심 기능은 무료로 제공됩니다. 개인 사용자와 소규모 팀은 비용 부담 없이 무제한으로 보드를 생성할 수 있습니다.',
-                'sec6.q2': 'Q. 데이터는 어디에 저장되나요?',
-                'sec6.a2': 'A. 모든 데이터는 사용자의 Google Drive에 저장되므로 보안이 강력하며, 저희 서버에는 파일을 저장하지 않아 프라이버시가 완벽하게 보호됩니다.',
-                'sec6.q3': 'Q. Google 계정이 꼭 필요한가요?',
-                'sec6.a3': 'A. 네, RefBoard는 Google Drive를 저장소로 사용하기 때문에 Google 계정 로그인이 필요합니다. 덕분에 별도의 회원가입 없이 기존 계정으로 바로 시작할 수 있습니다.',
-                'footer.copyright': '© 2024 RefBoard Team. All rights reserved.',
-                'footer.contactLabel': '문의:'
-            },
-            en: {
-                'nav.home': 'Home',
-                'nav.guide': 'Guide',
-                'nav.privacy': 'Privacy Policy',
-                'nav.terms': 'Terms of Service',
-                'nav.disclaimer': 'Disclaimer',
-                'nav.contact': 'Contact',
-                'lang.korean': '한국어',
-                'lang.english': 'English',
-                'guide.title': 'RefBoard User Guide',
-                'guide.intro': 'Learn how to use RefBoard to its fullest potential. From basics to advanced features, this guide will revolutionize your creative process.',
-                'sec1.title': '✨ Getting Started',
-                'sec1.desc1': 'RefBoard is not just an image viewer. It\'s an integrated visual workspace where you can organize thousands of references on an infinite canvas and develop ideas with your team in real-time.',
-                'sec1.desc2.strong': 'Installation & Launch:',
-                'sec1.desc2.text': 'Windows users can get the installer via the [Download] button. After installing, log in with your Google account to link with Google Drive for cloud storage.',
-                'sec2.title': '🚀 Mastering Core Features',
-                'sec2.sub1.title': '1. Infinite Canvas',
-                'sec2.sub1.desc': 'RefBoard\'s canvas has no size limits. Drag to pan across empty space, and use the mouse wheel (or Ctrl + Wheel) to zoom in and out smoothly. No matter how big your project gets, everything fits on one board.',
-                'sec2.sub2.title': '2. Importing Media (Drag & Drop)',
-                'sec2.sub2.desc': 'The fastest feature. <strong>Drag and drop</strong> image files, folders, or web images directly onto the RefBoard window.',
-                'sec2.sub2.li1': '<strong>Images (JPG, PNG, GIF, WEBP):</strong> Instantly loaded and placed on the canvas.',
-                'sec2.sub2.li2': '<strong>Videos (MP4):</strong> Inserted as players with auto-play/loop settings.',
-                'sec2.sub2.li3': '<strong>PSD Files:</strong> Converted to high-quality previews with layer support without needing Photoshop.',
-                'sec2.sub3.title': '3. Smart Grouping',
-                'sec2.sub3.desc': 'Select scattered images and press Ctrl + G to create a group. Images inside self-organize into a grid. Double-click the title to rename it (e.g., "Character Concepts", "Background Refs").',
-                'sec3.title': '🎨 AI Image Gen (Gemini Pro)',
-                'sec3.desc1': 'Stuck on ideas? Use the built-in Gemini Pro AI. Right-click and select <strong>"AI Image Generation"</strong> or click the AI icon in the toolbar.',
-                'sec3.desc2': 'Enter a prompt to generate high-quality references instantly on your canvas. Get inspired without breaking your workflow by leaving for a browser.',
-                'sec4.title': '🤝 Real-time Collaboration',
-                'sec4.desc': 'Essential for remote work. Click the <strong>[Share]</strong> button at the top right to invite team members.',
-                'sec4.li1': '<strong>Live Cursors:</strong> See where others are looking and their mouse movements in real-time.',
-                'sec4.li2': '<strong>Co-editing:</strong> Moves and resizes sync instantly to everyone\'s screen.',
-                'sec4.li3': '<strong>Drawing Feedback:</strong> Use the Pen tool (P) to mark corrections or leave notes directly on images.',
-                'sec5.title': '⌨️ Essential Shortcuts',
-                'sec5.li1': 'Drag : Pan Screen',
-                'sec5.li2': 'Undo',
-                'sec5.li3': 'Redo',
-                'sec5.li4': 'Delete Selected',
-                'sec5.li5': 'Copy / Paste',
-                'sec5.li6': 'Group',
-                'sec5.li7': 'Ungroup',
-                'sec5.li8': 'Drag : Duplicate Move',
-                'sec6.title': '❓ FAQ',
-                'sec6.q1': 'Q. Is RefBoard free?',
-                'sec6.a1': 'A. Yes, all core features are currently free. Individual users and small teams can create unlimited boards.',
-                'sec6.q2': 'Q. Where is data stored?',
-                'sec6.a2': 'A. All data is stored in your Google Drive for strong security. We do not store your files on our servers, ensuring privacy.',
-                'sec6.q3': 'Q. Is a Google account required?',
-                'sec6.a3': 'A. Yes, since RefBoard uses Google Drive for storage, a Google account is required. This allows you to start immediately without a separate sign-up.',
-                'footer.copyright': '© 2024 RefBoard Team. All rights reserved.',
-                'footer.contactLabel': 'Contact:'
-            }
-        };
+        <div class="callout">
+          <strong>실전 팁 — 클릭 통과 해제 단축키를 먼저 손에 익히세요</strong>
+          <p>클릭 통과 상태에서는 보드 창 내부가 마우스에 반응하지 않으므로, 보드 위치를 옮기거나 줌을 조정하려면 단축키로 클릭 통과를 토글하는 습관이 중요합니다. 자주 쓰는 토글 키를 왼손 접근이 쉬운 조합으로 지정해 두면 작업 리듬이 끊기지 않습니다.</p>
+        </div>
 
-        // Get saved language or default to Korean
-        let currentLang = localStorage.getItem('language') || 'ko';
+        <h2 id="bookmark-link">4. 좌표 즐겨찾기와 보드 위치 링크(amtool://board) 공유</h2>
+        <p>장기 프로젝트에서는 하나의 <code>.amboard</code>에 수십~수백 장의 레퍼런스가 모입니다. 매번 전체 보드를 축소했다 확대하며 찾는 대신 두 가지 좌표 기능을 활용하세요.</p>
+        <ul>
+          <li><strong>좌표 즐겨찾기 (개인 탐색)</strong>: 캐릭터 구역, 배경 소품 구역, 컬러 스크립트 구역마다 시점 좌표를 저장해 두면 클릭 한 번으로 정확히 그 배율과 위치로 복귀합니다.</li>
+          <li><strong>보드 위치 링크 공유 (팀 협업)</strong>: 보드 위의 특정 아이템을 우클릭해 <strong>좌표 주소 복사</strong>를 누르면 <code>https://www.refboard.org/go/#...</code> 형식의 공유 링크가 복사됩니다. 메신저나 이슈 트래커에 이 링크를 붙여넣으면, 같은 NAS(<code>\\NAS\Project\...</code>)나 공유 폴더에 접근하는 팀원이 링크를 클릭해 정확히 그 보드 위치로 점프할 수 있습니다.</li>
+        </ul>
 
-        // Language switcher function
-        function switchLanguage(lang) {
-            currentLang = lang;
-            localStorage.setItem('language', lang);
+        <h3>보드 위치 링크가 바로 열리도록 초기 등록하기</h3>
+        <ol>
+          <li>amtool 실행 후 <strong>설정 → 프로그램 연동</strong> 메뉴를 엽니다.</li>
+          <li><strong>'보드 위치 링크 연결 등록'</strong> 버튼을 눌러 Windows에 <code>amtool://</code> 프로토콜을 등록합니다.</li>
+          <li>브라우저에서 공유 링크를 열었을 때 앱 실행 확인 창이 뜨면 허용합니다.</li>
+          <li>만약 사내 브라우저 정책으로 자동 실행이 차단된 경우, <code>/go/</code> 안내 페이지의 <strong>'앱에 붙여넣을 링크 복사'</strong> 버튼을 눌러 amtool 보드에서 <kbd>Ctrl</kbd> + <kbd>V</kbd>로 붙여넣으면 동일하게 이동합니다.</li>
+        </ol>
 
-            // Update all elements with data-i18n attribute
-            document.querySelectorAll('[data-i18n]').forEach(element => {
-                const key = element.getAttribute('data-i18n');
-                if (translations[lang] && translations[lang][key]) {
-                    if (element.tagName === 'INPUT' || element.tagName === 'TEXTAREA') {
-                        element.value = translations[lang][key];
-                    } else if (element.tagName === 'TITLE') {
-                        document.title = translations[lang][key];
-                    } else {
-                        element.innerHTML = translations[lang][key];
-                    }
-                }
-            });
+        <div class="callout callout-warn">
+          <strong>보안 및 접근 권한 안내</strong>
+          <p>보드 위치 링크는 파일 자체를 업로드하거나 전송하지 않습니다. URL 해시(<code>#</code>)에는 로컬 또는 네트워크 공유 경로(<code>.amboard</code>)와 좌표 정보만 포함되므로, 링크를 받는 팀원도 동일한 공유 폴더(NAS 등)에 읽기 권한이 있어야 보드가 열립니다.</p>
+        </div>
 
-            // Update language button active state
-            const langLabels = document.querySelectorAll('.lang-label');
-            langLabels.forEach((label, index) => {
-                if ((lang === 'ko' && index === 0) || (lang === 'en' && index === 1)) {
-                    label.classList.add('active');
-                } else {
-                    label.classList.remove('active');
-                }
-            });
-        }
+        <h2 id="generate">5. GENERATE — 개인 API 키 연결 및 AI 생성 파이프라인</h2>
+        <p>컨셉 탐색 단계에서 구도 변형이나 조명 분위기 테스트가 필요할 때 외부 웹 사이트를 오가지 않고 우측 <strong>GENERATE</strong> 공간에서 바로 이미지·영상을 생성할 수 있습니다.</p>
+        <ol>
+          <li><strong>API 키 연결</strong>: 설정 화면에서 본인이 사용하는 지원 AI 제공사의 API 키를 입력합니다. 키는 로컬 환경에서 제공사 API 호출에만 사용되며, 별도의 중개 구독료 없이 제공사 공식 API 요금이 그대로 적용됩니다.</li>
+          <li><strong>프롬프트 작성 및 생성</strong>: 원하는 장면·광원·질감을 언어로 입력하고 모델을 선택해 생성합니다.</li>
+          <li><strong>보드·프로젝트로 즉시 드래그</strong>: 마음에 드는 시안은 생성 결과 영역에서 중앙 레퍼런스 보드나 좌측 프로젝트 컷 폴더로 바로 끌어다 놓을 수 있습니다. 실패한 시안은 보드에 올리지 않고 버려 폴더가 지저분해지는 것을 막습니다.</li>
+        </ol>
+        <p>프롬프트 기록과 시안 선별을 체계적으로 관리하는 구체적인 노하우는 <a href="/blog/ai-generation-workflow.html">개인 API 키 기반 AI 생성 파이프라인 가이드</a>에서 자세히 확인하세요.</p>
 
-        // Initialize language on page load
-        document.addEventListener('DOMContentLoaded', () => {
-            switchLanguage(currentLang);
+        <h2 id="shortcuts">6. 단축키 커스터마이징과 집중 모드 세팅 팁</h2>
+        <p>아티스트마다 주력 편집기(Photoshop, Clip Studio Paint, Krita, Blender)의 화면 이동·줌 단축키 근육 기억이 다릅니다. amtool에서는 자주 쓰는 보드 탐색·집중 모드·오버레이 전환 조작을 본인이 익숙한 단축키로 변경할 수 있습니다.</p>
+        <ul>
+          <li><strong>편집기 키맵과 충돌 최소화</strong>: 타블렛 왼손 단축키(또는 한손 키패드)와 겹치지 않도록 전역 오버레이 토글 키는 <code>Ctrl + Shift</code> 또는 <code>Alt + Shift</code> 계열로 분리하는 것이 안전합니다.</li>
+          <li><strong>단계별 레이아웃 전환</strong>: 자료 수집 단계에서는 <code>PROJECT + REFERENCE + GENERATE</code> 전체를 펼쳐 두고, 실제 채색 단계로 넘어가면 <strong>집중 모드</strong>로 보드만 최소화해 화면 여백을 확보하세요.</li>
+        </ul>
 
-            // Language button click handler
-            document.getElementById('langBtn').addEventListener('click', () => {
-                const newLang = currentLang === 'ko' ? 'en' : 'ko';
-                switchLanguage(newLang);
-            });
-        });
-    </script>
+        <h2 id="migration">7. 이전 RefBoard 사용자 주의사항 &amp; DollView 연계</h2>
+        <ul>
+          <li><strong>기존 RefBoard 파일 보관</strong>: amtool은 프로젝트 관리와 AI 생성을 통합하면서 파일 구조가 달라졌으므로 이전 RefBoard 파일의 자동 호환을 보장하지 않습니다. 기존 RefBoard 보드와 원본 이미지 폴더는 별도 아카이브 폴더에 안전하게 백업해 두세요.</li>
+          <li><strong>DollView와 함께 쓰기</strong>: 대용량 <code>.exr</code>, <code>.psd</code>, <code>.hdr</code>, 4K HDR10 영상이나 <code>.fbx</code>/<code>.glb</code> 3D 모델을 폴더 단위로 빠르게 훑어보며 고품질 비교를 해야 할 때는 같은 refboard.org 생태계의 무료 뷰어 <a href="https://dollview.refboard.org/">DollView</a>를 1차 검수 도구로 활용하고, 최종 선별본만 amtool 컷과 보드에 올리는 2단계 흐름을 추천합니다.</li>
+        </ul>
+      </article>
+
+      <section class="related-box">
+        <h2>이어서 읽으면 좋은 심화 아티클</h2>
+        <div class="related-grid">
+          <a class="doc-card" href="/blog/reference-board-guide.html">
+            <span class="meta-pill">보드·정리</span>
+            <h3>디지털 아티스트를 위한 레퍼런스 보드 실전 설계 가이드</h3>
+            <p>4구역 레이아웃과 시선 동선으로 작업 속도를 높이는 보드 구성법.</p>
+          </a>
+          <a class="doc-card" href="/blog/project-management.html">
+            <span class="meta-pill">워크플로우</span>
+            <h3>컷(Cut) 단위 일러스트·콘셉트 아트 폴더 구조 설계</h3>
+            <p>버전 꼬임을 없애는 네이밍 규칙과 컷별 .amboard 관리 전략.</p>
+          </a>
+          <a class="doc-card" href="/blog/amtool-dollview-pipeline.html">
+            <span class="meta-pill">생태계 파이프라인</span>
+            <h3>amtool + DollView Windows 로컬 파이프라인</h3>
+            <p>EXR·PSD·4K HDR·3D 검수부터 레퍼런스 보드 배치까지 한 번에.</p>
+          </a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <a class="brand" href="/">amtool</a>
+    <nav class="footer-links" aria-label="하단 메뉴">
+      <a href="/guide.html">가이드</a>
+      <a href="/blog/">블로그</a>
+      <a href="/faq.html">FAQ</a>
+      <a href="/changelog.html">업데이트</a>
+      <a href="https://dollview.refboard.org/">DollView</a>
+      <a href="/about.html">소개</a>
+      <a href="/contact.html">문의</a>
+      <a href="/privacy.html">개인정보처리방침</a>
+      <a href="/terms.html">이용약관</a>
+      <a href="/disclaimer.html">면책공고</a>
+    </nav>
+    <span>© 2026 amtool · refboard.org</span>
+  </footer>
 </body>
-
 </html>

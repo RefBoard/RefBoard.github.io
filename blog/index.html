@@ -1,320 +1,167 @@
-<!DOCTYPE html>
-<html lang="en">
-
+<!doctype html>
+<html lang="ko">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description"
-        content="RefBoard Blog - Tips, tutorials, and updates for digital artists using reference boards">
-    <meta name="keywords" content="RefBoard blog, digital art tips, reference board tutorials, artist workflow">
-    <title>Blog - RefBoard | Tips & Tutorials for Artists</title>
-    <link rel="stylesheet" href="../style.css">
-    <style>
-        .blog-container {
-            max-width: 1200px;
-            margin: 80px auto 40px;
-            padding: 0 20px;
-        }
-
-        .blog-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
-            gap: 30px;
-            margin-top: 40px;
-        }
-
-        .blog-card {
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 16px;
-            overflow: hidden;
-            transition: all 0.3s ease;
-            cursor: pointer;
-        }
-
-        .blog-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.3);
-            border-color: rgba(59, 130, 246, 0.5);
-        }
-
-        .blog-card-image {
-            width: 100%;
-            height: 200px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 3em;
-        }
-
-        .blog-card-content {
-            padding: 24px;
-        }
-
-        .blog-card-title {
-            font-size: 1.5em;
-            font-weight: 600;
-            color: #3b82f6;
-            margin-bottom: 12px;
-        }
-
-        .blog-card-meta {
-            color: #9ca3af;
-            font-size: 0.9em;
-            margin-bottom: 16px;
-        }
-
-        .blog-card-excerpt {
-            color: #d1d5db;
-            line-height: 1.6;
-            margin-bottom: 20px;
-        }
-
-        .read-more {
-            color: #60a5fa;
-            font-weight: 600;
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .read-more:hover {
-            color: #3b82f6;
-        }
-    </style>
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3835772846253175" crossorigin="anonymous"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>블로그 — 창작 워크플로우 · 레퍼런스 보드 · 로컬 파이프라인 | amtool</title>
+  <meta name="description" content="디지털 아티스트와 크리에이터를 위한 레퍼런스 보드 설계, 컷 단위 프로젝트 폴더 관리, 오버레이 드로잉, PSD·EXR 검수, NAS 협업, BYOK AI 및 DollView 연동 실전 아티클 모음.">
+  <link rel="canonical" href="https://www.refboard.org/blog/">
+  <link rel="icon" href="/media/app-icon.png">
+  <link rel="stylesheet" href="/am-site.css">
+  <link rel="stylesheet" href="/am-docs.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3835772846253175" crossorigin="anonymous"></script>
 </head>
-
 <body>
-    <nav class="navbar">
-        <div class="nav-container">
-            <a href="../index.html" class="nav-brand">RefBoard</a>
-            <div class="nav-links">
-                <a href="../guide.html">Guide</a>
-                <a href="../faq.html">FAQ</a>
-                <a href="index.html" class="active">Blog</a>
-                <a href="../changelog.html">Changelog</a>
-                <a href="../contact.html">Contact</a>
-            </div>
-        </div>
+  <header class="nav">
+    <a class="brand" href="/"><img src="/media/app-icon.png" alt="amtool 아이콘" width="32" height="32">amtool</a>
+    <nav aria-label="주 메뉴">
+      <a href="/guide.html">가이드</a>
+      <a href="/blog/" class="active">블로그</a>
+      <a href="/faq.html">FAQ</a>
+      <a href="https://dollview.refboard.org/">DollView</a>
+      <a href="/about.html">소개</a>
     </nav>
+    <a class="small primary" href="https://8553517708668.gumroad.com/l/fjymab" target="_blank" rel="noopener">다운로드 ↗</a>
+  </header>
 
-    <div class="blog-container">
-        <h1 style="text-align: center; font-size: 3em; margin-bottom: 20px;">RefBoard Blog</h1>
-        <p style="text-align: center; color: #9ca3af; font-size: 1.2em; margin-bottom: 50px;">
-            Tips, tutorials, and updates for digital artists
-        </p>
+  <main class="doc-shell">
+    <nav class="breadcrumb" aria-label="현재 위치">
+      <a href="/">홈</a><span>/</span><span>블로그</span>
+    </nav>
+    <header class="doc-hero">
+      <p class="eyebrow">CREATIVE WORKFLOW JOURNAL</p>
+      <h1>amtool 블로그 &amp; 실전 가이드</h1>
+      <p class="doc-lead">디지털 일러스트, 콘셉트 아트, 3D·영상 제작 현장에서 바로 적용할 수 있는 레퍼런스 정리, 로컬 파일 관리, 오버레이 드로잉, AI 파이프라인 및 도구 비교 아티클을 연재합니다.</p>
+      <div class="filter-bar" role="tablist" aria-label="카테고리 필터">
+        <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true">전체 (10)</button>
+        <button class="filter-btn" type="button" data-filter="board" aria-pressed="false">보드·정리 (3)</button>
+        <button class="filter-btn" type="button" data-filter="workflow" aria-pressed="false">워크플로우 (3)</button>
+        <button class="filter-btn" type="button" data-filter="pipeline" aria-pressed="false">AI·파이프라인 (2)</button>
+        <button class="filter-btn" type="button" data-filter="collab" aria-pressed="false">협업·도구비교 (2)</button>
+      </div>
+    </header>
 
-        <div class="blog-grid">
-            <!-- New Blog Posts (Korean) -->
-            <div class="blog-card" onclick="window.location.href='reference-board-guide.html'">
-                <div class="blog-card-image">📋</div>
-                <div class="blog-card-content">
-                    <h2 class="blog-card-title">디자이너를 위한 레퍼런스 보드 활용법</h2>
-                    <div class="blog-card-meta">2024년 1월 15일 · 7분 읽기</div>
-                    <p class="blog-card-excerpt">
-                        레퍼런스 이미지를 효과적으로 관리하고 활용하는 전문 디자이너들의 노하우를 공유합니다.
-                    </p>
-                    <a href="reference-board-guide.html" class="read-more">더 읽기 →</a>
-                </div>
-            </div>
+    <section class="card-grid" id="postGrid" aria-label="블로그 아티클 목록">
+      <a class="doc-card" data-cat="pipeline" href="/blog/amtool-dollview-pipeline.html">
+        <span class="meta-pill">AI·파이프라인</span>
+        <h2>amtool + DollView 조합으로 완성하는 Windows 크리에이터 로컬 파이프라인</h2>
+        <p>EXR·PSD·4K HDR10 영상·3D 모델을 DollView로 초고속 검수하고, 선별된 에셋만 amtool 컷 폴더와 레퍼런스 보드로 넘기는 2단계 로컬 작업 흐름을 정리했습니다.</p>
+        <div class="doc-card-foot"><span>2026.12.15 · 8분 읽기</span><span class="read-link">읽기 →</span></div>
+      </a>
 
-            <div class="blog-card" onclick="window.location.href='team-productivity-tips.html'">
-                <div class="blog-card-image" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">👥
-                </div>
-                <div class="blog-card-content">
-                    <h2 class="blog-card-title">팀 협업 생산성 향상 5가지 팁</h2>
-                    <div class="blog-card-meta">2024년 1월 18일 · 5분 읽기</div>
-                    <p class="blog-card-excerpt">
-                        원격 팀 협업의 생산성을 극대화하는 실전 팁. RefBoard로 더 효율적인 디자인 협업을 경험하세요.
-                    </p>
-                    <a href="team-productivity-tips.html" class="read-more">더 읽기 →</a>
-                </div>
-            </div>
+      <a class="doc-card" data-cat="pipeline" href="/blog/ai-generation-workflow.html">
+        <span class="meta-pill">AI·파이프라인</span>
+        <h2>개인 API 키(BYOK) 기반 AI 이미지·영상 생성 결과를 레퍼런스 보드와 컷에 연결하는 방법</h2>
+        <p>다운로드 폴더에 뒤섞이는 AI 시안 파일을 끝내고, 프롬프트 의도·선별 기준·레퍼런스 보드 드래그와 최종 편집기 후작업까지 한 공간에서 관리하는 실전 전략.</p>
+        <div class="doc-card-foot"><span>2026.12.08 · 8분 읽기</span><span class="read-link">읽기 →</span></div>
+      </a>
 
-            <div class="blog-card" onclick="window.location.href='refboard-vs-others.html'">
-                <div class="blog-card-image" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">⚖️
-                </div>
-                <div class="blog-card-content">
-                    <h2 class="blog-card-title">RefBoard vs 다른 도구: 무엇이 다른가?</h2>
-                    <div class="blog-card-meta">2024년 1월 20일 · 6분 읽기</div>
-                    <p class="blog-card-excerpt">
-                        Miro, Figma, Pinterest와 RefBoard의 차이점을 비교 분석합니다. 레퍼런스 관리에 최적화된 RefBoard만의 강점.
-                    </p>
-                    <a href="refboard-vs-others.html" class="read-more">더 읽기 →</a>
-                </div>
-            </div>
+      <a class="doc-card" data-cat="collab" href="/blog/remote-work-workflow.html">
+        <span class="meta-pill">협업·도구비교</span>
+        <h2>NAS·공유 폴더 기반 소규모 아트 팀의 로컬 우선 협업과 보드 위치 링크 공유법</h2>
+        <p>대용량 원본을 외부 클라우드에 올릴 수 없는 스튜디오 환경에서 UNC 경로(\\\\NAS) 규칙과 amtool://board 좌표 링크로 정확한 피드백을 주고받는 방법.</p>
+        <div class="doc-card-foot"><span>2026.11.30 · 8분 읽기</span><span class="read-link">읽기 →</span></div>
+      </a>
 
-            <div class="blog-card" onclick="window.location.href='remote-work-workflow.html'">
-                <div class="blog-card-image" style="background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);">🏠
-                </div>
-                <div class="blog-card-content">
-                    <h2 class="blog-card-title">원격 근무 디자이너를 위한 워크플로우</h2>
-                    <div class="blog-card-meta">2024년 1월 22일 · 6분 읽기</div>
-                    <p class="blog-card-excerpt">
-                        재택근무 및 원격 팀 환경에서 효율적으로 일하는 디자이너의 워크플로우를 소개합니다.
-                    </p>
-                    <a href="remote-work-workflow.html" class="read-more">더 읽기 →</a>
-                </div>
-            </div>
+      <a class="doc-card" data-cat="board" href="/blog/resource-management.html">
+        <span class="meta-pill">보드·정리</span>
+        <h2>컬러 팔레트·텍스처·3D 에셋·HDRI까지 크리에이티브 리소스 라이브러리 구축 가이드</h2>
+        <p>수년간 쌓이는 브러시, PBR 텍스처, HDRI 스카이돔, 레퍼런스 팩을 재사용 가능한 마스터 라이브러리와 프로젝트 스냅샷으로 분리 관리하는 체계.</p>
+        <div class="doc-card-foot"><span>2026.11.23 · 8분 읽기</span><span class="read-link">읽기 →</span></div>
+      </a>
 
-            <div class="blog-card" onclick="window.location.href='project-management.html'">
-                <div class="blog-card-image" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">📊
-                </div>
-                <div class="blog-card-content">
-                    <h2 class="blog-card-title">RefBoard로 프로젝트 관리하기</h2>
-                    <div class="blog-card-meta">2024년 1월 24일 · 5분 읽기</div>
-                    <p class="blog-card-excerpt">
-                        디자인 프로젝트를 RefBoard로 체계적으로 관리하는 방법. 초기 리서치부터 최종 납품까지 전체 프로세스.
-                    </p>
-                    <a href="project-management.html" class="read-more">더 읽기 →</a>
-                </div>
-            </div>
+      <a class="doc-card" data-cat="collab" href="/blog/refboard-vs-others.html">
+        <span class="meta-pill">협업·도구비교</span>
+        <h2>레퍼런스 관리 도구 비교: PureRef · Eagle · Miro · Pinterest 그리고 amtool의 선택 기준</h2>
+        <p>무조건 좋은 도구는 없습니다. 저장 방식, 오프라인 보안, 컷 파일 관리, 오버레이 드로잉, 비용 구조 관점에서 작업 스타일별 최적 도구 조합을 객관적으로 비교합니다.</p>
+        <div class="doc-card-foot"><span>2026.11.16 · 9분 읽기</span><span class="read-link">읽기 →</span></div>
+      </a>
 
-            <div class="blog-card" onclick="window.location.href='image-organization.html'">
-                <div class="blog-card-image" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">🗂️
-                </div>
-                <div class="blog-card-content">
-                    <h2 class="blog-card-title">이미지 정리의 과학</h2>
-                    <div class="blog-card-meta">2024년 1월 26일 · 6분 읽기</div>
-                    <p class="blog-card-excerpt">
-                        효율적인 이미지 파일 관리와 정리 시스템을 구축하는 방법. 디자이너를 위한 실용적인 팁과 도구.
-                    </p>
-                    <a href="image-organization.html" class="read-more">더 읽기 →</a>
-                </div>
-            </div>
+      <a class="doc-card" data-cat="workflow" href="/blog/workflow-optimization.html">
+        <span class="meta-pill">워크플로우</span>
+        <h2>싱글·듀얼 모니터 오버레이 드로잉 세팅법: 불투명도·항상 위·클릭 통과 실전 활용</h2>
+        <p>Alt+Tab 창 전환을 절반 이하로 줄이는 모니터 배치, 액정 타블렛용 클릭 통과 세팅, 집중 모드 단축키 구성까지 실제 작업 환경별 설정 가이드.</p>
+        <div class="doc-card-foot"><span>2026.11.09 · 7분 읽기</span><span class="read-link">읽기 →</span></div>
+      </a>
 
-            <div class="blog-card" onclick="window.location.href='workflow-optimization.html'">
-                <div class="blog-card-image" style="background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);">⚡
-                </div>
-                <div class="blog-card-content">
-                    <h2 class="blog-card-title">크리에이티브 워크플로우 최적화</h2>
-                    <div class="blog-card-meta">2024년 1월 28일 · 7분 읽기</div>
-                    <p class="blog-card-excerpt">
-                        디자이너의 작업 흐름을 개선하고 창의성을 극대화하는 실전 전략. 시간을 절약하면서 더 나은 결과물.
-                    </p>
-                    <a href="workflow-optimization.html" class="read-more">더 읽기 →</a>
-                </div>
-            </div>
+      <a class="doc-card" data-cat="board" href="/blog/image-organization.html">
+        <span class="meta-pill">보드·정리</span>
+        <h2>수천 장의 레퍼런스 이미지·영상, 폴더 한계를 넘는 로컬 우선 정리 시스템</h2>
+        <p>단일 계층 폴더가 무너지는 이유를 짚고, 고정 2단계 아카이브 + 프로젝트별 .amboard 큐레이션 + 3-2-1 로컬 백업으로 유지 가능한 정리 루틴을 만듭니다.</p>
+        <div class="doc-card-foot"><span>2026.11.02 · 8분 읽기</span><span class="read-link">읽기 →</span></div>
+      </a>
 
-            <div class="blog-card" onclick="window.location.href='psd-preview-importance.html'">
-                <div class="blog-card-image" style="background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);">🖼️
-                </div>
-                <div class="blog-card-content">
-                    <h2 class="blog-card-title">PSD 파일 미리보기의 중요성</h2>
-                    <div class="blog-card-meta">2024년 1월 30일 · 5분 읽기</div>
-                    <p class="blog-card-excerpt">
-                        Photoshop을 열지 않고도 PSD 파일을 빠르게 확인하는 것이 왜 중요한지 알아봅니다.
-                    </p>
-                    <a href="psd-preview-importance.html" class="read-more">더 읽기 →</a>
-                </div>
-            </div>
+      <a class="doc-card" data-cat="workflow" href="/blog/psd-preview-importance.html">
+        <span class="meta-pill">워크플로우</span>
+        <h2>Photoshop을 매번 열지 않고 PSD·PSB·EXR 작업본을 빠르게 검수하는 실무 전략</h2>
+        <p>수백 MB짜리 레이어 원본을 매번 실행하는 비용을 줄이기 위한 최대 호환성 저장 옵션, 썸네일/미리보기 점검, 버전 비교 워크플로우를 설명합니다.</p>
+        <div class="doc-card-foot"><span>2026.10.26 · 7분 읽기</span><span class="read-link">읽기 →</span></div>
+      </a>
 
-            <div class="blog-card" onclick="window.location.href='realtime-collaboration.html'">
-                <div class="blog-card-image" style="background: linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%);">🤝
-                </div>
-                <div class="blog-card-content">
-                    <h2 class="blog-card-title">실시간 협업이 디자인에 미치는 영향</h2>
-                    <div class="blog-card-meta">2024년 2월 1일 · 6분 읽기</div>
-                    <p class="blog-card-excerpt">
-                        실시간 협업 도구가 디자인 프로세스와 팀 역학에 미치는 긍정적 영향을 분석합니다.
-                    </p>
-                    <a href="realtime-collaboration.html" class="read-more">더 읽기 →</a>
-                </div>
-            </div>
+      <a class="doc-card" data-cat="workflow" href="/blog/project-management.html">
+        <span class="meta-pill">워크플로우</span>
+        <h2>컷(Cut) 단위 일러스트·콘셉트 아트 프로젝트 폴더 구조 설계와 amtool 관리법</h2>
+        <p>'최종_진짜최종_v3.psd' 악몽을 끝내는 표준 폴더 트리, 버전 넘버링, 컷별 .amboard 분리 운영과 납품 아카이브 체크리스트.</p>
+        <div class="doc-card-foot"><span>2026.10.19 · 8분 읽기</span><span class="read-link">읽기 →</span></div>
+      </a>
 
-            <div class="blog-card" onclick="window.location.href='resource-management.html'">
-                <div class="blog-card-image" style="background: linear-gradient(135deg, #fbc2eb 0%, #a6c1ee 100%);">📚
-                </div>
-                <div class="blog-card-content">
-                    <h2 class="blog-card-title">디자인 리소스 관리 베스트 프랙티스</h2>
-                    <div class="blog-card-meta">2024년 2월 3일 · 7분 읽기</div>
-                    <p class="blog-card-excerpt">
-                        전문 디자이너들이 사용하는 리소스 관리 전략. 이미지, 폰트, 컬러 팔레트를 체계적으로 정리하는 방법.
-                    </p>
-                    <a href="resource-management.html" class="read-more">더 읽기 →</a>
-                </div>
-            </div>
+      <a class="doc-card" data-cat="board" href="/blog/reference-board-guide.html">
+        <span class="meta-pill">보드·정리</span>
+        <h2>디지털 아티스트를 위한 레퍼런스 보드 실전 설계 가이드: 4구역 레이아웃과 시선 동선</h2>
+        <p>무작정 이미지를 채워 넣는 무드보드에서 벗어나, 실루엣·재질·조명·컬러 4구역 배치와 노트·화살표 연결로 실제 그림의 완성도를 높이는 법.</p>
+        <div class="doc-card-foot"><span>2026.10.12 · 8분 읽기</span><span class="read-link">읽기 →</span></div>
+      </a>
+    </section>
 
-            <!-- Existing Blog Posts (English) -->
-            <div class="blog-card" onclick="window.location.href='how-to-use-refboard.html'">
-                <div class="blog-card-image">🎨</div>
-                <div class="blog-card-content">
-                    <h2 class="blog-card-title">How to Use RefBoard: A Complete Guide for Artists</h2>
-                    <div class="blog-card-meta">January 16, 2024 · 5 min read</div>
-                    <p class="blog-card-excerpt">
-                        Learn how to set up your first reference board and organize your creative workflow. This
-                        comprehensive guide covers everything from basic navigation to advanced features like grouping
-                        and collaboration.
-                    </p>
-                    <a href="how-to-use-refboard.html" class="read-more">
-                        Read More →
-                    </a>
-                </div>
-            </div>
+    <section class="cta-banner">
+      <div>
+        <p class="eyebrow">DOCUMENTATION &amp; ECOSYSTEM</p>
+        <h2>자매 도구 DollView의 기술 문서도 함께 확인하세요</h2>
+        <p>4K HDR10 색 공간 보존, NVIDIA NVOF 5.0 실시간 프레임 보간, EXR·PSD·3D HDRI 검수 가이드는 DollView 사이트에서 무료로 읽을 수 있습니다.</p>
+      </div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;">
+        <a class="ghost-btn" href="/guide.html">amtool 가이드</a>
+        <a class="primary" href="https://dollview.refboard.org/hdr-interpolation.html" target="_blank" rel="noopener">DollView 기술 문서 ↗</a>
+      </div>
+    </section>
+  </main>
 
-            <div class="blog-card" onclick="window.location.href='keyboard-shortcuts.html'">
-                <div class="blog-card-image" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">⌨️
-                </div>
-                <div class="blog-card-content">
-                    <h2 class="blog-card-title">Master RefBoard: Essential Keyboard Shortcuts</h2>
-                    <div class="blog-card-meta">January 15, 2024 · 4 min read</div>
-                    <p class="blog-card-excerpt">
-                        Speed up your workflow with these essential keyboard shortcuts. From canvas navigation to quick
-                        actions, learn how to work up to 3x faster with RefBoard's powerful shortcuts.
-                    </p>
-                    <a href="keyboard-shortcuts.html" class="read-more">
-                        Read More →
-                    </a>
-                </div>
-            </div>
+  <footer>
+    <a class="brand" href="/">amtool</a>
+    <nav class="footer-links" aria-label="하단 메뉴">
+      <a href="/guide.html">가이드</a>
+      <a href="/blog/">블로그</a>
+      <a href="/faq.html">FAQ</a>
+      <a href="/changelog.html">업데이트</a>
+      <a href="https://dollview.refboard.org/">DollView</a>
+      <a href="/about.html">소개</a>
+      <a href="/contact.html">문의</a>
+      <a href="/privacy.html">개인정보처리방침</a>
+      <a href="/terms.html">이용약관</a>
+      <a href="/disclaimer.html">면책공고</a>
+    </nav>
+    <span>© 2026 amtool · refboard.org</span>
+  </footer>
 
-            <div class="blog-card" onclick="window.location.href='artist-workflow.html'">
-                <div class="blog-card-image" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">💡
-                </div>
-                <div class="blog-card-content">
-                    <h2 class="blog-card-title">10 Tips to Improve Your Artist Workflow with RefBoard</h2>
-                    <div class="blog-card-meta">January 14, 2024 · 6 min read</div>
-                    <p class="blog-card-excerpt">
-                        Discover professional workflows used by digital artists and designers. Learn how to organize
-                        references, create mood boards, and streamline your creative process with RefBoard.
-                    </p>
-                    <a href="artist-workflow.html" class="read-more">
-                        Read More →
-                    </a>
-                </div>
-            </div>
-        </div>
-
-        <div
-            style="text-align: center; margin-top: 80px; padding: 60px 20px; background: rgba(59, 130, 246, 0.1); border-radius: 16px;">
-            <h2 style="color: #60a5fa; margin-bottom: 20px;">Stay Updated</h2>
-            <p style="color: #d1d5db; font-size: 1.1em; max-width: 600px; margin: 0 auto 30px;">
-                Get the latest tips, tutorials, and updates delivered to your inbox. Join our community of digital
-                artists!
-            </p>
-            <div style="display: flex; gap: 12px; max-width: 500px; margin: 0 auto; justify-content: center;">
-                <input type="email" placeholder="Enter your email"
-                    style="flex: 1; padding: 15px 20px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); background: rgba(0,0,0,0.3); color: white; font-size: 1em;">
-                <button
-                    style="padding: 15px 30px; background: #3b82f6; color: white; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 1em;">Subscribe</button>
-            </div>
-        </div>
-    </div>
-
-    <footer style="margin-top: 100px;">
-        <div class="footer-content">
-            <div class="footer-links">
-                <a href="../privacy.html">Privacy</a>
-                <a href="../terms.html">Terms</a>
-                <a href="../contact.html">Contact</a>
-                <a href="../guide.html">Guide</a>
-            </div>
-            <p>&copy; 2024 RefBoard. All rights reserved.</p>
-        </div>
-    </footer>
+  <script>
+    (function () {
+      const buttons = document.querySelectorAll('.filter-btn');
+      const cards = document.querySelectorAll('#postGrid .doc-card');
+      buttons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const target = btn.getAttribute('data-filter');
+          buttons.forEach(function (b) {
+            const active = b === btn;
+            b.classList.toggle('is-active', active);
+            b.setAttribute('aria-pressed', active ? 'true' : 'false');
+          });
+          cards.forEach(function (card) {
+            const match = target === 'all' || card.getAttribute('data-cat') === target;
+            card.style.display = match ? '' : 'none';
+          });
+        });
+      });
+    })();
+  </script>
 </body>
-
 </html>

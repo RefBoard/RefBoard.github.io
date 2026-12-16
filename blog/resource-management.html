@@ -1,110 +1,159 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>디자인 리소스 관리 베스트 프랙티스 - RefBoard Blog</title>
-    <meta name="description" content="전문 디자이너들이 사용하는 리소스 관리 전략. 이미지, 폰트, 컬러 팔레트, 아이콘 등을 체계적으로 정리하는 방법.">
-    <meta name="keywords" content="리소스 관리, 디자인 자산, 파일 정리, RefBoard, 생산성">
-    <link rel="stylesheet"
-        href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
-    <link rel="stylesheet" href="../style.css">
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3835772846253175" crossorigin="anonymous"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>컬러 팔레트·텍스처·3D 에셋·HDRI까지 크리에이티브 리소스 라이브러리 구축 가이드</title>
+  <meta name="description" content="브러시, 컬러 팔레트, PBR 텍스처, 2K/4K HDRI 스카이돔, 3D 프롭, 폰트 등 크리에이티브 리소스를 마스터 라이브러리와 프로젝트 스냅샷으로 분리 관리하고 라이선스까지 추적하는 실무 가이드.">
+  <link rel="canonical" href="https://www.refboard.org/blog/resource-management.html">
+  <link rel="icon" href="/media/app-icon.png">
+  <link rel="stylesheet" href="/am-site.css">
+  <link rel="stylesheet" href="/am-docs.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3835772846253175" crossorigin="anonymous"></script>
 </head>
-
 <body>
-    <header>
-        <div class="container">
-            <a href="../index.html" class="logo"><i class="fa-solid fa-layer-group"></i><span>RefBoard</span></a>
-            <nav><a href="../index.html">홈</a><a href="index.html">Blog</a></nav>
+  <header class="nav">
+    <a class="brand" href="/"><img src="/media/app-icon.png" alt="amtool 아이콘" width="32" height="32">amtool</a>
+    <nav aria-label="주 메뉴">
+      <a href="/guide.html">가이드</a>
+      <a href="/blog/" class="active">블로그</a>
+      <a href="/faq.html">FAQ</a>
+      <a href="https://dollview.refboard.org/">DollView</a>
+      <a href="/about.html">소개</a>
+    </nav>
+    <a class="small primary" href="https://8553517708668.gumroad.com/l/fjymab" target="_blank" rel="noopener">다운로드 ↗</a>
+  </header>
+
+  <main class="doc-shell">
+    <div class="doc-narrow">
+      <nav class="breadcrumb" aria-label="현재 위치">
+        <a href="/">홈</a><span>/</span><a href="/blog/">블로그</a><span>/</span><span>리소스 라이브러리 구축 가이드</span>
+      </nav>
+      <header class="doc-hero">
+        <p class="eyebrow">RESOURCE LIBRARY ARCHITECTURE</p>
+        <h1>컬러 팔레트·텍스처·3D 에셋·HDRI까지 크리에이티브 리소스 라이브러리 구축 가이드</h1>
+        <p class="doc-lead">유료로 사 둔 텍스처 팩과 무료 상업용 폰트, 3D 소품이 프로젝트 폴더마다 중복 복사되어 수백 GB를 차지하고 있다면, <strong>마스터 라이브러리와 라이선스 기록 체계</strong>를 한 번만 잡아 두어야 합니다.</p>
+        <div class="doc-meta">
+          <span class="meta-pill">보드·정리</span>
+          <time datetime="2026-11-23">2026년 11월 23일</time>
+          <span>읽기 약 8분</span>
         </div>
-    </header>
-    <main class="document-page">
-        <div class="container">
-            <article class="blog-post">
-                <h1>디자인 리소스 관리 베스트 프랙티스</h1>
-                <div class="blog-meta"><time>2024년 2월 3일</time></div>
-                <div class="blog-content">
-                    <p class="lead">체계적인 디자인 자산 관리로 프로젝트 효율을 극대화하세요</p>
+      </header>
 
-                    <h2>디자인 리소스란?</h2>
-                    <p>디자인 리소스는 프로젝트에서 재사용 가능한 모든 자산을 말합니다: 이미지, 아이콘, 폰트, 컬러 팔레트, 패턴, 텍스처, UI 컴포넌트 등.</p>
+      <nav class="toc" aria-label="목차">
+        <p class="toc-title">목차</p>
+        <ol>
+          <li><a href="#master-vs-project">마스터 라이브러리 vs 프로젝트 스냅샷 원칙</a></li>
+          <li><a href="#structure">리소스 유형별 권장 디렉터리 및 파일 규칙</a></li>
+          <li><a href="#color-board">컬러 팔레트와 재질 스터디를 .amboard로 시각화하기</a></li>
+          <li><a href="#license">상업 외주 사고를 막는 1분 라이선스 메모 습관</a></li>
+          <li><a href="#3d-hdri">3D 모델(FBX/GLB)과 HDRI·EXR 텍스처 빠른 확인법</a></li>
+        </ol>
+      </nav>
 
-                    <h2>카테고리별 정리</h2>
+      <article class="article-body">
+        <h2 id="master-vs-project">1. 마스터 라이브러리 vs 프로젝트 스냅샷 원칙</h2>
+        <p>크리에이티브 리소스 관리가 엉키는 가장 큰 이유는 <strong>재사용 자산(Asset)</strong>과 <strong>특정 프로젝트 종속 파일(Work)</strong>이 같은 위치에 섞이기 때문입니다. 예를 들어 외주 A를 하면서 내려받은 콘크리트 PBR 텍스처 팩을 <code>Project_A/textures</code>에 넣어 두면, 6개월 뒤 외주 B를 할 때 그 팩이 어디 있었는지 기억나지 않아 다시 내려받게 됩니다.</p>
+        <ul>
+          <li><strong>마스터 라이브러리 (<code>D:\AssetLibrary\</code>)</strong>: 읽기 중심의 중앙 창고입니다. 원본 텍스처 팩, 브러시, 3D 베이스 메쉬, HDRI, 라이선스 문서를 한 번만 정리해 두고 절대 프로젝트 안에서 원본을 직접 수정하지 않습니다.</li>
+          <li><strong>프로젝트 스냅샷 (<code>Project\00_Master\Shared_Assets\</code>)</strong>: 실제로 해당 작품에 채택되어 수정·리컬러된 소수의 리소스만 복사해 넣습니다. 이렇게 분리해 두면 프로젝트가 끝난 뒤 해당 프로젝트 폴더만 통째로 압축·백업해도 깨지는 링크가 없고, 마스터 라이브러리는 언제나 깨끗한 원본 상태를 유지합니다.</li>
+        </ul>
 
-                    <h3>1. 프로젝트별 vs 범용 리소스</h3>
-                    <p>특정 프로젝트에만 사용되는 리소스와 여러 프로젝트에서 재사용할 리소스를 구분하세요. RefBoard에서는 각각 별도의 보드로 관리할 수 있습니다.</p>
+        <h2 id="structure">2. 리소스 유형별 권장 디렉터리 및 파일 규칙</h2>
+        <div class="code-block">D:\AssetLibrary\
+├── 01_Color_Palettes\         # 주제별 컬러 스터디 보드 (.amboard) · .aco/.ase
+├── 02_Textures_PBR\           # Wood / Metal / Fabric / Concrete (2K·4K 구분)
+├── 03_HDRI_Skydomes\          # Studio / Outdoor / Night (.hdr, .exr)
+├── 04_3D_Props_Base\          # 재사용 베이스 메쉬 (.fbx, .glb, .obj)
+├── 05_Brushes_LUTs\           # Photoshop/CSP/Krita 브러시 · 색보정 .cube LUT
+├── 06_Fonts_Commercial\       # 상업용 허용 폰트 + LICENSE.txt 동봉
+└── 07_Ref_Packs\              # 구매한 포즈·의상·건축 포토팩</div>
 
-                    <h3>2. 타입별 분류</h3>
-                    <p>- 레퍼런스 이미지<br>
-                        - UI 아이콘<br>
-                        - 사진/일러스트<br>
-                        - 목업 템플릿<br>
-                        - 폰트 샘플</p>
+        <p>특히 PBR 텍스처와 3D 프롭 폴더는 <strong>해상도와 맵 구성을 폴더명 끝에 표시</strong>(예: <code>Concrete_Wet_4K_PBR</code>)해 두면, 가벼운 배경 원경 작업에 8K 텍스처를 실수로 불러와 렌더링 메모리가 터지는 문제를 방지할 수 있습니다.</p>
 
-                    <h2>메타데이터의 중요성</h2>
-                    <p>각 리소스에 태그, 출처, 라이센스 정보를 기록하세요. 나중에 상업적으로 사용 가능한지 빠르게 확인할 수 있습니다.</p>
+        <h2 id="color-board">3. 컬러 팔레트와 재질 스터디를 .amboard로 시각화하기</h2>
+        <p><code>.aco</code>나 <code>.ase</code> 같은 스와치 파일은 이름만 봐서는 어떤 조명과 분위기에서 어울리는지 감이 오지 않습니다. 컬러와 재질 리소스는 <strong>시각 보드로 묶어 두었을 때 재사용률이 몇 배로 올라갑니다</strong>.</p>
+        <ul>
+          <li><strong>시간대·감정별 컬러 마스터 보드</strong>: <code>BlueHour_Palettes.amboard</code>, <code>WarmInterior_Palettes.amboard</code>처럼 분위기별로 대표 사진 2~3장, 추출한 4~6색 팔레트 카드, 그리고 "하이라이트 채도 억제, 그림자 쿨톤 시프트" 같은 짧은 노트를 화살표로 연결해 둡니다.</li>
+          <li><strong>amtool 오버레이로 즉시 참조</strong>: 새 컷 채색에 들어갈 때 해당 컬러 스터디 보드를 열어 집중 모드로 화면 한쪽에 고정하면, 일관된 색 감각을 프로젝트 끝까지 유지하기가 훨씬 쉬워집니다.</li>
+        </ul>
 
-                    <h2>버전 관리</h2>
-                    <p>로고나 브랜드 가이드라인 같은 핵심 리소스는 버전을 관리하세요. "로고_v1", "로고_v2_final", "로고_v3_진짜최종" 같은 혼란을 피할 수 있습니다.</p>
+        <h2 id="license">4. 상업 외주 사고를 막는 1분 라이선스 메모 습관</h2>
+        <p>무료 배포 텍스처, 폰트, 3D 모델, 포토팩 중에는 '개인 비상업용만 무료', '출처 표기 필수(CC-BY)', '재배포 불가' 조건이 섞여 있는 경우가 많습니다. 상업 프로젝트 납품 직전에 "이 폰트 상업용 써도 되나?"를 다시 찾느라 밤을 새우지 않으려면, 리소스를 마스터 라이브러리에 넣는 바로 그 순간 <strong>30초만 투자해 폴더 안에 <code>_LICENSE.txt</code>를 함께 저장</strong>하세요.</p>
 
-                    <h2>라이센스 추적</h2>
-                    <p>유료 이미지나 폰트의 라이센스 정보를 보드에 메모로 남겨두세요. 법적 문제를 사전에 방지합니다.</p>
-
-                    <h2>정기적인 큐레이션</h2>
-                    <p>매 분기마다 리소스 라이브러리를 점검하세요:<br>
-                        - 더 이상 사용하지 않는 리소스 삭제<br>
-                        - 새로운 트렌드에 맞는 리소스 추가<br>
-                        - 분류 체계 개선</p>
-
-                    <h2>팀과 공유</h2>
-                    <p>RefBoard로 팀 전체가 공통 리소스 라이브러리에 접근할 수 있습니다. 각자 중복해서 다운로드하거나 저장할 필요가 없습니다.</p>
-
-                    <h2>백업 전략</h2>
-                    <p>중요한 리소스는 여러 곳에 백업하세요. RefBoard의 Google Drive 통합으로 자동 백업되지만, 외장 하드나 다른 클라우드에도 추가 백업을 권장합니다.</p>
-
-                    <h2>검색 최적화</h2>
-                    <p>명확하고 일관된 파일명 사용으로 검색이 쉬워집니다. "icon_home_blue_24px.svg"처럼 설명적인 이름을 사용하세요.</p>
-
-                    <h2>인스피레이션 보드</h2>
-                    <p>즉시 사용하지는 않지만 영감을 주는 리소스를 별도 보드에 모아두세요. 나중에 창의성이 막힐 때 큰 도움이 됩니다.</p>
-
-                    <p>결론: 체계적인 리소스 관리는 시간이 걸리지만, 장기적으로 업무 효율을 크게 높입니다. RefBoard로 시작해보세요.</p>
-                </div>
-            </article>
+        <div class="table-wrap">
+          <table class="doc-table">
+            <thead>
+              <tr>
+                <th>필수 기록 항목</th>
+                <th>기록 예시</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>출처 URL &amp; 제작자</strong></td>
+                <td>구매 스토어 링크 또는 공식 배포 페이지 주소</td>
+              </tr>
+              <tr>
+                <td><strong>허용 범위</strong></td>
+                <td>상업적 이용 가능(Commercial OK) / 개인용 한정 / AI 학습 금지 여부</td>
+              </tr>
+              <tr>
+                <td><strong>추가 조건</strong></td>
+                <td>크레딧 표기 필요 여부, 인쇄·굿즈 부수 제한, 영수증 파일명</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
-    </main>
-    <footer>
-        <div class="container">
-            <p>&copy; 2024 RefBoard Team</p>
+
+        <h2 id="3d-hdri">5. 3D 모델(FBX/GLB)과 HDRI·EXR 텍스처 빠른 확인법</h2>
+        <p>리소스 라이브러리에서 가장 확인하기 번거로운 파일이 바로 <code>.fbx</code>, <code>.glb</code>, <code>.obj</code> 3D 소품과 <code>.hdr</code>/<code>.exr</code> 스카이돔입니다. 매번 Blender나 Unreal Engine을 띄워 임포트해 보려면 시간이 너무 오래 걸립니다.</p>
+        <p>이럴 때 <a href="https://dollview.refboard.org/">DollView</a>를 라이브러리 탐색용 기본 뷰어로 연결해 두면, Windows 탐색기에서 3D 모델과 EXR·HDR 파일 썸네일을 바로 보고, 더블클릭 한 번으로 사실적·툰/외곽선 렌더링과 오프라인 2K HDRI 스카이돔 조명 아래에서 3D 형태를 즉시 회전 검수할 수 있습니다. 사용할 소품과 텍스처가 정해지면 해당 파일과 캡처 레퍼런스를 amtool 프로젝트 컷으로 가져와 바로 작업에 투입하세요.</p>
+
+        <div class="callout">
+          <strong>분기에 한 번, '안 쓰는 대용량 팩' 정리하기</strong>
+          <p>리소스 라이브러리는 모으기만 하면 금방 수 TB를 넘깁니다. 1년 동안 한 번도 프로젝트에 복사되지 않은 대용량 포토팩과 중복 8K 텍스처는 외장 콜드 아카이브로 옮기고, 작업 SSD에는 실제 손이 자주 가는 핵심 라이브러리만 남겨 두는 편이 검색 속도와 백업 비용 모두에 유리합니다.</p>
         </div>
-    </footer>
-    <style>
-        .blog-post {
-            max-width: 800px;
-            margin: 0 auto
-        }
+      </article>
 
-        .blog-content {
-            line-height: 1.8
-        }
+      <section class="related-box">
+        <h2>함께 읽으면 좋은 글</h2>
+        <div class="related-grid">
+          <a class="doc-card" href="/blog/image-organization.html">
+            <span class="meta-pill">보드·정리</span>
+            <h3>수천 장의 레퍼런스 이미지·영상 로컬 우선 정리 시스템</h3>
+            <p>2단계 얕은 폴더 구조와 주간 15분 Inbox 정리 루틴.</p>
+          </a>
+          <a class="doc-card" href="/blog/amtool-dollview-pipeline.html">
+            <span class="meta-pill">AI·파이프라인</span>
+            <h3>amtool + DollView Windows 로컬 파이프라인</h3>
+            <p>EXR·HDRI·3D 모델 검수부터 프로젝트 컷 배치까지 연결하기.</p>
+          </a>
+          <a class="doc-card" href="/blog/project-management.html">
+            <span class="meta-pill">워크플로우</span>
+            <h3>컷(Cut) 단위 프로젝트 폴더 구조 설계</h3>
+            <p>마스터 라이브러리에서 고른 자산을 컷 폴더에 깔끔히 안착시키는 법.</p>
+          </a>
+        </div>
+      </section>
+    </div>
+  </main>
 
-        .blog-content h2 {
-            color: #60a5fa;
-            margin-top: 2rem
-        }
-
-        .blog-content h3 {
-            color: #93c5fd;
-            margin-top: 1.5rem
-        }
-
-        .lead {
-            font-size: 1.2rem;
-            margin-bottom: 2rem
-        }
-    </style>
+  <footer>
+    <a class="brand" href="/">amtool</a>
+    <nav class="footer-links" aria-label="하단 메뉴">
+      <a href="/guide.html">가이드</a>
+      <a href="/blog/">블로그</a>
+      <a href="/faq.html">FAQ</a>
+      <a href="/changelog.html">업데이트</a>
+      <a href="https://dollview.refboard.org/">DollView</a>
+      <a href="/about.html">소개</a>
+      <a href="/contact.html">문의</a>
+      <a href="/privacy.html">개인정보처리방침</a>
+      <a href="/terms.html">이용약관</a>
+      <a href="/disclaimer.html">면책공고</a>
+    </nav>
+    <span>© 2026 amtool · refboard.org</span>
+  </footer>
 </body>
-
 </html>

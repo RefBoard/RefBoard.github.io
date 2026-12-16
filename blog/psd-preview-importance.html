@@ -1,91 +1,162 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PSD 파일 미리보기의 중요성 - RefBoard Blog</title>
-    <meta name="description" content="Photoshop을 열지 않고도 PSD 파일을 빠르게 확인하는 것이 왜 중요한지 알아봅니다. RefBoard의 PSD 미리보기 기능 소개.">
-    <meta name="keywords" content="PSD 미리보기, Photoshop, 파일 관리, RefBoard, 디자인 도구">
-    <link rel="stylesheet"
-        href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
-    <link rel="stylesheet" href="../style.css">
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3835772846253175" crossorigin="anonymous"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Photoshop을 매번 열지 않고 PSD·PSB·EXR 작업본을 빠르게 검수하는 실무 전략</title>
+  <meta name="description" content="수백 MB짜리 PSD·PSB·EXR 작업 파일을 매번 Photoshop으로 열어보는 대기 시간을 없애는 최대 호환성 저장 설정, Windows 썸네일 환경, DollView·amtool 연동 검수 전략.">
+  <link rel="canonical" href="https://www.refboard.org/blog/psd-preview-importance.html">
+  <link rel="icon" href="/media/app-icon.png">
+  <link rel="stylesheet" href="/am-site.css">
+  <link rel="stylesheet" href="/am-docs.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3835772846253175" crossorigin="anonymous"></script>
 </head>
-
 <body>
-    <header>
-        <div class="container">
-            <a href="../index.html" class="logo"><i class="fa-solid fa-layer-group"></i><span>RefBoard</span></a>
-            <nav><a href="../index.html">홈</a><a href="index.html">Blog</a></nav>
+  <header class="nav">
+    <a class="brand" href="/"><img src="/media/app-icon.png" alt="amtool 아이콘" width="32" height="32">amtool</a>
+    <nav aria-label="주 메뉴">
+      <a href="/guide.html">가이드</a>
+      <a href="/blog/" class="active">블로그</a>
+      <a href="/faq.html">FAQ</a>
+      <a href="https://dollview.refboard.org/">DollView</a>
+      <a href="/about.html">소개</a>
+    </nav>
+    <a class="small primary" href="https://8553517708668.gumroad.com/l/fjymab" target="_blank" rel="noopener">다운로드 ↗</a>
+  </header>
+
+  <main class="doc-shell">
+    <div class="doc-narrow">
+      <nav class="breadcrumb" aria-label="현재 위치">
+        <a href="/">홈</a><span>/</span><a href="/blog/">블로그</a><span>/</span><span>PSD·EXR 빠른 검수 전략</span>
+      </nav>
+      <header class="doc-hero">
+        <p class="eyebrow">FILE INSPECTION WORKFLOW</p>
+        <h1>Photoshop을 매번 열지 않고 PSD·PSB·EXR 작업본을 빠르게 검수하는 실무 전략</h1>
+        <p class="doc-lead">300MB가 넘는 4K PSD 파일 8개 중에서 어제 조명만 바꾼 버전을 찾기 위해 Photoshop을 일일이 실행하고 있다면, 하루에도 수십 분의 집중력이 로딩 바 앞에서 사라집니다.</p>
+        <div class="doc-meta">
+          <span class="meta-pill">워크플로우</span>
+          <time datetime="2026-10-26">2026년 10월 26일</time>
+          <span>읽기 약 7분</span>
         </div>
-    </header>
-    <main class="document-page">
-        <div class="container">
-            <article class="blog-post">
-                <h1>PSD 파일 미리보기의 중요성</h1>
-                <div class="blog-meta"><time>2024년 1월 30일</time></div>
-                <div class="blog-content">
-                    <p class="lead">Photoshop 없이도 작업 파일을 즉시 확인하는 것이 얼마나 편리한지 알고 계신가요?</p>
+      </header>
 
-                    <h2>PSD 파일 관리의 어려움</h2>
-                    <p>디자이너들은 수백 개의 PSD 파일을 관리합니다. 원하는 파일을 찾기 위해 일일이 Photoshop으로 열어보는 것은 엄청난 시간 낭비입니다. 한 파일을 여는 데만 30초씩
-                        걸린다면?</p>
+      <nav class="toc" aria-label="목차">
+        <p class="toc-title">목차</p>
+        <ol>
+          <li><a href="#cost">편집기를 뷰어처럼 쓸 때 발생하는 숨겨진 비용</a></li>
+          <li><a href="#max-compat">PSD/PSB 미리보기가 깨지지 않게 만드는 저장 옵션의 원리</a></li>
+          <li><a href="#exr-format">EXR · 16/32비트 선형 색 공간 파일 검수 시 주의점</a></li>
+          <li><a href="#two-step">amtool 프로젝트 목록 + DollView GPU 비교 슬라이드 실전 활용</a></li>
+          <li><a href="#checklist">검수 속도를 높이는 5가지 파일 관리 습관</a></li>
+        </ol>
+      </nav>
 
-                    <h2>미리보기가 필요한 순간</h2>
-                    <ul>
-                        <li>과거 프로젝트에서 레퍼런스 찾을 때</li>
-                        <li>팀원이 공유한 파일 빠르게 확인할 때</li>
-                        <li>여러 버전 중 최신 버전 찾을 때</li>
-                        <li>클라이언트에게 진행 상황 보여줄 때</li>
-                    </ul>
+      <article class="article-body">
+        <h2 id="cost">1. 편집기를 뷰어처럼 쓸 때 발생하는 숨겨진 비용</h2>
+        <p>Photoshop, Clip Studio Paint, Blender 같은 제작 툴은 '편집'을 위해 수백 개의 레이어, 마스크, 스마트 오브젝트, 폰트 엔진, 브러시 프리셋을 메모리에 모두 올립니다. 고사양 PC라도 레이어가 100개 이상 쌓인 4K~8K <code>.psd</code>나 2GB를 넘는 <code>.psb</code> 파일을 열면 5~20초씩 걸리고, 여러 버전을 동시에 열어 비교하려 하면 RAM과 스크래치 디스크가 순식간에 포화됩니다.</p>
+        <p>더 큰 문제는 <strong>작업 맥락의 단절</strong>입니다. 단순히 "v03과 v04 중 어느 쪽 피부 톤이 자연스러웠지?"를 3초만 확인하고 싶었을 뿐인데, 무거운 툴이 켜지는 동안 메신저를 보거나 집중력이 흐트러지기 쉽습니다. 따라서 실무에서는 <strong>열람·비교(Inspection)와 편집(Authoring)의 도구를 철저히 분리</strong>해야 합니다.</p>
 
-                    <h2>RefBoard의 PSD 미리보기</h2>
-                    <p>RefBoard는 PSD 파일을 드래그 앤 드롭하면 자동으로 섬네일을 생성합니다. Photoshop을 실행하지 않고도 파일 내용을 즉시 확인할 수 있습니다.</p>
+        <h2 id="max-compat">2. PSD/PSB 미리보기가 깨지지 않게 만드는 저장 옵션의 원리</h2>
+        <p>Windows 탐색기나 외부 뷰어, 레퍼런스 관리 도구가 Photoshop 없이도 PSD를 순식간에 보여줄 수 있는 이유는 파일 내부에 포함된 <strong>합성 미리보기 이미지(Composite Image Data)</strong> 덕분입니다. 모든 레이어를 매번 합성 계산하지 않고, 저장 시점에 만들어 둔 완성본 비트맵만 빠르게 디코딩하는 구조입니다.</p>
+        <ul>
+          <li><strong>Photoshop 환경설정 확인</strong>: <em>편집 → 환경설정 → 파일 처리</em>에서 <strong>'PSD 및 PSB 파일 호환성 최대화'</strong>를 <code>항상</code>(Always)으로 설정해 두세요. 이 옵션이 꺼져 있으면 외부 뷰어나 프로젝트 미리보기에서 빈 흰 화면이나 "호환성 최대화 필요" 안내 이미지만 표시될 수 있습니다.</li>
+          <li><strong>용량 vs 속도의 균형</strong>: 호환성 최대화를 켜면 파일 용량이 10~25% 정도 늘어날 수 있지만, 썸네일 생성과 빠른 검수, 협업자 미리보기에서 절약되는 시간이 용량 비용을 압도합니다.</li>
+          <li><strong>Krita(<code>.kra</code>)와 Clip Studio(<code>.clip</code>)의 구조</strong>: <code>.kra</code> 파일 역시 내부 ZIP 아카이브에 <code>mergedimage.png</code>와 <code>preview.png</code>를 함께 저장하므로, 가벼운 뷰어와 프로젝트 목록에서 빠르게 내용을 식별할 수 있습니다.</li>
+        </ul>
 
-                    <h2>생산성 향상 효과</h2>
-                    <p>실제 사용자 피드백에 따르면 PSD 미리보기 기능으로 파일 검색 시간이 평균 70% 감소했습니다. 하루 1시간을 절약한다면 한 달이면 20시간, 1년이면 240시간입니다.
-                    </p>
+        <h2 id="exr-format">3. EXR · 16/32비트 선형 색 공간 파일 검수 시 주의점</h2>
+        <p>3D 렌더링이나 VFX 합성 작업에서 자주 쓰는 <code>.exr</code>(OpenEXR), <code>.hdr</code>, <code>.tga</code>, <code>.dpx</code> 파일은 일반 JPG/PNG 뷰어로는 아예 열리지 않거나 화면이 새까맣게·하얗게 날아가는 문제가 흔합니다.</p>
 
-                    <h2>레이어 정보도 확인</h2>
-                    <p>단순한 이미지 미리보기를 넘어, 파일명과 수정 날짜 등 메타데이터도 함께 표시되어 버전 관리가 쉬워집니다.</p>
-
-                    <h2>협업 시 장점</h2>
-                    <p>팀원들과 공유할 때 "저 파일 열어봐주세요"라고 요청할 필요 없이 RefBoard 보드에서 바로 확인하고 댓글로 피드백을 남길 수 있습니다.</p>
-
-                    <h2>실행 파일 크기 최적화</h2>
-                    <p>RefBoard는 경량화되어 있어 PSD 미리보기 기능을 사용해도 빠른 속도를 유지합니다. 무거운 Photoshop CC를 매번 실행할 필요가 없습니다.</p>
-
-                    <p>결론: PSD 미리보기는 선택이 아닌 필수입니다. RefBoard로 작업 효율을 높여보세요.</p>
-                </div>
-            </article>
+        <div class="table-wrap">
+          <table class="doc-table">
+            <thead>
+              <tr>
+                <th>파일 형식</th>
+                <th>일반 Windows 사진 앱의 한계</th>
+                <th>실무 검수 시 필요한 처리</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>PSD / PSB</strong></td>
+                <td>기본 미리보기 미지원, 대용량 로딩 불가</td>
+                <td>합성 데이터 고속 디코딩 + Windows 탐색기 썸네일 연동</td>
+              </tr>
+              <tr>
+                <td><strong>EXR / HDR</strong></td>
+                <td>선형(Linear) HDR 값 톤매핑 부재로 명부 클리핑</td>
+                <td>sRGB 감마·노출 보정 및 톤매핑을 적용한 즉시 미리보기</td>
+              </tr>
+              <tr>
+                <td><strong>연번 시퀀스</strong></td>
+                <td>폴더 내 수백 장 프레임이 목록을 뒤덮어 탐색 불가</td>
+                <td>연번 시퀀스(SQ) 자동 묶기 및 휠 스크러빙 재생</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
-    </main>
-    <footer>
-        <div class="container">
-            <p>&copy; 2024 RefBoard Team</p>
+
+        <h2 id="two-step">4. amtool 프로젝트 목록 + DollView GPU 비교 슬라이드 실전 활용</h2>
+        <p>refboard.org 생태계에서는 <strong>amtool</strong>과 무료 올인원 뷰어 <a href="https://dollview.refboard.org/">DollView</a>를 함께 쓰면 무거운 편집기를 띄우지 않고도 검수부터 정리까지 매끄럽게 처리할 수 있습니다.</p>
+        <ol>
+          <li><strong>1단계 — 탐색기 썸네일과 초고속 휠 탐색</strong>: DollView는 JPG/PNG/WebP뿐 아니라 <code>EXR</code>, <code>PSD/PSB</code>, <code>TGA</code>, <code>HDR</code>, <code>DPX</code>, <code>DDS</code>, 다중 페이지 PDF와 Windows 탐색기 썸네일까지 지원합니다. 폴더 안에서 파일 하나만 더블클릭한 뒤 마우스 휠로 <code>v01 → v02 → v03</code> PSD를 0.1초 단위로 넘기며 차이를 확인할 수 있습니다.</li>
+          <li><strong>2단계 — GPU 이미지 비교 슬라이드로 픽셀 단위 대조</strong>: 조명이나 피부 톤 수정 전/후(<code>v03.psd</code> vs <code>v04.psd</code>)를 비교할 때 DollView의 Direct2D GPU 비교 슬라이드에 두 파일을 올리면, 확대와 이동이 동기화된 상태로 경계선을 좌우로 밀며 미세한 디테일 차이를 즉시 검증할 수 있습니다.</li>
+          <li><strong>3단계 — amtool 컷 목록에서 실제 편집으로 연결</strong>: 수정이 필요한 최종 대상 파일이 확정되었을 때만 amtool의 PROJECT 트리에서 해당 <code>.psd</code>나 <code>.kra</code> 파일을 열어 Photoshop/Krita 작업을 이어가고, 비교에서 뽑아낸 레퍼런스는 바로 중앙 보드에 올려둡니다.</li>
+        </ol>
+
+        <div class="callout">
+          <strong>검수와 편집의 황금 분업</strong>
+          <p><strong>DollView</strong>는 "열어보고 고르고 비교하는 눈", <strong>amtool</strong>은 "컷 파일·레퍼런스 보드·AI 시안을 한곳에 묶는 작업대", <strong>Photoshop/Clip Studio/Krita</strong>는 "실제 브러시로 그리는 손"으로 역할을 나누면 PC 메모리 점유율과 작업 피로도가 눈에 띄게 낮아집니다.</p>
         </div>
-    </footer>
-    <style>
-        .blog-post {
-            max-width: 800px;
-            margin: 0 auto
-        }
 
-        .blog-content {
-            line-height: 1.8
-        }
+        <h2 id="checklist">5. 검수 속도를 높이는 5가지 파일 관리 습관</h2>
+        <ul>
+          <li>Photoshop 저장 시 <strong>PSD/PSB 호환성 최대화</strong>를 항상 켜 두기</li>
+          <li>레이어가 많은 최종본과 별도로, 리뷰 제출 직전 <code>_export/</code> 폴더에 100% 품질 PNG 또는 sRGB JPG 스냅샷을 함께 남기기</li>
+          <li>비교 대상 버전들은 파일명 접두를 동일하게(<code>Cut001_v01</code>, <code>Cut001_v02</code>) 맞춰 휠 탐색 시 바로 앞뒤로 붙게 만들기</li>
+          <li>8K 원본을 레퍼런스 보드에 그대로 올리기보다, 참고용으로 충분한 해상도의 레퍼런스 사본을 배치해 보드 로딩 속도를 쾌적하게 유지하기</li>
+          <li>EXR·3D 모델·4K 영상이 섞인 작업 폴더는 <a href="https://dollview.refboard.org/image-3d-guide.html" target="_blank" rel="noopener">DollView 이미지·3D 검수 가이드</a>를 참고해 썸네일 핸들러를 활성화해 두기</li>
+        </ul>
+      </article>
 
-        .blog-content h2 {
-            color: #60a5fa;
-            margin-top: 2rem
-        }
+      <section class="related-box">
+        <h2>함께 읽으면 좋은 글</h2>
+        <div class="related-grid">
+          <a class="doc-card" href="/blog/amtool-dollview-pipeline.html">
+            <span class="meta-pill">AI·파이프라인</span>
+            <h3>amtool + DollView Windows 로컬 파이프라인</h3>
+            <p>두 도구를 연결해 미디어 검수부터 보드 배치까지 끝내는 실전 워크플로우.</p>
+          </a>
+          <a class="doc-card" href="/blog/project-management.html">
+            <span class="meta-pill">워크플로우</span>
+            <h3>컷(Cut) 단위 프로젝트 폴더 구조 설계와 amtool 관리법</h3>
+            <p>버전 파일이 쌓여도 헷갈리지 않는 폴더 트리와 네이밍 규칙.</p>
+          </a>
+          <a class="doc-card" href="/blog/resource-management.html">
+            <span class="meta-pill">보드·정리</span>
+            <h3>컬러 팔레트·텍스처·3D 에셋 리소스 라이브러리 구축 가이드</h3>
+            <p>EXR·HDRI·PBR 텍스처를 재사용 가능하게 아카이빙하는 법.</p>
+          </a>
+        </div>
+      </section>
+    </div>
+  </main>
 
-        .lead {
-            font-size: 1.2rem;
-            margin-bottom: 2rem
-        }
-    </style>
+  <footer>
+    <a class="brand" href="/">amtool</a>
+    <nav class="footer-links" aria-label="하단 메뉴">
+      <a href="/guide.html">가이드</a>
+      <a href="/blog/">블로그</a>
+      <a href="/faq.html">FAQ</a>
+      <a href="/changelog.html">업데이트</a>
+      <a href="https://dollview.refboard.org/">DollView</a>
+      <a href="/about.html">소개</a>
+      <a href="/contact.html">문의</a>
+      <a href="/privacy.html">개인정보처리방침</a>
+      <a href="/terms.html">이용약관</a>
+      <a href="/disclaimer.html">면책공고</a>
+    </nav>
+    <span>© 2026 amtool · refboard.org</span>
+  </footer>
 </body>
-
 </html>

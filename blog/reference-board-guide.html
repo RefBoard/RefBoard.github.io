@@ -1,268 +1,195 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>디자이너를 위한 레퍼런스 보드 활용법 - RefBoard Blog</title>
-    <meta name="description" content="레퍼런스 이미지를 효과적으로 관리하고 활용하는 전문 디자이너들의 노하우를 공유합니다. RefBoard로 창의성을 극대화하세요.">
-    <meta name="keywords" content="레퍼런스 보드, 디자인 레퍼런스, 무드보드, RefBoard, 디자이너 도구">
-
-    <!-- Open Graph Tags -->
-    <meta property="og:title" content="디자이너를 위한 레퍼런스 보드 활용법" />
-    <meta property="og:description" content="레퍼런스 이미지를 효과적으로 관리하고 활용하는 전문 디자이너들의 노하우" />
-    <meta property="og:type" content="article" />
-
-    <link rel="stylesheet"
-        href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="../style.css">
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3835772846253175" crossorigin="anonymous"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>디지털 아티스트를 위한 레퍼런스 보드 실전 설계 가이드 — amtool 블로그</title>
+  <meta name="description" content="이미지를 단순히 쌓아두는 무드보드가 아니라 실제 페인팅·콘셉트 아트의 의사결정 속도를 높이는 4구역 레퍼런스 보드 레이아웃, 시선 동선, 화살표·노트 연결, 좌표 즐겨찾기 활용법.">
+  <link rel="canonical" href="https://www.refboard.org/blog/reference-board-guide.html">
+  <link rel="icon" href="/media/app-icon.png">
+  <link rel="stylesheet" href="/am-site.css">
+  <link rel="stylesheet" href="/am-docs.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3835772846253175" crossorigin="anonymous"></script>
 </head>
-
 <body>
-    <header>
-        <div class="container">
-            <a href="../index.html" class="logo">
-                <i class="fa-solid fa-layer-group"></i>
-                <span>RefBoard</span>
-            </a>
-            <nav>
-                <a href="../index.html">홈</a>
-                <a href="../guide.html">가이드</a>
-                <a href="../faq.html">FAQ</a>
-                <a href="index.html">Blog</a>
-                <a href="../about.html">About</a>
-            </nav>
+  <header class="nav">
+    <a class="brand" href="/"><img src="/media/app-icon.png" alt="amtool 아이콘" width="32" height="32">amtool</a>
+    <nav aria-label="주 메뉴">
+      <a href="/guide.html">가이드</a>
+      <a href="/blog/" class="active">블로그</a>
+      <a href="/faq.html">FAQ</a>
+      <a href="https://dollview.refboard.org/">DollView</a>
+      <a href="/about.html">소개</a>
+    </nav>
+    <a class="small primary" href="https://8553517708668.gumroad.com/l/fjymab" target="_blank" rel="noopener">다운로드 ↗</a>
+  </header>
+
+  <main class="doc-shell">
+    <div class="doc-narrow">
+      <nav class="breadcrumb" aria-label="현재 위치">
+        <a href="/">홈</a><span>/</span><a href="/blog/">블로그</a><span>/</span><span>레퍼런스 보드 실전 설계</span>
+      </nav>
+      <header class="doc-hero">
+        <p class="eyebrow">BOARD DESIGN GUIDE</p>
+        <h1>디지털 아티스트를 위한 레퍼런스 보드 실전 설계 가이드: 4구역 레이아웃과 시선 동선</h1>
+        <p class="doc-lead">레퍼런스를 수십 장 모았는데도 막상 캔버스 앞에서 손이 멈춘다면 자료가 부족한 것이 아니라 <strong>보드의 정보 위계가 무너져 있기 때문</strong>입니다. 작업 단계에 맞춰 눈이 자동으로 따라가는 보드 설계법을 정리했습니다.</p>
+        <div class="doc-meta">
+          <span class="meta-pill">보드·정리</span>
+          <time datetime="2026-10-12">2026년 10월 12일</time>
+          <span>읽기 약 8분</span>
         </div>
-    </header>
+      </header>
 
-    <main class="document-page">
-        <div class="container">
-            <article class="blog-post">
-                <header class="blog-header">
-                    <h1>디자이너를 위한 레퍼런스 보드 활용법</h1>
-                    <div class="blog-meta">
-                        <time datetime="2024-01-15">2024년 1월 15일</time>
-                        <span class="reading-time"><i class="fa-solid fa-clock"></i> 7분 읽기</span>
-                    </div>
-                </header>
+      <nav class="toc" aria-label="목차">
+        <p class="toc-title">목차</p>
+        <ol>
+          <li><a href="#why-fail">레퍼런스 보드가 오히려 작업을 방해하는 3가지 패턴</a></li>
+          <li><a href="#four-zones">실무에서 가장 오래 살아남는 4구역 보드 레이아웃</a></li>
+          <li><a href="#notes-arrows">이미지보다 중요한 '이유 적기' — 노트와 화살표 연결법</a></li>
+          <li><a href="#curate-ratio">수집과 삭제의 황금 비율: 30% 선별 규칙</a></li>
+          <li><a href="#amtool-practice">amtool에서 좌표 즐겨찾기와 오버레이로 보드 활용하기</a></li>
+        </ol>
+      </nav>
 
-                <div class="blog-content">
-                    <p class="lead">
-                        레퍼런스 보드는 디자이너의 창의성을 촉진하는 가장 강력한 도구 중 하나입니다.
-                        이 글에서는 전문 디자이너들이 사용하는 레퍼런스 보드 활용법을 소개합니다.
-                    </p>
+      <article class="article-body">
+        <h2 id="why-fail">1. 레퍼런스 보드가 오히려 작업을 방해하는 3가지 패턴</h2>
+        <p>일러스트나 콘셉트 아트를 시작하기 전에 Pinterest, ArtStation, 영화 스틸컷, 실사 사진을 50~100장씩 긁어와 무한 캔버스에 펼쳐 놓는 일은 흔합니다. 하지만 이렇게 만든 보드가 정작 러프 스케치와 채색 단계에서는 거의 열리지 않거나 오히려 방향을 흐리는 경우가 많습니다. 현업에서 반복적으로 관찰되는 실패 원인은 크게 세 가지입니다.</p>
+        <ul>
+          <li><strong>목적 혼재(Mood vs. Construction 혼동)</strong>: 색감만 참고할 이미지와 해부학·의상 주름 구조를 참고할 사진이 같은 크기로 뒤섞여 있으면, 뇌가 매번 "이 사진에서 뭘 봐야 하지?"를 다시 해석하느라 피로가 쌓입니다.</li>
+          <li><strong>강약 없는 균일 격자 배치</strong>: 핵심 앵커 이미지 2~3장과 보조 참고 자료 40장이 똑같은 타일 크기로 깔려 있으면, 캔버스에서 고개를 돌릴 때마다 시선이 분산됩니다.</li>
+          <li><strong>스타일 충돌 방치</strong>: 회화적 붓 터치 작품과 3D 포토리얼 사진, 셀 애니메이션 프레임이 기준 없이 한 화면에 있으면 중간 톤과 경계선 처리 기준이 계속 흔들립니다.</li>
+        </ul>
+        <p>좋은 레퍼런스 보드는 '예쁜 이미지 모음집'이 아니라 <strong>지금 그리는 컷의 의사결정을 1초 안에 내려주는 계기판</strong>이어야 합니다.</p>
 
-                    <h2>레퍼런스 보드란 무엇인가?</h2>
-                    <p>
-                        레퍼런스 보드(Reference Board)는 디자인 작업에 영감을 주는 이미지, 컬러 팔레트,
-                        타이포그래피, 레이아웃 등을 모아놓은 시각적 컬렉션입니다.
-                        무드보드(Mood Board)와 유사하지만, 레퍼런스 보드는 더 구체적이고 실용적인 참고 자료에 초점을 맞춥니다.
-                    </p>
+        <h2 id="four-zones">2. 실무에서 가장 오래 살아남는 4구역 보드 레이아웃</h2>
+        <p>무한 캔버스에서도 매 프로젝트마다 동일한 좌표 규칙을 정해 두면 시선 이동이 습관화됩니다. 아래 4구역 구조는 캐릭터 원화, 배경 콘셉트, 일러스트 컷 작업 모두에 안정적으로 적용할 수 있습니다.</p>
 
-                    <h2>왜 레퍼런스 보드가 중요한가?</h2>
-                    <p>
-                        많은 디자이너들이 프로젝트를 시작할 때 빈 캔버스 앞에서 막막함을 느낍니다.
-                        레퍼런스 보드는 이러한 "빈 페이지 증후군"을 해결하는 가장 효과적인 방법입니다.
-                    </p>
+        <div class="diagram-card">
+          <svg viewBox="0 0 760 320" role="img" aria-label="레퍼런스 보드 4구역 레이아웃: 좌상단 핵심 앵커, 우상단 조명과 컬러, 좌하단 구조와 디테일, 우하단 실루엣과 텍스트 메모">
+            <rect x="12" y="12" width="358" height="142" rx="10" fill="#1b2133" stroke="#577aff" stroke-width="1.5"/>
+            <text x="28" y="40" fill="#9cb2ff" font-size="12" font-weight="700">ZONE 1 · 좌상단 (Anchor / Direction)</text>
+            <text x="28" y="68" fill="#f4f4f7" font-size="16" font-weight="700">핵심 무드 · 앵커 이미지 (최대 3장)</text>
+            <text x="28" y="96" fill="#b4b9c8" font-size="12.5">• 가장 크게 배치해 전체 톤앤매너의 기준점 유지</text>
+            <text x="28" y="118" fill="#b4b9c8" font-size="12.5">• 컷의 핵심 감정·카메라 앵글·시대감 고정</text>
 
-                    <h3>레퍼런스 보드의 주요 이점:</h3>
-                    <ul>
-                        <li><strong>창의성 자극</strong>: 다양한 시각적 요소들이 새로운 아이디어를 촉발합니다</li>
-                        <li><strong>방향성 설정</strong>: 프로젝트의 비주얼 방향을 명확하게 정의할 수 있습니다</li>
-                        <li><strong>클라이언트 커뮤니케이션</strong>: 추상적인 아이디어를 시각적으로 표현해 더 효과적으로 소통할 수 있습니다</li>
-                        <li><strong>일관성 유지</strong>: 프로젝트 전반에 걸쳐 비주얼 일관성을 유지하는 데 도움이 됩니다</li>
-                    </ul>
+            <rect x="390" y="12" width="358" height="142" rx="10" fill="#191e2b" stroke="#ffffff30"/>
+            <text x="406" y="40" fill="#9cb2ff" font-size="12" font-weight="700">ZONE 2 · 우상단 (Lighting &amp; Color)</text>
+            <text x="406" y="68" fill="#f4f4f7" font-size="16" font-weight="700">광원 · 명도 구조 · 컬러 팔레트</text>
+            <text x="406" y="96" fill="#b4b9c8" font-size="12.5">• 주광/보조광/역광 색온도 및 그림자 채도 기준</text>
+            <text x="406" y="118" fill="#b4b9c8" font-size="12.5">• 실제 채색 시 컬러 스터디 스와치 고정 배치</text>
 
-                    <h2>효과적인 레퍼런스 보드 만들기</h2>
+            <rect x="12" y="168" width="358" height="140" rx="10" fill="#191e2b" stroke="#ffffff30"/>
+            <text x="28" y="196" fill="#9cb2ff" font-size="12" font-weight="700">ZONE 3 · 좌하단 (Anatomy &amp; Material)</text>
+            <text x="28" y="224" fill="#f4f4f7" font-size="16" font-weight="700">구조 · 의상 주름 · 재질 클로즈업</text>
+            <text x="28" y="252" fill="#b4b9c8" font-size="12.5">• 금속/가죽/천/피부 반사광 실사 자료 중심</text>
+            <text x="28" y="274" fill="#b4b9c8" font-size="12.5">• 포즈, 손·발, 소품 결합부 등 정확도 검증용</text>
 
-                    <h3>1. 명확한 목적 설정</h3>
-                    <p>
-                        레퍼런스 보드를 만들기 전에 먼저 목적을 명확히 하세요.
-                        "로고 디자인을 위한 타이포그래피 레퍼런스", "웹사이트 컬러 팔레트 탐색",
-                        "UI 레이아웃 아이디어" 등 구체적인 테마를 정하면 더 집중적인 리서치가 가능합니다.
-                    </p>
-
-                    <h3>2. 다양한 소스에서 수집</h3>
-                    <p>
-                        한 곳에서만 레퍼런스를 수집하면 시각적으로 편향될 수 있습니다.
-                        다음과 같은 다양한 소스를 활용하세요:
-                    </p>
-                    <ul>
-                        <li>Behance, Dribbble 등 디자인 커뮤니티</li>
-                        <li>Pinterest, Instagram 등 소셜 미디어</li>
-                        <li>디자인 매거진 및 서적</li>
-                        <li>실생활 사진 (건축, 자연, 제품 등)</li>
-                        <li>영화, 게임, 애니메이션의 스크린샷</li>
-                    </ul>
-
-                    <h3>3. 체계적으로 정리하기</h3>
-                    <p>
-                        RefBoard를 사용하면 레퍼런스 이미지를 카테고리별로 정리하고,
-                        자유롭게 배치하며, 실시간으로 팀원들과 공유할 수 있습니다.
-                        다음과 같은 방식으로 정리해보세요:
-                    </p>
-                    <ul>
-                        <li><strong>프로젝트별 보드</strong>: 각 프로젝트마다 별도의 보드 생성</li>
-                        <li><strong>요소별 섹션</strong>: 컬러, 타이포그래피, 레이아웃 등으로 구분</li>
-                        <li><strong>우선순위 표시</strong>: 가장 영감을 주는 레퍼런스에 북마크 추가</li>
-                    </ul>
-
-                    <h2>RefBoard로 레퍼런스 관리 최적화하기</h2>
-                    <p>
-                        전통적인 레퍼런스 수집 방법(폴더에 이미지 저장, 브라우저 북마크 등)은
-                        관리가 어렵고 팀 협업에 적합하지 않습니다. RefBoard는 다음과 같은 기능으로 이러한 문제를 해결합니다:
-                    </p>
-
-                    <h3>주요 기능:</h3>
-                    <ul>
-                        <li><strong>드래그 앤 드롭</strong>: 이미지를 자유롭게 배치하고 그룹화</li>
-                        <li><strong>Google Drive 연동</strong>: 모든 레퍼런스가 클라우드에 안전하게 저장</li>
-                        <li><strong>실시간 협업</strong>: 팀원들과 동시에 보드를 편집</li>
-                        <li><strong>PSD 미리보기</strong>: Photoshop 파일도 바로 확인 가능</li>
-                        <li><strong>무제한 보드</strong>: 프로젝트별로 원하는 만큼 보드 생성</li>
-                    </ul>
-
-                    <h2>실전 활용 팁</h2>
-
-                    <h3>프로젝트 초기 단계</h3>
-                    <p>
-                        프로젝트 시작 시 1-2시간 정도 레퍼런스 수집에 투자하세요.
-                        이 시간이 나중에 방향을 잡는 데 드는 시간을 크게 줄여줍니다.
-                    </p>
-
-                    <h3>정기적으로 업데이트</h3>
-                    <p>
-                        레퍼런스 보드는 한 번 만들고 끝나는 것이 아닙니다.
-                        프로젝트가 진행되면서 새로운 영감을 계속 추가하고,
-                        더 이상 관련 없는 레퍼런스는 제거하세요.
-                    </p>
-
-                    <h3>클라이언트와 공유</h3>
-                    <p>
-                        초기 미팅에서 레퍼런스 보드를 공유하면 클라이언트의 기대치를 조율하고
-                        프로젝트 방향에 대한 동의를 얻기 쉬워집니다.
-                    </p>
-
-                    <h2>마무리</h2>
-                    <p>
-                        레퍼런스 보드는 단순한 이미지 컬렉션이 아니라,
-                        디자이너의 창의적 사고를 구체화하는 강력한 도구입니다.
-                        RefBoard를 활용하면 이러한 레퍼런스 보드를 더 효율적으로 관리하고,
-                        팀과 원활하게 협업할 수 있습니다.
-                    </p>
-                    <p>
-                        지금 바로 <a href="../index.html#download" style="color: #60a5fa;">RefBoard를 다운로드</a>하고
-                        여러분만의 레퍼런스 보드를 만들어보세요!
-                    </p>
-                </div>
-
-                <footer class="blog-footer">
-                    <div class="blog-tags">
-                        <span class="tag">레퍼런스 보드</span>
-                        <span class="tag">디자인 팁</span>
-                        <span class="tag">워크플로우</span>
-                    </div>
-                    <div class="blog-share">
-                        <a href="index.html" class="btn-secondary">← 블로그로 돌아가기</a>
-                    </div>
-                </footer>
-            </article>
+            <rect x="390" y="168" width="358" height="140" rx="10" fill="#191e2b" stroke="#ffffff30"/>
+            <text x="406" y="196" fill="#9cb2ff" font-size="12" font-weight="700">ZONE 4 · 우하단 (Iterations &amp; Notes)</text>
+            <text x="406" y="224" fill="#f4f4f7" font-size="16" font-weight="700">내 러프 · AI 시안 · 수정 체크 메모</text>
+            <text x="406" y="252" fill="#b4b9c8" font-size="12.5">• 작업 중 추출한 중간 WIP 캡처 비교</text>
+            <text x="406" y="274" fill="#b4b9c8" font-size="12.5">• "피해야 할 요소(Anti-Reference)" 메모 고정</text>
+          </svg>
+          <p class="diagram-caption">크기와 위치를 고정한 4구역 구조는 작업 단계마다 필요한 시야만 빠르게 확대해 보기 좋습니다.</p>
         </div>
-    </main>
 
-    <footer>
-        <div class="container">
-            <div class="footer-links">
-                <a href="../privacy.html" class="footer-link">개인정보처리방침</a>
-                <a href="../terms.html" class="footer-link">이용약관</a>
-                <a href="../contact.html" class="footer-link">문의하기</a>
-            </div>
-            <p class="copyright">&copy; 2024 RefBoard Team. All rights reserved.</p>
+        <p>특히 <strong>Zone 1(핵심 앵커)</strong>은 절대 3장을 넘기지 않는 것이 중요합니다. 앵커 이미지의 가로 폭을 다른 보조 이미지보다 최소 2배 이상 크게 두면, 보드를 전체 축소해서 볼 때도 프로젝트의 중심 방향이 즉시 눈에 들어옵니다. 반대로 실사 재질이나 소품 구조(Zone 3)는 작업 중간에만 확대해서 참조하므로 아래쪽에 조밀하게 정리해도 괜찮습니다.</p>
+
+        <h2 id="notes-arrows">3. 이미지보다 중요한 '이유 적기' — 노트와 화살표 연결법</h2>
+        <p>어젯밤에 기분 좋게 올려둔 레퍼런스 사진을 다음 날 아침에 다시 보면 "내가 이 사진에서 뭘 가져오려고 했지?" 하고 기억이 안 나는 경우가 많습니다. 사람은 이미지 전체가 아니라 <strong>특정 속성 하나(예: 소매 끝의 접힘, 젖은 아스팔트의 반사 대비, 역광의 림라이트 두께)</strong> 때문에 그 사진을 고르기 때문입니다.</p>
+        <p>amtool 레퍼런스 보드에서는 이미지 옆에 짧은 <strong>텍스트 노트</strong>를 붙이고 <strong>화살표 커넥터</strong>로 구체적인 부위를 가리켜 두는 습관만 들여도 보드의 실용성이 완전히 달라집니다.</p>
+
+        <div class="table-wrap">
+          <table class="doc-table">
+            <thead>
+              <tr>
+                <th>나쁜 메모 (추상적)</th>
+                <th>좋은 메모 (즉시 행동 가능)</th>
+                <th>화살표 연결 대상</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>"분위기 좋음"</td>
+                <td>"배경 안개 명도 65~75% 유지, 근경 실루엣만 진하게"</td>
+                <td>원경 안개 영역 → Zone 2 팔레트 카드</td>
+              </tr>
+              <tr>
+                <td>"옷 참고"</td>
+                <td>"어깨 봉제선 각도와 깃 높이만 참고, 원단은 무광 캔버스로 변경"</td>
+                <td>실사 코트 어깨 부위 → 내 러프 스케치</td>
+              </tr>
+              <tr>
+                <td>"색감 예쁨"</td>
+                <td>"그림자 내부에 푸른 반사광 추가, 하이라이트는 웜 화이트"</td>
+                <td>사진 그림자 경계 → 컬러 스터디 블록</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
-    </footer>
 
-    <style>
-        .blog-post {
-            max-width: 800px;
-            margin: 0 auto;
-        }
+        <p>또 하나 효과적인 기법은 <strong>안티 레퍼런스(Anti-Reference) 메모</strong>입니다. "과도한 네온 채도 금지", "장식 밀도를 얼굴 주변에 몰지 말 것"처럼 피해야 할 기준을 한 줄 적어 두면 채색 후반부에 디테일 과잉으로 그림이 망가지는 실수를 막아 줍니다.</p>
 
-        .blog-header {
-            margin-bottom: 3rem;
-            text-align: center;
-        }
+        <h2 id="curate-ratio">4. 수집과 삭제의 황금 비율: 30% 선별 규칙</h2>
+        <p>초기 리서치 단계에서는 아이디어를 넓히기 위해 50장 이상을 빠르게 모으는 것이 맞습니다. 하지만 <strong>실제 드로잉에 들어가기 직전 10분 동안은 반드시 보드를 다이어트</strong>해야 합니다.</p>
+        <ol>
+          <li><strong>1차 수집(발산)</strong>: 15~20분 타이머를 켜고 머뭇거리지 않고 후보 이미지·영상 클립을 보드 바깥쪽 임시 영역에 쏟아 넣습니다.</li>
+          <li><strong>2차 선별(수렴)</strong>: 전체를 한 화면에 띄운 뒤, 같은 역할이 겹치는 이미지 중 가장 빛과 구조가 선명한 30%만 남기고 나머지는 과감히 보드에서 뺍니다.</li>
+          <li><strong>3차 위계 정렬</strong>: 살아남은 12~18장만 위 4구역에 크기를 달리해 배치하고, 영상 레퍼런스(천의 흔들림, 카메라 움직임 등)는 재생 필요한 1~2개만 옆에 둡니다.</li>
+        </ol>
 
-        .blog-header h1 {
-            font-size: 2.5rem;
-            margin-bottom: 1rem;
-            line-height: 1.3;
-        }
+        <div class="callout">
+          <strong>원본 파일은 지우지 말고 보드에서만 덜어내세요</strong>
+          <p>로컬 폴더의 아카이브 자료를 삭제할 필요는 없습니다. 보드(<code>.amboard</code>)는 현재 컷을 위한 <em>편집된 작업대</em>이므로, 작업대 위를 깨끗하게 유지할수록 채색 속도와 판단력이 올라갑니다.</p>
+        </div>
 
-        .blog-meta {
-            color: rgba(255, 255, 255, 0.6);
-            font-size: 0.95rem;
-        }
+        <h2 id="amtool-practice">5. amtool에서 좌표 즐겨찾기와 오버레이로 보드 활용하기</h2>
+        <p>4구역으로 잘 설계한 보드라도 매번 줌을 당겼다 풀었다 하면 손목이 피로해집니다. amtool에서는 다음 세 가지를 묶어 쓰면 보드가 완전히 작업의 일부로 녹아듭니다.</p>
+        <ul>
+          <li><strong>구역별 좌표 즐겨찾기 등록</strong>: Zone 1(전체 앵커), Zone 2(컬러 팔레트), Zone 3(재질 클로즈업) 세 지점을 좌표 즐겨찾기로 등록해 두면 스케치 → 채색 → 묘사 단계 전환 시 화면을 헤매지 않고 즉시 시점을 바꿀 수 있습니다.</li>
+          <li><strong>채색 단계 집중 모드 전환</strong>: 본격적인 드로잉이 시작되면 집중 모드로 UI 여백을 걷어내고, 필요 시 불투명도와 항상 위·클릭 통과를 켜 편집기 구석에 팔레트와 핵심 앵커만 띄워 둡니다.</li>
+          <li><strong>컷별 <code>.amboard</code> 분리 저장</strong>: 프로젝트 전체 분위기를 잡는 <code>Mood.amboard</code>는 루트에 두고, 개별 장면의 포즈·소품 보드는 <code>Cut_001/Cut001_Ref.amboard</code>처럼 컷 폴더 안에 분리해 두면 보드가 무거워지지 않고 수정 이력 관리도 깔끔해집니다.</li>
+        </ul>
+      </article>
 
-        .blog-meta time,
-        .reading-time {
-            margin: 0 1rem;
-        }
+      <section class="related-box">
+        <h2>함께 읽으면 좋은 글</h2>
+        <div class="related-grid">
+          <a class="doc-card" href="/blog/project-management.html">
+            <span class="meta-pill">워크플로우</span>
+            <h3>컷(Cut) 단위 일러스트·콘셉트 아트 프로젝트 폴더 구조 설계</h3>
+            <p>작업 파일과 컷별 .amboard를 꼬이지 않게 유지하는 폴더 트리 규칙.</p>
+          </a>
+          <a class="doc-card" href="/blog/workflow-optimization.html">
+            <span class="meta-pill">워크플로우</span>
+            <h3>싱글·듀얼 모니터 오버레이 드로잉 세팅법</h3>
+            <p>불투명도·항상 위·클릭 통과와 집중 모드로 창 전환 줄이기.</p>
+          </a>
+          <a class="doc-card" href="/blog/image-organization.html">
+            <span class="meta-pill">보드·정리</span>
+            <h3>수천 장의 레퍼런스 이미지·영상 로컬 우선 정리 시스템</h3>
+            <p>장기 아카이브 폴더와 프로젝트 보드를 분리해 유지하는 전략.</p>
+          </a>
+        </div>
+      </section>
+    </div>
+  </main>
 
-        .blog-content {
-            line-height: 1.8;
-        }
-
-        .blog-content .lead {
-            font-size: 1.2rem;
-            color: rgba(255, 255, 255, 0.9);
-            margin-bottom: 2rem;
-        }
-
-        .blog-content h2 {
-            margin-top: 3rem;
-            margin-bottom: 1rem;
-            color: #60a5fa;
-            font-size: 1.8rem;
-        }
-
-        .blog-content h3 {
-            margin-top: 2rem;
-            margin-bottom: 1rem;
-            color: #93c5fd;
-            font-size: 1.3rem;
-        }
-
-        .blog-content ul {
-            margin: 1rem 0;
-            padding-left: 1.5rem;
-        }
-
-        .blog-content li {
-            margin: 0.5rem 0;
-        }
-
-        .blog-footer {
-            margin-top: 4rem;
-            padding-top: 2rem;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        .blog-tags {
-            margin-bottom: 1.5rem;
-        }
-
-        .tag {
-            display: inline-block;
-            background: rgba(96, 165, 250, 0.2);
-            color: #60a5fa;
-            padding: 0.3rem 1rem;
-            border-radius: 1rem;
-            font-size: 0.9rem;
-            margin-right: 0.5rem;
-        }
-    </style>
+  <footer>
+    <a class="brand" href="/">amtool</a>
+    <nav class="footer-links" aria-label="하단 메뉴">
+      <a href="/guide.html">가이드</a>
+      <a href="/blog/">블로그</a>
+      <a href="/faq.html">FAQ</a>
+      <a href="/changelog.html">업데이트</a>
+      <a href="https://dollview.refboard.org/">DollView</a>
+      <a href="/about.html">소개</a>
+      <a href="/contact.html">문의</a>
+      <a href="/privacy.html">개인정보처리방침</a>
+      <a href="/terms.html">이용약관</a>
+      <a href="/disclaimer.html">면책공고</a>
+    </nav>
+    <span>© 2026 amtool · refboard.org</span>
+  </footer>
 </body>
-
 </html>

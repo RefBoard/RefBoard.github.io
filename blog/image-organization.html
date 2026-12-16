@@ -1,88 +1,166 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>이미지 정리의 과학 - RefBoard Blog</title>
-    <meta name="description" content="효율적인 이미지 파일 관리와 정리 시스템을 구축하는 방법. 디자이너를 위한 실용적인 팁과 도구를 소개합니다.">
-    <meta name="keywords" content="이미지 정리, 파일 관리, 디자이너, RefBoard, 생산성">
-    <link rel="stylesheet"
-        href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
-    <link rel="stylesheet" href="../style.css">
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3835772846253175" crossorigin="anonymous"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>수천 장의 레퍼런스 이미지·영상, 폴더 한계를 넘는 로컬 우선 정리 시스템</title>
+  <meta name="description" content="깊은 하위 폴더 구조가 왜 결국 무너지는지 분석하고, 2단계 얕은 로컬 아카이브 + 프로젝트별 .amboard 큐레이션 + 3-2-1 백업으로 수천 장의 레퍼런스를 유지 관리하는 실전 시스템.">
+  <link rel="canonical" href="https://www.refboard.org/blog/image-organization.html">
+  <link rel="icon" href="/media/app-icon.png">
+  <link rel="stylesheet" href="/am-site.css">
+  <link rel="stylesheet" href="/am-docs.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3835772846253175" crossorigin="anonymous"></script>
 </head>
-
 <body>
-    <header>
-        <div class="container">
-            <a href="../index.html" class="logo"><i class="fa-solid fa-layer-group"></i><span>RefBoard</span></a>
-            <nav><a href="../index.html">홈</a><a href="index.html">Blog</a></nav>
+  <header class="nav">
+    <a class="brand" href="/"><img src="/media/app-icon.png" alt="amtool 아이콘" width="32" height="32">amtool</a>
+    <nav aria-label="주 메뉴">
+      <a href="/guide.html">가이드</a>
+      <a href="/blog/" class="active">블로그</a>
+      <a href="/faq.html">FAQ</a>
+      <a href="https://dollview.refboard.org/">DollView</a>
+      <a href="/about.html">소개</a>
+    </nav>
+    <a class="small primary" href="https://8553517708668.gumroad.com/l/fjymab" target="_blank" rel="noopener">다운로드 ↗</a>
+  </header>
+
+  <main class="doc-shell">
+    <div class="doc-narrow">
+      <nav class="breadcrumb" aria-label="현재 위치">
+        <a href="/">홈</a><span>/</span><a href="/blog/">블로그</a><span>/</span><span>로컬 우선 이미지 정리 시스템</span>
+      </nav>
+      <header class="doc-hero">
+        <p class="eyebrow">LOCAL ASSET ORGANIZATION</p>
+        <h1>수천 장의 레퍼런스 이미지·영상, 폴더 한계를 넘는 로컬 우선 정리 시스템</h1>
+        <p class="doc-lead">디스크에는 분명히 저장해 둔 사진인데 찾을 수 없어서 결국 인터넷에서 다시 검색하고 있다면, 정리 노력이 부족한 것이 아니라 <strong>분류 구조가 인간의 기억 방식과 어긋나 있기 때문</strong>입니다.</p>
+        <div class="doc-meta">
+          <span class="meta-pill">보드·정리</span>
+          <time datetime="2026-11-02">2026년 11월 2일</time>
+          <span>읽기 약 8분</span>
         </div>
-    </header>
-    <main class="document-page">
-        <div class="container">
-            <article class="blog-post">
-                <h1>이미지 정리의 과학</h1>
-                <div class="blog-meta"><time>2024년 1월 26일</time></div>
-                <div class="blog-content">
-                    <p class="lead">체계적인 이미지 관리로 업무 효율을 3배 높이는 방법</p>
+      </header>
 
-                    <h2>왜 이미지 정리가 중요한가?</h2>
-                    <p>디자이너는 평균적으로 하루 업무 시간의 20%를 파일 검색에 소비합니다. 잘 정리된 이미지 라이브러리는 이 시간을 5% 미만으로 줄일 수 있습니다.</p>
+      <nav class="toc" aria-label="목차">
+        <p class="toc-title">목차</p>
+        <ol>
+          <li><a href="#folder-paradox">다계층 폴더 정리가 3개월 안에 무너지는 이유</a></li>
+          <li><a href="#two-layer">'저장고(2단계 얕은 폴더)'와 '작업대(.amboard)'의 분리</a></li>
+          <li><a href="#inbox-routine">다운로드 폴더 폭주를 막는 주간 Inbox 정리 루틴</a></li>
+          <li><a href="#video-gif">정지 이미지와 영상·GIF 레퍼런스 함께 다루기</a></li>
+          <li><a href="#backup">로컬 우선 환경에서 꼭 챙겨야 할 3-2-1 백업 설계</a></li>
+        </ol>
+      </nav>
 
-                    <h2>명명 규칙의 중요성</h2>
-                    <p>파일명은 일관된 규칙을 따라야 합니다:<br>
-                        - 날짜_프로젝트명_버전.확장자 (예: 20240115_로고디자인_v3.psd)<br>
-                        - 소문자와 하이픈 사용 권장<br>
-                        - 한글보다는 영문 사용 (호환성)</p>
+      <article class="article-body">
+        <h2 id="folder-paradox">1. 다계층 폴더 정리가 3개월 안에 무너지는 이유</h2>
+        <p>레퍼런스 정리를 결심한 아티스트들이 가장 먼저 만드는 구조는 대개 이렇습니다: <code>레퍼런스 &gt; 캐릭터 &gt; 의상 &gt; 중세 &gt; 갑옷 &gt; 여성 &gt; 역광</code>. 처음 며칠은 깔끔해 보이지만 곧 결정적인 딜레마에 부딪힙니다.</p>
+        <p>예를 들어 <strong>"비 오는 밤 네온 간판 아래에서 우산을 쓴 인물의 젖은 가죽 코트"</strong> 사진 한 장은 <em>인물·포즈</em>, <em>의상·가죽 재질</em>, <em>야간 조명</em>, <em>도시 배경</em> 네 가지 속성을 동시에 가집니다. 폴더 시스템에서는 하나의 파일이 한 폴더에만 들어갈 수 있기 때문에, 저장할 때마다 "어디에 넣지?"를 고민하게 되고 결국 모든 파일이 <code>새 폴더 (3)</code>이나 <code>Downloads</code>에 쌓여 버립니다.</p>
 
-                    <h2>폴더 구조 vs 태그 시스템</h2>
-                    <p>전통적인 폴더 구조는 한계가 있습니다. 한 이미지가 여러 카테고리에 속할 수 있기 때문입니다. RefBoard는 태그와 북마크로 이 문제를 해결합니다.</p>
+        <h2 id="two-layer">2. '저장고(2단계 얕은 폴더)'와 '작업대(.amboard)'의 분리</h2>
+        <p>수천~수만 장의 레퍼런스를 오래 유지하는 가장 현실적인 해법은 <strong>파일 보관(저장고)과 시각적 맥락 구성(작업대)의 역할을 완전히 분리</strong>하는 것입니다.</p>
 
-                    <h2>주기적인 정리</h2>
-                    <p>월 1회 "정리의 날"을 정해두세요:<br>
-                        - 중복 파일 제거<br>
-                        - 오래된 프로젝트 아카이브<br>
-                        - 북마크 재정리</p>
+        <div class="code-block">D:\RefLibrary\                 # 최대 2단계 깊이까지만 허용하는 '저장고'
+├── 00_Inbox\                  # 방금 저장한 자료 임시 도착지
+├── 01_Anatomy_Pose\           # 인체 · 손발 · 표정 · 동세
+├── 02_Costume_Prop\           # 의상 · 갑옷 · 무기 · 생활 소품
+├── 03_Environment_Arch\       # 건축 · 자연 · 실내 · 거리
+├── 04_Lighting_Color\         # 시간대별 빛 · 날씨 · 영화 스틸컷
+├── 05_Material_Texture\       # 금속 · 천 · 피부 · 젖은 표면 클로즈업
+└── 06_Motion_Video\           # 천/물/연기 움직임 MP4 · WebM · GIF</div>
 
-                    <h2>백업 전략</h2>
-                    <p>RefBoard는 Google Drive에 자동 저장되지만, 중요한 프로젝트는 추가로 로컬 백업을 권장합니다. 3-2-1 백업 룰: 3개 복사본, 2개 다른 미디어, 1개
-                        오프사이트.</p>
+        <ul>
+          <li><strong>저장고는 최대 2단계까지만</strong>: 대분류 6~8개 안에 1단계 하위 폴더(예: <code>04_Lighting_Color/Night_Rain</code>)까지만 허용합니다. 저장할 때 2초 이상 고민하지 않는 것이 핵심입니다.</li>
+          <li><strong>다중 속성은 보드(<code>.amboard</code>)에서 교차 조합</strong>: 실제 작업을 할 때는 저장고의 여러 폴더에서 필요한 이미지만 끌어와 해당 프로젝트 전용 <code>.amboard</code> 위에 조합합니다. 같은 비 오는 가죽 코트 사진이라도 A 컷에서는 '야간 조명 보드'에, B 컷에서는 '가죽 재질 보드'에 자유롭게 배치할 수 있고, 원본 파일은 <code>RefLibrary</code> 한 곳에만 유지됩니다.</li>
+        </ul>
 
-                    <h2>시각적 정리의 힘</h2>
-                    <p>RefBoard의 보드 뷰는 섬네일로 한눈에 이미지를 파악할 수 있어 폴더 시스템보다 훨씬 직관적입니다. 색상, 스타일별로 시각적으로 그룹화하세요.</p>
+        <h2 id="inbox-routine">3. 다운로드 폴더 폭주를 막는 주간 Inbox 정리 루틴</h2>
+        <p>매일 밤 이미지를 정리하려고 하면 마감 기간에 100% 포기하게 됩니다. 대신 <strong>평소에는 무조건 <code>00_Inbox</code> 한 곳에만 모으고, 일주일에 딱 한 번 15분만 분류</strong>하는 배치 루틴이 훨씬 오래 갑니다.</p>
+        <ol>
+          <li><strong>브라우저 저장 경로 통일</strong>: 평소 자료를 수집할 때 데스크톱이나 기본 다운로드 폴더 대신 <code>00_Inbox</code>(또는 프로젝트 <code>_inbox</code>)에 바로 저장합니다.</li>
+          <li><strong>15분 고속 선별</strong>: 주말이나 월요일 오전, 가벼운 뷰어(DollView 등)로 <code>00_Inbox</code>를 휠로 빠르게 넘기며 저해상도·중복·막상 보니 평범한 이미지의 절반을 과감히 삭제합니다.</li>
+          <li><strong>대분류 6개 폴더로 드래그 이동</strong>: 남은 자료만 01~06 폴더로 옮깁니다. 파일명을 일일이 바꿀 필요는 없으며, 꼭 기억해야 할 출처나 작가명이 있을 때만 폴더 또는 보드 메모에 남겨 둡니다.</li>
+        </ol>
 
-                    <p>결론: 체계적인 이미지 관리는 단순히 깔끔함을 넘어 생산성 향상의 핵심입니다.</p>
-                </div>
-            </article>
+        <h2 id="video-gif">4. 정지 이미지와 영상·GIF 레퍼런스 함께 다루기</h2>
+        <p>최근 일러스트·게임 이펙트·콘셉트 작업에서는 정지 사진만으로 파악하기 어려운 <strong>옷자락의 관성, 연기 확산, 카메라 패닝, 수면 반사</strong>를 참고하기 위해 짧은 MP4·WebM 클립이나 애니메이션 GIF를 함께 수집하는 경우가 많습니다.</p>
+        <p>영상 레퍼런스를 별도 미디어 플레이어 창에 띄워 두면 화면이 금방 복잡해집니다. amtool 레퍼런스 보드에서는 이미지와 영상을 같은 캔버스 공간에 나란히 배치하고 노트와 화살표로 연결할 수 있어, "이 영상의 광원 움직임 + 옆 사진의 재질"을 한눈에 비교하기에 유리합니다. 다만 1GB가 넘는 원본 영화 파일을 통째로 올리기보다는 참고할 5~15초 구간만 짧게 잘라 <code>06_Motion_Video</code>에 두면 로딩 속도와 디스크 효율이 훨씬 좋아집니다.</p>
+
+        <h2 id="backup">5. 로컬 우선 환경에서 꼭 챙겨야 할 3-2-1 백업 설계</h2>
+        <p>클라우드 종속 없이 로컬 SSD에 자료를 보관하면 검색·로딩 속도가 압도적으로 빠르고 계정 정지나 서비스 종료 위험이 없습니다. 대신 물리적 디스크 고장에 대비한 최소한의 안전장치로 <strong>3-2-1 백업 원칙</strong>을 세팅해 두어야 합니다.</p>
+
+        <div class="table-wrap">
+          <table class="doc-table">
+            <thead>
+              <tr>
+                <th>구분</th>
+                <th>구성 예시</th>
+                <th>동기화 주기</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>원본 1 (작업 SSD)</strong></td>
+                <td>PC 내부 NVMe SSD (<code>D:\RefLibrary</code>, <code>D:\Projects</code>)</td>
+                <td>실시간 작업</td>
+              </tr>
+              <tr>
+                <td><strong>사본 2 (로컬 별도 매체)</strong></td>
+                <td>외장 SSD 또는 가정·스튜디오 NAS (미러링 백업)</td>
+                <td>매일 밤 또는 주 1회 자동 동기화</td>
+              </tr>
+              <tr>
+                <td><strong>사본 3 (오프사이트)</strong></td>
+                <td>암호화 클라우드 또는 다른 물리 위치의 외장 디스크</td>
+                <td>월 1회 및 프로젝트 납품 완료 직후</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
-    </main>
-    <footer>
-        <div class="container">
-            <p>&copy; 2024 RefBoard Team</p>
+
+        <div class="callout">
+          <strong>핵심 요약</strong>
+          <p>완벽한 분류 체계를 만들려다 지치는 것보다, <strong>6개 대분류 얕은 폴더 + 주 1회 15분 <code>00_Inbox</code> 비우기 + 컷별 <code>.amboard</code> 조합</strong>이라는 단순한 시스템이 3년 뒤에도 살아남습니다.</p>
         </div>
-    </footer>
-    <style>
-        .blog-post {
-            max-width: 800px;
-            margin: 0 auto
-        }
+      </article>
 
-        .blog-content {
-            line-height: 1.8
-        }
+      <section class="related-box">
+        <h2>함께 읽으면 좋은 글</h2>
+        <div class="related-grid">
+          <a class="doc-card" href="/blog/resource-management.html">
+            <span class="meta-pill">보드·정리</span>
+            <h3>컬러 팔레트·텍스처·3D 에셋 리소스 라이브러리 구축</h3>
+            <p>이미지 외에 PBR 텍스처, HDRI, 브러시까지 통합 관리하는 법.</p>
+          </a>
+          <a class="doc-card" href="/blog/reference-board-guide.html">
+            <span class="meta-pill">보드·정리</span>
+            <h3>디지털 아티스트를 위한 레퍼런스 보드 실전 설계 가이드</h3>
+            <p>저장고에서 고른 이미지를 4구역 보드에 배치하는 실전 공식.</p>
+          </a>
+          <a class="doc-card" href="/blog/refboard-vs-others.html">
+            <span class="meta-pill">협업·도구비교</span>
+            <h3>PureRef · Eagle · Miro · Pinterest vs amtool 비교</h3>
+            <p>로컬 라이브러리 도구와 보드 도구의 역할 분담 기준.</p>
+          </a>
+        </div>
+      </section>
+    </div>
+  </main>
 
-        .blog-content h2 {
-            color: #60a5fa;
-            margin-top: 2rem
-        }
-
-        .lead {
-            font-size: 1.2rem;
-            margin-bottom: 2rem
-        }
-    </style>
+  <footer>
+    <a class="brand" href="/">amtool</a>
+    <nav class="footer-links" aria-label="하단 메뉴">
+      <a href="/guide.html">가이드</a>
+      <a href="/blog/">블로그</a>
+      <a href="/faq.html">FAQ</a>
+      <a href="/changelog.html">업데이트</a>
+      <a href="https://dollview.refboard.org/">DollView</a>
+      <a href="/about.html">소개</a>
+      <a href="/contact.html">문의</a>
+      <a href="/privacy.html">개인정보처리방침</a>
+      <a href="/terms.html">이용약관</a>
+      <a href="/disclaimer.html">면책공고</a>
+    </nav>
+    <span>© 2026 amtool · refboard.org</span>
+  </footer>
 </body>
-
 </html>

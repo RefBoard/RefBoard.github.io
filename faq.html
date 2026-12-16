@@ -1,257 +1,153 @@
-<!DOCTYPE html>
-<html lang="en">
-
+<!doctype html>
+<html lang="ko">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description"
-        content="Frequently asked questions about RefBoard - The ultimate reference board tool for artists and designers">
-    <meta name="keywords" content="RefBoard FAQ, reference board help, digital art tool questions">
-    <title>FAQ - RefBoard | Reference Board Tool for Artists</title>
-    <link rel="stylesheet" href="style.css">
-    <style>
-        .faq-container {
-            max-width: 900px;
-            margin: 80px auto 40px;
-            padding: 0 20px;
-        }
-
-        .faq-item {
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 12px;
-            padding: 24px;
-            margin-bottom: 20px;
-            transition: all 0.3s ease;
-        }
-
-        .faq-item:hover {
-            background: rgba(255, 255, 255, 0.08);
-            border-color: rgba(59, 130, 246, 0.5);
-        }
-
-        .faq-question {
-            font-size: 1.4em;
-            font-weight: 600;
-            color: #3b82f6;
-            margin-bottom: 12px;
-        }
-
-        .faq-answer {
-            color: #d1d5db;
-            line-height: 1.8;
-            font-size: 1.1em;
-        }
-
-        .faq-section {
-            margin-bottom: 60px;
-        }
-
-        .faq-section h2 {
-            color: #60a5fa;
-            font-size: 2em;
-            margin-bottom: 30px;
-            border-bottom: 2px solid rgba(59, 130, 246, 0.3);
-            padding-bottom: 10px;
-        }
-    </style>
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3835772846253175" crossorigin="anonymous"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>자주 묻는 질문 (FAQ) — amtool · refboard.org</title>
+  <meta name="description" content="amtool 설치, Gumroad 다운로드, 지원 편집기(Photoshop·Clip Studio·Krita), AI API 키 연결, 보드 위치 링크 공유, 기존 RefBoard 호환성 등 자주 묻는 질문과 답변.">
+  <link rel="canonical" href="https://www.refboard.org/faq.html">
+  <link rel="icon" href="/media/app-icon.png">
+  <link rel="stylesheet" href="/am-site.css">
+  <link rel="stylesheet" href="/am-docs.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3835772846253175" crossorigin="anonymous"></script>
 </head>
-
 <body>
-    <nav class="navbar">
-        <div class="nav-container">
-            <a href="index.html" class="nav-brand">RefBoard</a>
-            <div class="nav-links">
-                <a href="guide.html">Guide</a>
-                <a href="faq.html" class="active">FAQ</a>
-                <a href="blog/index.html">Blog</a>
-                <a href="changelog.html">Changelog</a>
-                <a href="contact.html">Contact</a>
-            </div>
-        </div>
+  <header class="nav">
+    <a class="brand" href="/"><img src="/media/app-icon.png" alt="amtool 아이콘" width="32" height="32">amtool</a>
+    <nav aria-label="주 메뉴">
+      <a href="/guide.html">가이드</a>
+      <a href="/blog/">블로그</a>
+      <a href="/faq.html" class="active">FAQ</a>
+      <a href="https://dollview.refboard.org/">DollView</a>
+      <a href="/about.html">소개</a>
     </nav>
+    <a class="small primary" href="https://8553517708668.gumroad.com/l/fjymab" target="_blank" rel="noopener">다운로드 ↗</a>
+  </header>
 
-    <div class="faq-container">
-        <h1 style="text-align: center; margin-bottom: 50px; font-size: 3em;">Frequently Asked Questions</h1>
-
-        <div class="faq-section">
-            <h2>🚀 Getting Started</h2>
-
-            <div class="faq-item">
-                <div class="faq-question">What is RefBoard?</div>
-                <div class="faq-answer">
-                    RefBoard is a powerful reference board tool designed specifically for artists, designers, and
-                    creative professionals. It allows you to organize, manage, and view reference images in a
-                    customizable workspace. Unlike traditional mood boards, RefBoard offers advanced features like
-                    infinite canvas, zoom controls, grouping, and real-time collaboration, making it the perfect tool
-                    for character design, concept art, and creative projects.
-                </div>
-            </div>
-
-            <div class="faq-item">
-                <div class="faq-question">Is RefBoard free to use?</div>
-                <div class="faq-answer">
-                    Yes! RefBoard is completely free to use. You can access the web version at refboard.github.io or
-                    download the desktop application for Windows. All core features including
-                    unlimited boards, image uploads, and Google Drive integration are available at no cost. We believe
-                    in providing powerful tools to the creative community without barriers.
-                </div>
-            </div>
-
-            <div class="faq-item">
-                <div class="faq-question">How do I create my first board?</div>
-                <div class="faq-answer">
-                    Creating your first board is simple! After signing in with your Google account, click the "New
-                    Board" button on the dashboard. Give your board a name (like "Character Design" or "Color Palette"),
-                    and you'll be taken to an infinite canvas where you can start adding reference images. You can drag
-                    and drop images directly onto the canvas, or use the upload button to select multiple files at once.
-                </div>
-            </div>
+  <main class="doc-shell">
+    <div class="doc-narrow">
+      <nav class="breadcrumb" aria-label="현재 위치">
+        <a href="/">홈</a><span>/</span><span>FAQ</span>
+      </nav>
+      <header class="doc-hero">
+        <p class="eyebrow">FREQUENTLY ASKED QUESTIONS</p>
+        <h1>자주 묻는 질문</h1>
+        <p class="doc-lead">amtool 설치, 파일 관리 방식, 외부 편집기 연동, AI API 키 설정, 팀 공유 링크 및 이전 RefBoard와의 차이점에 대해 가장 많이 받는 질문을 정리했습니다.</p>
+        <div class="doc-meta">
+          <span class="meta-pill">14개 핵심 Q&amp;A</span>
+          <span>최종 업데이트 · 2026년 12월 16일</span>
         </div>
+      </header>
 
-        <div class="faq-section">
-            <h2>🎨 Features & Usage</h2>
-
-            <div class="faq-item">
-                <div class="faq-question">What file formats does RefBoard support?</div>
-                <div class="faq-answer">
-                    RefBoard supports all major image and video formats. For images, you can upload JPG, PNG, GIF, WebP,
-                    and SVG files. For videos, we support MP4, WebM, and MOV formats. There's no file size limit for
-                    images, though we recommend keeping individual files under 50MB for optimal performance. All files
-                    are stored securely in your Google Drive.
-                </div>
-            </div>
-
-            <div class="faq-item">
-                <div class="faq-question">How do I organize images on my board?</div>
-                <div class="faq-answer">
-                    RefBoard offers multiple ways to organize your references. You can freely position images anywhere
-                    on the infinite canvas by dragging them. Use the grouping feature to create collections of related
-                    images - simply select multiple items and press Ctrl+G (Cmd+G on Mac). You can resize images
-                    individually, rotate them, and even create nested groups. The search and filter features help you
-                    quickly find specific references in larger boards.
-                </div>
-            </div>
-
-            <div class="faq-item">
-                <div class="faq-question">Can I collaborate with others on a board?</div>
-                <div class="faq-answer">
-                    Yes! RefBoard supports real-time collaboration. To share a board, click the "Share" button in the
-                    top-right corner and add collaborators by their email addresses. You can set permissions to
-                    view-only or edit access. Multiple users can work on the same board simultaneously, with changes
-                    syncing in real-time. This makes RefBoard perfect for team projects, art direction, and remote
-                    collaboration.
-                </div>
-            </div>
-
-            <div class="faq-item">
-                <div class="faq-question">What are the keyboard shortcuts?</div>
-                <div class="faq-answer">
-                    RefBoard has many keyboard shortcuts for efficient workflow: Space+Drag to pan the canvas, Mouse
-                    Wheel to zoom, Ctrl+Z/Y for undo/redo, Ctrl+G to group selected items, Delete to remove items, and
-                    Ctrl+A to select all. Hold Shift while resizing to maintain aspect ratio. Press Ctrl+D to duplicate
-                    selected items. For a complete list, visit our keyboard shortcuts guide in the documentation.
-                </div>
-            </div>
+      <section class="faq-group">
+        <h2>1. 시작하기 · 설치 및 배포</h2>
+        <div class="faq-list">
+          <details open>
+            <summary>amtool은 어떤 프로그램인가요?</summary>
+            <p>amtool은 프로젝트·컷 단위 파일 정리(PROJECT), 무한 캔버스 레퍼런스 보드(REFERENCE), 개인 API 키 기반 AI 이미지·영상 생성(GENERATE)을 하나의 창으로 묶은 Windows용 크리에이티브 워크스페이스입니다. 여러 탐색기 창과 웹 브라우저를 오가는 시간을 줄이고 작업 흐름을 끊지 않고 이어가는 데 초점을 맞췄습니다.</p>
+          </details>
+          <details>
+            <summary>지원하는 운영체제는 무엇인가요?</summary>
+            <p>현재 amtool은 Windows 데스크톱 환경(Windows 10 / 11 64비트)을 대상으로 개발·배포되고 있습니다. macOS 및 Linux 버전은 현재 제공하지 않으며, 향후 지원 계획이 확정되면 <a href="/changelog.html">업데이트 페이지</a>를 통해 안내합니다.</p>
+          </details>
+          <details>
+            <summary>다운로드와 결제는 어디에서 진행되나요?</summary>
+            <p>amtool의 공식 상품 안내, 결제 및 설치 파일 다운로드는 <a href="https://8553517708668.gumroad.com/l/fjymab" target="_blank" rel="noopener">Gumroad 공식 페이지</a>에서 진행됩니다. 구매 후 발급되는 Gumroad 영수증 및 라이브러리에서 언제든지 최신 빌드와 안내 사항을 확인할 수 있습니다.</p>
+          </details>
+          <details>
+            <summary>기존 RefBoard와 어떤 관계이며, 이전 보드 파일도 열리나요?</summary>
+            <p>amtool은 RefBoard의 레퍼런스 보드 아이디어를 바탕으로 프로젝트 관리와 AI 생성 기능을 통합해 새로 설계한 후속 워크스페이스입니다. 내부 데이터 구조가 달라져 이전 RefBoard 파일 형식의 자동 호환은 보장되지 않으므로, 기존 RefBoard로 만든 보드 원본과 이미지 폴더는 반드시 별도로 보관해 주세요.</p>
+          </details>
         </div>
+      </section>
 
-        <div class="faq-section">
-            <h2>💾 Storage & Data</h2>
-
-            <div class="faq-item">
-                <div class="faq-question">Where are my images stored?</div>
-                <div class="faq-answer">
-                    All your images are stored securely in your personal Google Drive account. When you upload an image
-                    to RefBoard, it's automatically saved to a dedicated "RefBoard" folder in your Drive. This means you
-                    have full control over your data, and your images don't take up space on our servers. You can access
-                    these files directly from Google Drive at any time, and they count toward your Google Drive storage
-                    quota.
-                </div>
-            </div>
-
-            <div class="faq-item">
-                <div class="faq-question">Is my data safe and private?</div>
-                <div class="faq-answer">
-                    Absolutely. RefBoard takes privacy seriously. We use Google's secure OAuth authentication and only
-                    request the minimum necessary permissions. Your board data is stored in your own Google Drive
-                    account, encrypted in transit and at rest. We never sell or share your data with third parties. You
-                    can revoke RefBoard's access to your Google account at any time through your Google Account
-                    settings. For more details, please review our Privacy Policy.
-                </div>
-            </div>
-
-            <div class="faq-item">
-                <div class="faq-question">Can I export my boards?</div>
-                <div class="faq-answer">
-                    Yes! You can export your boards in multiple formats. Use the "Export" menu to save your entire board
-                    as a high-resolution PNG image, perfect for presentations or printing. You can also export board
-                    data as JSON for backup purposes or to transfer boards between accounts. Individual images can be
-                    downloaded directly from the board by right-clicking on them.
-                </div>
-            </div>
+      <section class="faq-group">
+        <h2>2. 프로젝트 · 레퍼런스 보드 · 오버레이 작업</h2>
+        <div class="faq-list">
+          <details>
+            <summary>어떤 그래픽 작업 프로그램과 함께 사용할 수 있나요?</summary>
+            <p>Photoshop(<code>.psd</code>), Clip Studio Paint, Krita(<code>.kra</code>) 등 Windows에서 사용하는 주요 디지털 드로잉·편집 도구와 함께 활용할 수 있습니다. 편집기마다 지원하는 파일 열기·연결 방식이 다르므로, 프로젝트 폴더에 원본 파일을 두고 amtool에서 바로 확인·실행하거나 레퍼런스 보드를 화면 위에 겹쳐 놓고 작업하는 방식을 권장합니다.</p>
+          </details>
+          <details>
+            <summary>불투명도·항상 위·클릭 통과 기능은 어떻게 활용하나요?</summary>
+            <p>싱글 모니터나 액정 타블렛에서 캔버스 공간을 넓게 쓰고 싶을 때 유용합니다. 보드 창을 <strong>항상 위(Always on Top)</strong>로 고정하고 <strong>불투명도</strong>를 낮춘 뒤 <strong>클릭 통과(Click-through)</strong>를 켜면, 마우스·타블렛 펜 입력이 보드 아래의 Photoshop이나 Clip Studio Paint로 그대로 전달됩니다. 화면 위 참고 자료를 보면서 구도나 비율을 점검할 수 있으며, 자세한 세팅 팁은 <a href="/blog/workflow-optimization.html">오버레이 드로잉 세팅 가이드</a>에 정리되어 있습니다.</p>
+          </details>
+          <details>
+            <summary>레퍼런스가 많아졌을 때 특정 위치로 빠르게 돌아갈 수 있나요?</summary>
+            <p>네. 대형 보드에서 캐릭터 시트, 컬러 팔레트, 배경 자료 구역 등을 <strong>좌표 즐겨찾기</strong>로 등록해 두면 스크롤이나 축소 탐색 없이 한 번에 해당 위치와 배율로 이동할 수 있습니다. 자주 쓰는 조작은 본인의 왼손 단축키 환경에 맞게 커스터마이징할 수 있습니다.</p>
+          </details>
+          <details>
+            <summary>작업 파일과 보드(.amboard)는 어디에 저장되나요? 외부 서버로 올라가나요?</summary>
+            <p>모든 <code>.amboard</code> 보드 파일과 프로젝트·이미지·영상 파일은 사용자의 Windows PC(또는 사용자가 직접 지정한 로컬 네트워크/NAS 폴더)에만 저장됩니다. 운영자 서버로 작업 파일이 자동 업로드되지 않으므로 미공개 클라이언트 작업물도 안심하고 정리할 수 있습니다. 다만 로컬 저장 구조이므로 외장 드라이브나 클라우드 동기화 폴더를 통한 정기 백업을 권장합니다.</p>
+          </details>
         </div>
+      </section>
 
-        <div class="faq-section">
-            <h2>⚙️ Technical Support</h2>
-
-            <div class="faq-item">
-                <div class="faq-question">What browsers are supported?</div>
-                <div class="faq-answer">
-                    RefBoard works best on modern browsers. We officially support the latest versions of Google Chrome,
-                    Mozilla Firefox, Microsoft Edge, and Safari. For the best experience, we recommend using Chrome or
-                    Edge, as they offer the best performance for our canvas rendering engine. The desktop application
-                    (built with Electron) provides native performance on Windows.
-                </div>
-            </div>
-
-            <div class="faq-item">
-                <div class="faq-question">I'm experiencing slow performance, what can I do?</div>
-                <div class="faq-answer">
-                    If RefBoard feels slow, try these solutions: First, close other browser tabs to free up memory.
-                    Second, reduce the number of high-resolution images on a single board - consider creating multiple
-                    boards for large projects. Third, use the desktop application instead of the web version for better
-                    performance. Fourth, enable hardware acceleration in your browser settings. If issues persist,
-                    contact our support team with details about your system and browser.
-                </div>
-            </div>
-
-            <div class="faq-item">
-                <div class="faq-question">How do I report a bug or request a feature?</div>
-                <div class="faq-answer">
-                    We love hearing from our users! To report bugs or request features, visit our GitHub repository and
-                    create an issue, or contact us directly through the contact form on this website. When reporting
-                    bugs, please include your browser version, operating system, and steps to reproduce the issue. For
-                    feature requests, describe your use case and how the feature would improve your workflow. We review
-                    all feedback and prioritize based on community needs.
-                </div>
-            </div>
+      <section class="faq-group">
+        <h2>3. AI 생성 · API 키 · 요금</h2>
+        <div class="faq-list">
+          <details>
+            <summary>AI 이미지·영상 생성 기능은 추가 구독료가 드나요?</summary>
+            <p>amtool 자체에서 AI 사용량에 대한 별도 월 구독료를 청구하지 않습니다. 사용자가 지원하는 AI 제공사의 <strong>개인 API 키</strong>를 직접 입력해 연결하는 방식(BYOK)이며, 생성에 따른 API 이용 요금과 호출 한도는 해당 AI 제공사의 요금 정책에 따라 별도로 부과됩니다.</p>
+          </details>
+          <details>
+            <summary>AI 생성 기능을 쓰지 않고 프로젝트·레퍼런스 보드만 사용해도 되나요?</summary>
+            <p>물론입니다. API 키를 연결하지 않아도 프로젝트·컷 파일 정리, 레퍼런스 보드 배치·연결, 불투명도·집중 모드·클릭 통과, 좌표 즐겨찾기 및 위치 링크 공유 등 모든 로컬 워크스페이스 기능을 정상적으로 사용할 수 있습니다.</p>
+          </details>
+          <details>
+            <summary>생성된 결과물은 프로젝트나 보드로 어떻게 옮기나요?</summary>
+            <p>GENERATE 패널에서 생성된 이미지·영상 결과물을 별도 다운로드 폴더를 거치지 않고 바로 레퍼런스 보드 캔버스나 프로젝트 컷 폴더로 드래그해 배치할 수 있습니다. 시안 비교부터 최종 편집기 후작업까지 한 화면에서 이어집니다.</p>
+          </details>
         </div>
+      </section>
 
-        <div
-            style="text-align: center; margin: 60px 0; padding: 40px; background: rgba(59, 130, 246, 0.1); border-radius: 12px;">
-            <h2 style="color: #60a5fa; margin-bottom: 20px;">Still have questions?</h2>
-            <p style="color: #d1d5db; font-size: 1.2em; margin-bottom: 30px;">
-                Can't find what you're looking for? We're here to help!
-            </p>
-            <a href="contact.html" class="cta-button"
-                style="display: inline-block; padding: 15px 40px; background: #3b82f6; color: white; text-decoration: none; border-radius: 8px; font-weight: 600;">
-                Contact Support
-            </a>
+      <section class="faq-group">
+        <h2>4. 보드 위치 링크 공유 &amp; DollView 연계</h2>
+        <div class="faq-list">
+          <details>
+            <summary>보드 위치 링크(amtool://board)는 어떻게 공유하며, 왜 파일이 업로드되지 않나요?</summary>
+            <p>보드 내 특정 아이템을 우클릭해 <strong>좌표 주소 복사</strong>를 누르면 <code>https://www.refboard.org/go/#...</code> 형식의 링크가 생성됩니다. 이 링크의 해시(<code>#</code>)에는 보드 파일 경로(<code>.amboard</code>), 아이템 ID, <code>(x, y)</code> 좌표, <code>zoom</code> 배율만 담겨 있습니다. 같은 NAS(<code>\\NAS\Project\...</code>)나 동기화 폴더에 접근할 수 있는 팀원이 링크를 열면 amtool이 그 위치로 바로 이동하며, 링크만으로 파일이 외부 서버에 업로드되거나 전송되지는 않습니다.</p>
+          </details>
+          <details>
+            <summary>공유받은 보드 위치 링크를 클릭했는데 앱이 자동으로 열리지 않습니다.</summary>
+            <p>amtool을 실행한 뒤 <strong>설정 → 프로그램 연동 → '보드 위치 링크 연결 등록'</strong>을 실행해 <code>amtool://</code> 프로토콜을 Windows에 등록해 주세요. 브라우저 보안 정책으로 자동 실행이 막힌 경우에도 <code>/go/</code> 페이지의 <strong>'앱에 붙여넣을 링크 복사'</strong> 버튼을 눌러 amtool 보드 화면에서 <kbd>Ctrl</kbd> + <kbd>V</kbd>를 누르면 즉시 해당 좌표로 이동합니다.</p>
+          </details>
+          <details>
+            <summary>자매 도구인 DollView와는 어떤 차이가 있으며 어떻게 함께 쓰나요?</summary>
+            <p><a href="https://dollview.refboard.org/">DollView</a>는 개인·기업 무료로 제공되는 Windows 올인원 미디어 뷰어입니다. EXR·PSD·PDF·연번 시퀀스(SQ)·4K HDR10 영상(실시간 프레임 보간 및 원본/보간 비교 슬라이드)·FBX/GLB 3D 모델을 초고속으로 열람하고 비교할 때 DollView를 사용하고, 선별된 에셋을 프로젝트 컷과 레퍼런스 보드로 묶어 드로잉·AI 작업으로 이어갈 때 amtool을 함께 쓰면 가장 매끄러운 로컬 파이프라인이 됩니다. 자세한 조합법은 <a href="/blog/amtool-dollview-pipeline.html">amtool + DollView 파이프라인 가이드</a>에서 확인하세요.</p>
+          </details>
         </div>
+      </section>
+
+      <section class="cta-banner">
+        <div>
+          <p class="eyebrow">NEED MORE HELP?</p>
+          <h2>원하는 답변을 찾지 못하셨나요?</h2>
+          <p>단계별 화면 구성과 실전 활용법은 공식 가이드에서 확인하거나 이메일로 직접 문의해 주세요.</p>
+        </div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <a class="ghost-btn" href="/guide.html">사용 가이드</a>
+          <a class="primary" href="/contact.html">문의하기 →</a>
+        </div>
+      </section>
     </div>
+  </main>
 
-    <footer style="margin-top: 100px;">
-        <div class="footer-content">
-            <div class="footer-links">
-                <a href="privacy.html">Privacy</a>
-                <a href="terms.html">Terms</a>
-                <a href="contact.html">Contact</a>
-                <a href="guide.html">Guide</a>
-            </div>
-            <p>&copy; 2024 RefBoard. All rights reserved.</p>
-        </div>
-    </footer>
+  <footer>
+    <a class="brand" href="/">amtool</a>
+    <nav class="footer-links" aria-label="하단 메뉴">
+      <a href="/guide.html">가이드</a>
+      <a href="/blog/">블로그</a>
+      <a href="/faq.html">FAQ</a>
+      <a href="/changelog.html">업데이트</a>
+      <a href="https://dollview.refboard.org/">DollView</a>
+      <a href="/about.html">소개</a>
+      <a href="/contact.html">문의</a>
+      <a href="/privacy.html">개인정보처리방침</a>
+      <a href="/terms.html">이용약관</a>
+      <a href="/disclaimer.html">면책공고</a>
+    </nav>
+    <span>© 2026 amtool · refboard.org</span>
+  </footer>
 </body>
-
 </html>
