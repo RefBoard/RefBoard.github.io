@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ReaPencil for Blender — Blender 4.4·4.5 독립 노드 기반 라인 렌더링 애드온 | refboard.org</title>
+  <meta name="description" content="Blender 4.4·4.5용 독립 라인 렌더링 애드온 ReaPencil for Blender(v0.28.19). Solid·재질·EEVEE/Cycles 뷰 GPU 라인 미리보기, F12 자동 합성, 투명 배경 PNG/RGBA 라인 전용 출력, 재시작 안전 GitHub 업데이트 지원.">
+  <link rel="canonical" href="https://www.refboard.org/tools/reapencil-blender.html">
+  <link rel="icon" href="/media/app-icon.png">
+  <link rel="stylesheet" href="/am-site.css">
+  <link rel="stylesheet" href="/am-docs.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3835772846253175" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div class="read-progress" aria-hidden="true"></div>
+  <a class="skip-link" href="#main-content">본문으로 바로가기</a>
+  <div class="nav-wrap">
+    <header class="nav">
+      <a class="brand" href="/"><img src="/media/app-icon.png" alt="refboard.org amtool 아이콘" width="32" height="32">refboard<span>· amtool &amp; tools</span></a>
+      <nav aria-label="주 메뉴">
+        <a href="/tools/" class="active" aria-current="page">프로그램</a>
+        <a href="/guide.html">가이드</a>
+        <a href="/blog/">블로그</a>
+        <a href="/faq.html">FAQ</a>
+        <a href="/about.html">소개</a>
+      </nav>
+      <a class="small primary" href="https://github.com/trackk81/rea-pencil-for-blender/releases" target="_blank" rel="noopener">릴리스 다운로드 ↗</a>
+    </header>
+  </div>
+
+  <main id="main-content" class="doc-shell">
+    <div class="doc-narrow">
+      <nav class="breadcrumb" aria-label="현재 위치">
+        <a href="/">홈</a><span>/</span><a href="/tools/">프로그램</a><span>/</span><span>ReaPencil for Blender</span>
+      </nav>
+      <header class="doc-hero">
+        <p class="eyebrow">BLENDER 4.4 · 4.5 LINE RENDERING ADD-ON</p>
+        <h1>ReaPencil for Blender</h1>
+        <p class="doc-lead">Blender 4.4 · 4.5를 위해 별도로 설계된 <strong>독립 노드 기반 라인 렌더링 애드온</strong>입니다. 카메라 없이 자유 시점을 돌릴 때도 유지되는 실시간 GPU 라인 미리보기, F12 자동 합성, 투명 배경(PNG/RGBA) 라인 전용 출력과 재시작 안전 자동 업데이트를 제공합니다.</p>
+        <div class="doc-meta">
+          <span class="meta-pill violet">최신 v0.28.19</span>
+          <span>Blender 4.4 · 4.5 (Maya 버전과 별도 제품)</span>
+        </div>
+        <div class="doc-actions">
+          <a class="primary" href="https://github.com/trackk81/rea-pencil-for-blender/releases" target="_blank" rel="noopener">GitHub 릴리스 받기 ↗</a>
+          <a class="secondary-btn" href="/tools/reapencil-maya.html">Maya 버전 보기 →</a>
+        </div>
+      </header>
+
+      <div class="spec-strip">
+        <div class="spec-item"><span>지원 버전</span><strong>Blender 4.4 · 4.5</strong></div>
+        <div class="spec-item"><span>뷰포트 프리뷰</span><strong>Solid · 재질 · EEVEE/Cycles</strong></div>
+        <div class="spec-item"><span>렌더 출력</span><strong>F12 자동 합성 · 투명 RGBA 라인</strong></div>
+        <div class="spec-item"><span>업데이트 방식</span><strong>SHA-256 검증 · 재시작 안전 교체</strong></div>
+      </div>
+
+      <nav class="toc" aria-label="목차">
+        <p class="toc-title">목차</p>
+        <ol>
+          <li><a href="#install">설치 및 시작하기 (Source ZIP 주의)</a></li>
+          <li><a href="#gpu-preview">실시간 GPU 라인 미리보기와 자유 시점 지원</a></li>
+          <li><a href="#render">F12 GPU 선 자동 합성 &amp; 투명 배경 라인만 출력</a></li>
+          <li><a href="#styling">선 굵기·알파 곡선, 거리 감소 및 맵 제어 (v0.28.19)</a></li>
+          <li><a href="#updater">DLL 잠금 안전한 GitHub 인앱 업데이트 구조</a></li>
+          <li><a href="#limits">알려진 제한 및 검증 범위</a></li>
+        </ol>
+      </nav>
+
+      <article class="article-body">
+        <h2 id="install">1. 설치 및 시작하기 (Source ZIP 주의)</h2>
+        <ol>
+          <li><a href="https://github.com/trackk81/rea-pencil-for-blender/releases" target="_blank" rel="noopener">GitHub Releases</a>에서 제품 설치 파일인 <code>rea_pencil_for_blender-버전.zip</code>을 다운로드합니다. (GitHub가 자동 생성하는 <em>Source code (zip)</em> 파일은 설치용이 아닙니다.)</li>
+          <li>Blender에서 <strong>Edit → Preferences → Add-ons → Install from Disk</strong>를 열어 받은 ZIP을 선택하고 애드온을 활성화합니다.</li>
+          <li>3D View 우측 <strong>N 패널 → REA Pencil Line → 라인 편집기 열기</strong>로 노드 그래프 편집을 시작합니다.</li>
+        </ol>
+
+        <h2 id="gpu-preview">2. 실시간 GPU 라인 미리보기와 자유 시점 지원</h2>
+        <p>새 장면에서 기본 미리보기 방식은 <strong>GPU 방식</strong>으로 동작합니다. 기존 Line Art 방식과 달리 카메라가 없는 상태에서도 3D 뷰를 자유롭게 회전·이동하는 동안 선이 끊기지 않고 실시간으로 따라옵니다.</p>
+        <ul>
+          <li><strong>모든 주요 쉐이딩 뷰 지원</strong>: Solid, 재질 미리보기(Material Preview), 그리고 EEVEE / Cycles Rendered 뷰까지 GPU 라인 미리보기를 확인할 수 있습니다.</li>
+          <li><strong>카메라 자동 생성</strong>: 장면에 카메라가 없는 경우 <em>Preview &amp; Render</em> 패널에 <strong>카메라 자동 생성</strong> 버튼이 나타나며, 현재 3D 뷰의 원근·직교 시점을 기준으로 즉시 카메라를 만들어 줍니다(실행 취소 지원).</li>
+          <li><strong>모서리 깊이 밀림 보정</strong>: 기본 큐브 등에서 Line Art의 0.05 월드 단위 깊이 이동 때문에 선이 모서리 옆으로 밀리던 문제를 해결하면서도, Brush Detail에서 의도적으로 지정한 X/Y/Normal Offset은 그대로 유지합니다.</li>
+        </ul>
+
+        <h2 id="render">3. F12 GPU 선 자동 합성 &amp; 투명 배경 라인만 출력</h2>
+        <p>REA 그래프가 구성된 장면에서는 일반 Blender 렌더 흐름과 자연스럽게 이어집니다.</p>
+        <ul>
+          <li><strong>F12 GPU 선 자동 합성</strong>: 기본 켜짐 상태이며, <kbd>F12</kbd> 또는 REA 패널의 <strong>Render</strong>를 누르면 장면에 자체 GPU 선을 자동 합성해 출력합니다. 이때 기존 Line Art 생성 객체와 REA 미리보기 객체는 중복 선이 겹치지 않도록 합성 렌더 중에만 자동 제외되며, 아티스트가 직접 그린 Grease Pencil은 그대로 보존됩니다.</li>
+          <li><strong>투명 배경 라인 전용 패스 출력</strong>: <strong>Preview &amp; Render → GPU 라인만 렌더 · 투명 배경</strong>(또는 Freestyle 기반 라인만 출력)을 사용하면 PNG/RGBA 투명 배경에 선 레이어만 깔끔하게 뽑아 Photoshop이나 Clip Studio, 합성 툴로 바로 넘길 수 있습니다. 출력이 끝나면 임시 변경했던 합성 노드·뷰 레이어·렌더 설정이 자동으로 원래대로 복구됩니다.</li>
+        </ul>
+
+        <h2 id="styling">4. 선 굵기·알파 곡선, 거리 감소 및 맵 제어 (v0.28.19)</h2>
+        <p>세밀한 일러스트 톤의 선 강약을 구현하기 위해 다양한 파라미터를 지원합니다.</p>
+        <ul>
+          <li><strong>Stroke Size · Alpha 및 거리별 감소</strong>: v0.28.19에서는 GPU 프리뷰뿐 아니라 CPU 선 렌더 경로에도 Stroke Size·Alpha와 카메라/기준점 거리별 굵기·투명도 감소를 추가했습니다.</li>
+          <li><strong>맵 및 점선 제어</strong>: 연결된 점선·위상, Color/Size Map의 Screen·Object UV·Object Color 매핑, 메시 깊이를 활용한 숨은 선(Hidden Line) 표현을 지원합니다.</li>
+          <li><strong>Blender 4.5 호환 개선</strong>: v0.28.18~0.28.19에서 Blender 4.5의 미리보기 차단 이슈와 GPU → 일반 미리보기 전환 시 카메라 시점 문제, 재등록 안정성을 개선했습니다.</li>
+        </ul>
+
+        <h2 id="updater">5. DLL 잠금 안전한 GitHub 인앱 업데이트 구조</h2>
+        <p>네이티브 DLL을 포함하는 Blender 애드온을 실행 중에 덮어쓰면 Windows 파일 잠금 오류로 설치가 망가지기 쉽습니다. ReaPencil for Blender는 이를 막기 위해 <strong>재시작 안전 교체(Restart-safe Update)</strong> 구조를 채택했습니다.</p>
+        <ul>
+          <li>패널에서 <strong>업데이트 확인 → 새 버전 다운로드</strong>를 누르면 공식 공개 GitHub Release의 제품명·버전·SHA-256·최소 Blender 버전을 검증해 준비만 마칩니다(시험판은 자동 선택하지 않음).</li>
+          <li>작업 중인 Blender를 강제 종료하지 않으며, 사용자가 저장 후 모든 Blender 프로세스를 닫고 다시 실행할 때 안전하게 설치 폴더를 교체합니다.</li>
+          <li>이전 버전은 같은 <code>addons</code> 디렉터리의 <code>.lea-line-backup-*</code> 폴더에 자동 백업되어 교체 실패 시 즉시 복구됩니다.</li>
+        </ul>
+
+        <h2 id="limits">6. 알려진 제한 및 검증 범위</h2>
+        <div class="callout callout-warn">
+          <strong>검증 범위 참고</strong>
+          <p>원본 Pencil+와 모든 UI·화질·속도가 동일한 복제품이 아니며, Object UV/Object Color와 숨은 선의 동시 사용, CPU Wave 및 닫힌 파형의 원본 일치, Normal 스탬프의 최종 렌더 반투명 중첩 등 일부 항목은 계속 검증·개선 중입니다. 세부 검증 범위는 각 버전의 GitHub <code>RELEASE_NOTES.md</code>를 참고하세요.</p>
+        </div>
+      </article>
+
+      <section class="related-box">
+        <h2>함께 보면 좋은 도구</h2>
+        <div class="related-grid">
+          <a class="doc-card" href="/tools/reapencil-maya.html">
+            <span class="meta-pill violet">Maya 2025</span>
+            <h3>ReaPencil for Maya</h3>
+            <p>Maya 2025용 GPU/DXR 1.1 RTX 프리뷰 및 PNG·SVG·EPS 라인 렌더 플러그인.</p>
+          </a>
+          <a class="doc-card" href="/tools/dollview.html">
+            <span class="meta-pill cyan">올인원 뷰어</span>
+            <h3>DollView</h3>
+            <p>Blender에서 뽑은 투명 PNG·EXR·4K 영상·GLB/FBX 모델을 빠르게 검수.</p>
+          </a>
+          <a class="doc-card" href="/guide.html">
+            <span class="meta-pill">워크스페이스</span>
+            <h3>amtool 사용 가이드</h3>
+            <p>렌더링한 라인 패스와 레퍼런스 보드, Photoshop 후작업을 한 흐름으로 정리.</p>
+          </a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <a class="brand" href="/">refboard<span>· amtool &amp; tools</span></a>
+    <nav class="footer-links" aria-label="하단 메뉴">
+      <a href="/tools/">프로그램</a>
+      <a href="/guide.html">가이드</a>
+      <a href="/blog/">블로그</a>
+      <a href="/faq.html">FAQ</a>
+      <a href="/changelog.html">업데이트</a>
+      <a href="https://dollview.refboard.org/">DollView</a>
+      <a href="/about.html">소개</a>
+      <a href="/contact.html">문의</a>
+      <a href="/privacy.html">개인정보처리방침</a>
+      <a href="/terms.html">이용약관</a>
+      <a href="/disclaimer.html">면책공고</a>
+    </nav>
+    <span>© 2026 refboard.org · trackk81</span>
+  </footer>
+</body>
+</html>

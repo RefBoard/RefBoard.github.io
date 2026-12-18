@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>블로그 — 창작 워크플로우 · 레퍼런스 보드 · 로컬 파이프라인 | amtool</title>
-  <meta name="description" content="디지털 아티스트와 크리에이터를 위한 레퍼런스 보드 설계, 컷 단위 프로젝트 폴더 관리, 오버레이 드로잉, PSD·EXR 검수, NAS 협업, BYOK AI 및 DollView 연동 실전 아티클 모음.">
+  <title>블로그 — 2D·3D 창작 워크플로우 · Maya·Blender · 로컬 파이프라인 | refboard.org</title>
+  <meta name="description" content="디지털 아티스트와 3D 모델러를 위한 Maya 2025 라인 렌더링(ReaPencil), 쿼드 리토폴로지(rea_remesh), 레퍼런스 보드 설계, 컷 단위 프로젝트 관리, 오버레이 드로잉, PSD·EXR 검수, BYOK AI 및 DollView 연동 실전 아티클 12편.">
   <link rel="canonical" href="https://www.refboard.org/blog/">
   <link rel="icon" href="/media/app-icon.png">
   <link rel="stylesheet" href="/am-site.css">
@@ -12,28 +12,32 @@
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3835772846253175" crossorigin="anonymous"></script>
 </head>
 <body>
-  <header class="nav">
-    <a class="brand" href="/"><img src="/media/app-icon.png" alt="amtool 아이콘" width="32" height="32">amtool</a>
-    <nav aria-label="주 메뉴">
-      <a href="/guide.html">가이드</a>
-      <a href="/blog/" class="active">블로그</a>
-      <a href="/faq.html">FAQ</a>
-      <a href="https://dollview.refboard.org/">DollView</a>
-      <a href="/about.html">소개</a>
-    </nav>
-    <a class="small primary" href="https://8553517708668.gumroad.com/l/fjymab" target="_blank" rel="noopener">다운로드 ↗</a>
-  </header>
+  <a class="skip-link" href="#main-content">본문으로 바로가기</a>
+  <div class="nav-wrap">
+    <header class="nav">
+      <a class="brand" href="/"><img src="/media/app-icon.png" alt="refboard.org amtool 아이콘" width="32" height="32">refboard<span>· amtool &amp; tools</span></a>
+      <nav aria-label="주 메뉴">
+        <a href="/tools/">프로그램</a>
+        <a href="/guide.html">가이드</a>
+        <a href="/blog/" class="active" aria-current="page">블로그</a>
+        <a href="/faq.html">FAQ</a>
+        <a href="/about.html">소개</a>
+      </nav>
+      <a class="small primary" href="https://github.com/trackk81/am-tool/releases/latest" target="_blank" rel="noopener">amtool 받기 ↗</a>
+    </header>
+  </div>
 
-  <main class="doc-shell">
+  <main id="main-content" class="doc-shell">
     <nav class="breadcrumb" aria-label="현재 위치">
       <a href="/">홈</a><span>/</span><span>블로그</span>
     </nav>
     <header class="doc-hero">
-      <p class="eyebrow">CREATIVE WORKFLOW JOURNAL</p>
-      <h1>amtool 블로그 &amp; 실전 가이드</h1>
-      <p class="doc-lead">디지털 일러스트, 콘셉트 아트, 3D·영상 제작 현장에서 바로 적용할 수 있는 레퍼런스 정리, 로컬 파일 관리, 오버레이 드로잉, AI 파이프라인 및 도구 비교 아티클을 연재합니다.</p>
+      <p class="eyebrow">CREATIVE &amp; 3D WORKFLOW JOURNAL</p>
+      <h1>refboard.org 기술 블로그 &amp; 실전 가이드</h1>
+      <p class="doc-lead">2D 일러스트·콘셉트 아트부터 Maya 2025·Blender 3D 라인 렌더링, 쿼드 리토폴로지, 로컬 파일 정리, AI 파이프라인까지 실제 제작 현장에서 바로 적용할 수 있는 12편의 기술 아티클을 연재합니다.</p>
       <div class="filter-bar" role="tablist" aria-label="카테고리 필터">
-        <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true">전체 (10)</button>
+        <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true">전체 (12)</button>
+        <button class="filter-btn" type="button" data-filter="3d" aria-pressed="false">3D·Maya·Blender (2)</button>
         <button class="filter-btn" type="button" data-filter="board" aria-pressed="false">보드·정리 (3)</button>
         <button class="filter-btn" type="button" data-filter="workflow" aria-pressed="false">워크플로우 (3)</button>
         <button class="filter-btn" type="button" data-filter="pipeline" aria-pressed="false">AI·파이프라인 (2)</button>
@@ -42,8 +46,22 @@
     </header>
 
     <section class="card-grid" id="postGrid" aria-label="블로그 아티클 목록">
+      <a class="doc-card" data-cat="3d" href="/blog/maya-line-rendering-reapencil.html">
+        <span class="meta-pill violet">3D·Maya·Blender</span>
+        <h2>Maya 2025 카툰·애니메이션 라인 렌더링 실전 가이드: ReaPencil GPU/RTX부터 SVG·EPS 출력까지</h2>
+        <p>OpenGL/OpenCL 프리뷰와 DXR 1.1 RTX 업스케일러(DLSS·FSR·XeSS), 라인셋·Merge Groups 설계, aiToon·UDIM 설정과 최종 CPU 벡터 출력을 정리했습니다.</p>
+        <div class="doc-card-foot"><span>2026.12.18 · 9분 읽기</span><span class="read-link">읽기 →</span></div>
+      </a>
+
+      <a class="doc-card" data-cat="3d" href="/blog/maya-quad-retopology-rearemesh.html">
+        <span class="meta-pill emerald">3D·Maya·Blender</span>
+        <h2>Maya 2025에서 ZBrush 없이 깨끗한 쿼드 리토폴로지 만들기 (rea_remesh)</h2>
+        <p>크리즈(Crease) 가이드로 닫힌 루프 흐름을 제어하고, X 대칭·Adaptive Size·크리즈 폴리시·전체 프로젝션으로 하이폴리 디테일을 복원하는 4단계 실무 가이드.</p>
+        <div class="doc-card-foot"><span>2026.12.17 · 8분 읽기</span><span class="read-link">읽기 →</span></div>
+      </a>
+
       <a class="doc-card" data-cat="pipeline" href="/blog/amtool-dollview-pipeline.html">
-        <span class="meta-pill">AI·파이프라인</span>
+        <span class="meta-pill cyan">AI·파이프라인</span>
         <h2>amtool + DollView 조합으로 완성하는 Windows 크리에이터 로컬 파이프라인</h2>
         <p>EXR·PSD·4K HDR10 영상·3D 모델을 DollView로 초고속 검수하고, 선별된 에셋만 amtool 컷 폴더와 레퍼런스 보드로 넘기는 2단계 로컬 작업 흐름을 정리했습니다.</p>
         <div class="doc-card-foot"><span>2026.12.15 · 8분 읽기</span><span class="read-link">읽기 →</span></div>
@@ -115,20 +133,21 @@
 
     <section class="cta-banner">
       <div>
-        <p class="eyebrow">DOCUMENTATION &amp; ECOSYSTEM</p>
-        <h2>자매 도구 DollView의 기술 문서도 함께 확인하세요</h2>
-        <p>4K HDR10 색 공간 보존, NVIDIA NVOF 5.0 실시간 프레임 보간, EXR·PSD·3D HDRI 검수 가이드는 DollView 사이트에서 무료로 읽을 수 있습니다.</p>
+        <p class="eyebrow">SOFTWARE DIRECTORY</p>
+        <h2>문서에서 다룬 전체 프로그램을 직접 내려받아 보세요</h2>
+        <p>amtool, DollView, ReaPencil(Maya/Blender), rea_remesh, SenseBridge까지 전체 도구 목록과 공식 릴리스를 한눈에 확인할 수 있습니다.</p>
       </div>
       <div style="display:flex;gap:12px;flex-wrap:wrap;">
-        <a class="ghost-btn" href="/guide.html">amtool 가이드</a>
+        <a class="ghost-btn" href="/tools/">전체 프로그램 목록</a>
         <a class="primary" href="https://dollview.refboard.org/hdr-interpolation.html" target="_blank" rel="noopener">DollView 기술 문서 ↗</a>
       </div>
     </section>
   </main>
 
   <footer>
-    <a class="brand" href="/">amtool</a>
+    <a class="brand" href="/">refboard<span>· amtool &amp; tools</span></a>
     <nav class="footer-links" aria-label="하단 메뉴">
+      <a href="/tools/">프로그램</a>
       <a href="/guide.html">가이드</a>
       <a href="/blog/">블로그</a>
       <a href="/faq.html">FAQ</a>
@@ -140,7 +159,7 @@
       <a href="/terms.html">이용약관</a>
       <a href="/disclaimer.html">면책공고</a>
     </nav>
-    <span>© 2026 amtool · refboard.org</span>
+    <span>© 2026 refboard.org · trackk81</span>
   </footer>
 
   <script>
@@ -157,7 +176,7 @@
           });
           cards.forEach(function (card) {
             const match = target === 'all' || card.getAttribute('data-cat') === target;
-            card.style.display = match ? '' : 'none';
+            card.hidden = !match;
           });
         });
       });

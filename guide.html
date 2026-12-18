@@ -12,19 +12,23 @@
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3835772846253175" crossorigin="anonymous"></script>
 </head>
 <body>
-  <header class="nav">
-    <a class="brand" href="/"><img src="/media/app-icon.png" alt="amtool 아이콘" width="32" height="32">amtool</a>
-    <nav aria-label="주 메뉴">
-      <a href="/guide.html" class="active">가이드</a>
-      <a href="/blog/">블로그</a>
-      <a href="/faq.html">FAQ</a>
-      <a href="https://dollview.refboard.org/">DollView</a>
-      <a href="/about.html">소개</a>
-    </nav>
-    <a class="small primary" href="https://8553517708668.gumroad.com/l/fjymab" target="_blank" rel="noopener">다운로드 ↗</a>
-  </header>
+  <div class="read-progress" aria-hidden="true"></div>
+  <a class="skip-link" href="#main-content">본문으로 바로가기</a>
+  <div class="nav-wrap">
+    <header class="nav">
+      <a class="brand" href="/"><img src="/media/app-icon.png" alt="refboard.org amtool 아이콘" width="32" height="32">refboard<span>· amtool &amp; tools</span></a>
+      <nav aria-label="주 메뉴">
+        <a href="/tools/">프로그램</a>
+        <a href="/guide.html" class="active" aria-current="page">가이드</a>
+        <a href="/blog/">블로그</a>
+        <a href="/faq.html">FAQ</a>
+        <a href="/about.html">소개</a>
+      </nav>
+      <a class="small primary" href="https://github.com/trackk81/am-tool/releases/latest" target="_blank" rel="noopener">amtool 받기 ↗</a>
+    </header>
+  </div>
 
-  <main class="doc-shell">
+  <main id="main-content" class="doc-shell">
     <div class="doc-narrow">
       <nav class="breadcrumb" aria-label="현재 위치">
         <a href="/">홈</a><span>/</span><span>사용 가이드</span>
@@ -89,7 +93,7 @@
           <p class="diagram-caption">프로젝트 원본 파일과 AI 생성 결과를 중앙 레퍼런스 보드에서 한 번에 연결하는 로컬 우선 구조</p>
         </div>
 
-        <p>amtool은 <a href="https://8553517708668.gumroad.com/l/fjymab" target="_blank" rel="noopener">Gumroad 공식 배포 페이지</a>에서 Windows용 설치 파일을 받아 설치합니다. 별도의 클라우드 계정 로그인 없이 로컬 PC 폴더를 바로 프로젝트로 등록해 시작할 수 있습니다.</p>
+        <p>AM Tool 본체는 무료로 사용할 수 있으며 <a href="https://github.com/trackk81/am-tool/releases/latest" target="_blank" rel="noopener">GitHub 공식 릴리스</a>(<code>amtool-2.6.32-Windows-x64.zip</code>) 또는 <a href="https://8553517708668.gumroad.com/l/fjymab" target="_blank" rel="noopener">Gumroad 페이지</a>에서 내려받을 수 있습니다. ZIP 전체를 새 폴더에 압축 해제한 뒤 <code>amtool.exe</code>를 실행하세요(EXE만 따로 복사하면 안 되며, 릴리스의 <code>SHA256SUMS.txt</code>로 무결성을 확인할 수 있습니다). 별도의 클라우드 로그인 없이 로컬 PC 폴더를 바로 프로젝트로 등록해 시작합니다. (<a href="https://www.youtube.com/watch?v=m6mN5mLZT6s" target="_blank" rel="noopener">YouTube 소개 영상 보기 ↗</a>)</p>
 
         <h2 id="project">2. PROJECT — 프로젝트와 컷 단위로 파일 정리하기</h2>
         <p>작업 파일이 수십 개만 넘어가도 Windows 탐색기에서는 어떤 PSD가 최신 컷인지, 어떤 레퍼런스 보드가 이 장면에 속하는지 파악하기 어려워집니다. amtool의 PROJECT 영역은 <strong>프로젝트 → 컷(Cut) → 작업 파일</strong> 계층을 한눈에 보여줍니다.</p>
@@ -218,8 +222,9 @@
   </main>
 
   <footer>
-    <a class="brand" href="/">amtool</a>
+    <a class="brand" href="/">refboard<span>· amtool &amp; tools</span></a>
     <nav class="footer-links" aria-label="하단 메뉴">
+      <a href="/tools/">프로그램</a>
       <a href="/guide.html">가이드</a>
       <a href="/blog/">블로그</a>
       <a href="/faq.html">FAQ</a>
@@ -231,7 +236,7 @@
       <a href="/terms.html">이용약관</a>
       <a href="/disclaimer.html">면책공고</a>
     </nav>
-    <span>© 2026 amtool · refboard.org</span>
+    <span>© 2026 refboard.org · trackk81</span>
   </footer>
 </body>
 </html>

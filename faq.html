@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>자주 묻는 질문 (FAQ) — amtool · refboard.org</title>
-  <meta name="description" content="amtool 설치, Gumroad 다운로드, 지원 편집기(Photoshop·Clip Studio·Krita), AI API 키 연결, 보드 위치 링크 공유, 기존 RefBoard 호환성 등 자주 묻는 질문과 답변.">
+  <title>자주 묻는 질문 (FAQ) — amtool · ReaPencil · rea_remesh · DollView | refboard.org</title>
+  <meta name="description" content="amtool 무료 배포 및 AI API 키, ReaPencil for Maya 2025·Blender 설치와 RTX 프리뷰, rea_remesh 리토폴로지, DollView 뷰어, 보드 위치 링크 공유에 관한 자주 묻는 질문 18가지.">
   <link rel="canonical" href="https://www.refboard.org/faq.html">
   <link rel="icon" href="/media/app-icon.png">
   <link rel="stylesheet" href="/am-site.css">
@@ -12,19 +12,23 @@
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3835772846253175" crossorigin="anonymous"></script>
 </head>
 <body>
-  <header class="nav">
-    <a class="brand" href="/"><img src="/media/app-icon.png" alt="amtool 아이콘" width="32" height="32">amtool</a>
-    <nav aria-label="주 메뉴">
-      <a href="/guide.html">가이드</a>
-      <a href="/blog/">블로그</a>
-      <a href="/faq.html" class="active">FAQ</a>
-      <a href="https://dollview.refboard.org/">DollView</a>
-      <a href="/about.html">소개</a>
-    </nav>
-    <a class="small primary" href="https://8553517708668.gumroad.com/l/fjymab" target="_blank" rel="noopener">다운로드 ↗</a>
-  </header>
+  <div class="read-progress" aria-hidden="true"></div>
+  <a class="skip-link" href="#main-content">본문으로 바로가기</a>
+  <div class="nav-wrap">
+    <header class="nav">
+      <a class="brand" href="/"><img src="/media/app-icon.png" alt="refboard.org amtool 아이콘" width="32" height="32">refboard<span>· amtool &amp; tools</span></a>
+      <nav aria-label="주 메뉴">
+        <a href="/tools/">프로그램</a>
+        <a href="/guide.html">가이드</a>
+        <a href="/blog/">블로그</a>
+        <a href="/faq.html" class="active" aria-current="page">FAQ</a>
+        <a href="/about.html">소개</a>
+      </nav>
+      <a class="small primary" href="https://github.com/trackk81/am-tool/releases/latest" target="_blank" rel="noopener">amtool 받기 ↗</a>
+    </header>
+  </div>
 
-  <main class="doc-shell">
+  <main id="main-content" class="doc-shell">
     <div class="doc-narrow">
       <nav class="breadcrumb" aria-label="현재 위치">
         <a href="/">홈</a><span>/</span><span>FAQ</span>
@@ -32,101 +36,117 @@
       <header class="doc-hero">
         <p class="eyebrow">FREQUENTLY ASKED QUESTIONS</p>
         <h1>자주 묻는 질문</h1>
-        <p class="doc-lead">amtool 설치, 파일 관리 방식, 외부 편집기 연동, AI API 키 설정, 팀 공유 링크 및 이전 RefBoard와의 차이점에 대해 가장 많이 받는 질문을 정리했습니다.</p>
+        <p class="doc-lead">amtool 워크스페이스부터 ReaPencil(Maya·Blender), rea_remesh, DollView, SenseBridge까지 설치·라이선스·기술 요구 사양에 대해 가장 많이 받는 질문을 정리했습니다.</p>
         <div class="doc-meta">
-          <span class="meta-pill">14개 핵심 Q&amp;A</span>
-          <span>최종 업데이트 · 2026년 12월 16일</span>
+          <span class="meta-pill">18개 핵심 Q&amp;A</span>
+          <span>최종 업데이트 · 2026년 12월 19일</span>
         </div>
       </header>
 
       <section class="faq-group">
-        <h2>1. 시작하기 · 설치 및 배포</h2>
+        <h2>1. amtool — 설치 · 무료 사용 · AI API</h2>
         <div class="faq-list">
           <details open>
-            <summary>amtool은 어떤 프로그램인가요?</summary>
-            <p>amtool은 프로젝트·컷 단위 파일 정리(PROJECT), 무한 캔버스 레퍼런스 보드(REFERENCE), 개인 API 키 기반 AI 이미지·영상 생성(GENERATE)을 하나의 창으로 묶은 Windows용 크리에이티브 워크스페이스입니다. 여러 탐색기 창과 웹 브라우저를 오가는 시간을 줄이고 작업 흐름을 끊지 않고 이어가는 데 초점을 맞췄습니다.</p>
+            <summary>amtool은 무료로 사용할 수 있나요? 어디서 받나요?</summary>
+            <p>네, AM Tool 본체는 무료로 사용할 수 있습니다. <a href="https://github.com/trackk81/am-tool/releases/latest" target="_blank" rel="noopener">GitHub 최신 릴리스</a>에서 <code>amtool-2.6.32-Windows-x64.zip</code>을 내려받아 ZIP 전체를 새 폴더에 압축 해제한 뒤 <code>amtool.exe</code>를 실행하세요(EXE만 따로 복사하면 안 됩니다). <a href="https://8553517708668.gumroad.com/l/fjymab" target="_blank" rel="noopener">Gumroad 페이지</a>와 <a href="https://www.youtube.com/watch?v=m6mN5mLZT6s" target="_blank" rel="noopener">YouTube 소개 영상</a>도 함께 제공하고 있습니다.</p>
           </details>
           <details>
-            <summary>지원하는 운영체제는 무엇인가요?</summary>
-            <p>현재 amtool은 Windows 데스크톱 환경(Windows 10 / 11 64비트)을 대상으로 개발·배포되고 있습니다. macOS 및 Linux 버전은 현재 제공하지 않으며, 향후 지원 계획이 확정되면 <a href="/changelog.html">업데이트 페이지</a>를 통해 안내합니다.</p>
+            <summary>AI 이미지·영상 생성 시 요금과 프라이버시는 어떻게 처리되나요?</summary>
+            <p>사용자가 지원하는 외부 AI 제공사의 개인 API 키를 직접 연결하는 방식(BYOK)이며, 호출에 따른 API 요금은 해당 제공사 정책에 따라 별도로 발생합니다. v2.6.32부터 Gemini 직접 요청(이미지 생성·번역·연결 확인)에 <code>store: false</code>를 명시해 요청 로그 저장을 끄도록 설정했습니다. API 키를 연결하지 않아도 프로젝트·레퍼런스 보드 기능은 모두 사용할 수 있습니다.</p>
           </details>
           <details>
-            <summary>다운로드와 결제는 어디에서 진행되나요?</summary>
-            <p>amtool의 공식 상품 안내, 결제 및 설치 파일 다운로드는 <a href="https://8553517708668.gumroad.com/l/fjymab" target="_blank" rel="noopener">Gumroad 공식 페이지</a>에서 진행됩니다. 구매 후 발급되는 Gumroad 영수증 및 라이브러리에서 언제든지 최신 빌드와 안내 사항을 확인할 수 있습니다.</p>
+            <summary>Windows SmartScreen 경고가 뜨는데 안전한가요?</summary>
+            <p>현재 개인 배포 Windows 실행본에는 상용 코드 서명이 포함되어 있지 않아 경고가 표시될 수 있습니다. 반드시 공식 GitHub 릴리스에서 내려받으신 뒤 함께 제공되는 <code>SHA256SUMS.txt</code>와 파일 해시를 대조해 무결성을 확인해 주세요.</p>
           </details>
           <details>
-            <summary>기존 RefBoard와 어떤 관계이며, 이전 보드 파일도 열리나요?</summary>
-            <p>amtool은 RefBoard의 레퍼런스 보드 아이디어를 바탕으로 프로젝트 관리와 AI 생성 기능을 통합해 새로 설계한 후속 워크스페이스입니다. 내부 데이터 구조가 달라져 이전 RefBoard 파일 형식의 자동 호환은 보장되지 않으므로, 기존 RefBoard로 만든 보드 원본과 이미지 폴더는 반드시 별도로 보관해 주세요.</p>
-          </details>
-        </div>
-      </section>
-
-      <section class="faq-group">
-        <h2>2. 프로젝트 · 레퍼런스 보드 · 오버레이 작업</h2>
-        <div class="faq-list">
-          <details>
-            <summary>어떤 그래픽 작업 프로그램과 함께 사용할 수 있나요?</summary>
-            <p>Photoshop(<code>.psd</code>), Clip Studio Paint, Krita(<code>.kra</code>) 등 Windows에서 사용하는 주요 디지털 드로잉·편집 도구와 함께 활용할 수 있습니다. 편집기마다 지원하는 파일 열기·연결 방식이 다르므로, 프로젝트 폴더에 원본 파일을 두고 amtool에서 바로 확인·실행하거나 레퍼런스 보드를 화면 위에 겹쳐 놓고 작업하는 방식을 권장합니다.</p>
+            <summary>보드 이미지를 Photoshop이나 외부 메신저에 바로 복사·붙여넣기 할 수 있나요?</summary>
+            <p>네. v2.6.32부터 레퍼런스 보드에서 이미지 한 장을 복사하면 외부 앱(이미지 붙여넣기를 지원하는 프로그램)에 이미지 그대로 붙여넣을 수 있도록 개선되었습니다. 보드 내부 항목 복사와 그룹 복사도 그대로 유지됩니다.</p>
           </details>
           <details>
-            <summary>불투명도·항상 위·클릭 통과 기능은 어떻게 활용하나요?</summary>
-            <p>싱글 모니터나 액정 타블렛에서 캔버스 공간을 넓게 쓰고 싶을 때 유용합니다. 보드 창을 <strong>항상 위(Always on Top)</strong>로 고정하고 <strong>불투명도</strong>를 낮춘 뒤 <strong>클릭 통과(Click-through)</strong>를 켜면, 마우스·타블렛 펜 입력이 보드 아래의 Photoshop이나 Clip Studio Paint로 그대로 전달됩니다. 화면 위 참고 자료를 보면서 구도나 비율을 점검할 수 있으며, 자세한 세팅 팁은 <a href="/blog/workflow-optimization.html">오버레이 드로잉 세팅 가이드</a>에 정리되어 있습니다.</p>
+            <summary>보드 위치 링크(amtool://board)는 어떻게 공유하고 열나요?</summary>
+            <p>보드 아이템을 우클릭해 좌표 주소를 복사하면 <code>https://www.refboard.org/go/#...</code> 링크가 만들어집니다. 같은 NAS나 공유 폴더에 접근하는 팀원이 클릭하면 해당 좌표로 바로 이동하며, 파일 자체는 외부 서버에 업로드되지 않습니다. 앱이 자동 실행되지 않으면 <strong>설정 → 프로그램 연동 → 보드 위치 링크 연결 등록</strong>을 진행하거나, <code>/go/</code> 페이지의 복사 버튼으로 링크를 복사해 amtool 보드에서 <kbd>Ctrl</kbd> + <kbd>V</kbd>를 눌러 주세요.</p>
           </details>
           <details>
-            <summary>레퍼런스가 많아졌을 때 특정 위치로 빠르게 돌아갈 수 있나요?</summary>
-            <p>네. 대형 보드에서 캐릭터 시트, 컬러 팔레트, 배경 자료 구역 등을 <strong>좌표 즐겨찾기</strong>로 등록해 두면 스크롤이나 축소 탐색 없이 한 번에 해당 위치와 배율로 이동할 수 있습니다. 자주 쓰는 조작은 본인의 왼손 단축키 환경에 맞게 커스터마이징할 수 있습니다.</p>
-          </details>
-          <details>
-            <summary>작업 파일과 보드(.amboard)는 어디에 저장되나요? 외부 서버로 올라가나요?</summary>
-            <p>모든 <code>.amboard</code> 보드 파일과 프로젝트·이미지·영상 파일은 사용자의 Windows PC(또는 사용자가 직접 지정한 로컬 네트워크/NAS 폴더)에만 저장됩니다. 운영자 서버로 작업 파일이 자동 업로드되지 않으므로 미공개 클라이언트 작업물도 안심하고 정리할 수 있습니다. 다만 로컬 저장 구조이므로 외장 드라이브나 클라우드 동기화 폴더를 통한 정기 백업을 권장합니다.</p>
+            <summary>기존 RefBoard 파일과 자동 호환되나요?</summary>
+            <p>amtool은 프로젝트 관리와 AI 생성을 통합하며 내부 구조가 달라졌기 때문에 이전 RefBoard 파일 형식의 자동 호환은 보장되지 않습니다. 기존 RefBoard 보드와 연결된 원본 이미지 폴더는 별도로 안전하게 보관해 주세요.</p>
           </details>
         </div>
       </section>
 
       <section class="faq-group">
-        <h2>3. AI 생성 · API 키 · 요금</h2>
+        <h2>2. ReaPencil (Maya 2025 · Blender 4.4/4.5)</h2>
         <div class="faq-list">
           <details>
-            <summary>AI 이미지·영상 생성 기능은 추가 구독료가 드나요?</summary>
-            <p>amtool 자체에서 AI 사용량에 대한 별도 월 구독료를 청구하지 않습니다. 사용자가 지원하는 AI 제공사의 <strong>개인 API 키</strong>를 직접 입력해 연결하는 방식(BYOK)이며, 생성에 따른 API 이용 요금과 호출 한도는 해당 AI 제공사의 요금 정책에 따라 별도로 부과됩니다.</p>
+            <summary>ReaPencil for Maya와 ReaPencil for Blender는 같은 프로그램인가요?</summary>
+            <p>아니요, 각각 독립적으로 개발된 별도 제품입니다. <a href="/tools/reapencil-maya.html">ReaPencil for Maya</a>는 Maya 2025(Windows x64) 플러그인이고, <a href="/tools/reapencil-blender.html">ReaPencil for Blender</a>는 Blender 4.4·4.5용 독립 애드온입니다.</p>
           </details>
           <details>
-            <summary>AI 생성 기능을 쓰지 않고 프로젝트·레퍼런스 보드만 사용해도 되나요?</summary>
-            <p>물론입니다. API 키를 연결하지 않아도 프로젝트·컷 파일 정리, 레퍼런스 보드 배치·연결, 불투명도·집중 모드·클릭 통과, 좌표 즐겨찾기 및 위치 링크 공유 등 모든 로컬 워크스페이스 기능을 정상적으로 사용할 수 있습니다.</p>
+            <summary>ReaPencil for Maya의 GPU 프리뷰와 RTX 프리뷰는 무엇이 필요한가요?</summary>
+            <p>일반 GPU 라인 프리뷰는 Maya Viewport 2.0 <strong>OpenGL Core Profile</strong>과 <strong>OpenCL fp64</strong> 지원이 필요하며, RTX 프리뷰는 <strong>Direct3D 12 및 DXR 1.1</strong>을 사용합니다. 프리뷰 옵션의 RTX 업스케일러에서 NVIDIA DLSS, AMD FSR, Intel XeSS 중 GPU·드라이버가 지원하는 방식을 선택할 수 있습니다.</p>
           </details>
           <details>
-            <summary>생성된 결과물은 프로젝트나 보드로 어떻게 옮기나요?</summary>
-            <p>GENERATE 패널에서 생성된 이미지·영상 결과물을 별도 다운로드 폴더를 거치지 않고 바로 레퍼런스 보드 캔버스나 프로젝트 컷 폴더로 드래그해 배치할 수 있습니다. 시안 비교부터 최종 편집기 후작업까지 한 화면에서 이어집니다.</p>
+            <summary>ReaPencil for Maya에서 최종 출력은 어떤 형식을 지원하나요?</summary>
+            <p>정확한 최종 결과는 CPU 렌더 경로를 통해 확인하며, 렌더 요소와 <strong>PNG · SVG · EPS</strong> 출력을 지원합니다. 설치는 릴리스 ZIP 압축 해제 후 <code>INSTALL.cmd</code>를 실행하고, 이후 버전은 Maya 내부의 <strong>ReaPencil → 업데이트</strong> 메뉴로 갱신할 수 있습니다.</p>
+          </details>
+          <details>
+            <summary>기존 Pencil+ 장면 설정을 ReaPencil에서 불러올 수 있나요?</summary>
+            <p>지원되는 Pencil+ 장면 설정을 읽어 이관할 수 있으며 Pencil+가 설치되지 않은 환경의 지원 속성도 처리합니다. 다만 PSOFT 원본 코드는 배포하지 않는 독립 구현체이므로 모든 브러시·폐곡선·뷰포트 표현의 100% 일치를 보장하지 않으며, 이관 검사 결과를 꼭 확인해야 합니다.</p>
+          </details>
+          <details>
+            <summary>ReaPencil for Blender 설치 시 GitHub Source code ZIP을 쓰면 안 되나요?</summary>
+            <p>네, Source code ZIP에는 네이티브 실행 구성이 포함되지 않아 설치용이 아닙니다. 반드시 Releases의 <code>rea_pencil_for_blender-버전.zip</code>을 받아 Blender <em>Edit → Preferences → Add-ons → Install from Disk</em>로 설치해 주세요.</p>
           </details>
         </div>
       </section>
 
       <section class="faq-group">
-        <h2>4. 보드 위치 링크 공유 &amp; DollView 연계</h2>
+        <h2>3. rea_remesh (Maya 2025 쿼드 리토폴로지)</h2>
         <div class="faq-list">
           <details>
-            <summary>보드 위치 링크(amtool://board)는 어떻게 공유하며, 왜 파일이 업로드되지 않나요?</summary>
-            <p>보드 내 특정 아이템을 우클릭해 <strong>좌표 주소 복사</strong>를 누르면 <code>https://www.refboard.org/go/#...</code> 형식의 링크가 생성됩니다. 이 링크의 해시(<code>#</code>)에는 보드 파일 경로(<code>.amboard</code>), 아이템 ID, <code>(x, y)</code> 좌표, <code>zoom</code> 배율만 담겨 있습니다. 같은 NAS(<code>\\NAS\Project\...</code>)나 동기화 폴더에 접근할 수 있는 팀원이 링크를 열면 amtool이 그 위치로 바로 이동하며, 링크만으로 파일이 외부 서버에 업로드되거나 전송되지는 않습니다.</p>
+            <summary>rea_remesh 설치에 ZBrush나 Plug-in Manager 등록이 필요한가요?</summary>
+            <p>필요하지 않습니다. <code>rea_remesh.py</code> 단일 파일을 <code>Documents\maya\2025\scripts\</code> 폴더에 복사한 뒤 Python Script Editor에서 <code>import rea_remesh; rea_remesh.show()</code>를 실행하면 바로 동작합니다. Maya 내장 <code>polyRetopo</code>, Python API 2.0, NumPy를 사용하며 별도 <code>mayapy.exe</code> 프로세스로 계산해 취소도 가능합니다.</p>
           </details>
           <details>
-            <summary>공유받은 보드 위치 링크를 클릭했는데 앱이 자동으로 열리지 않습니다.</summary>
-            <p>amtool을 실행한 뒤 <strong>설정 → 프로그램 연동 → '보드 위치 링크 연결 등록'</strong>을 실행해 <code>amtool://</code> 프로토콜을 Windows에 등록해 주세요. 브라우저 보안 정책으로 자동 실행이 막힌 경우에도 <code>/go/</code> 페이지의 <strong>'앱에 붙여넣을 링크 복사'</strong> 버튼을 눌러 amtool 보드 화면에서 <kbd>Ctrl</kbd> + <kbd>V</kbd>를 누르면 즉시 해당 좌표로 이동합니다.</p>
+            <summary>X 대칭을 켰을 때 결과 폴리곤 수가 목표보다 많게 나오는 이유는 무엇인가요?</summary>
+            <p>v2.7.0에서는 <strong>숫자 목표 + X 대칭</strong> 조합 시 내부 솔버 목표를 2배로 적용합니다(예: 목표 <code>5</code> + X 대칭 → 내부 목표 10,000). 더 적은 면 수를 원하시면 숫자 목표를 절반으로 지정하거나 대칭 2배 보정이 적용되지 않는 상대 목표(더블/절반/동일)를 사용해 보세요.</p>
           </details>
           <details>
-            <summary>자매 도구인 DollView와는 어떤 차이가 있으며 어떻게 함께 쓰나요?</summary>
-            <p><a href="https://dollview.refboard.org/">DollView</a>는 개인·기업 무료로 제공되는 Windows 올인원 미디어 뷰어입니다. EXR·PSD·PDF·연번 시퀀스(SQ)·4K HDR10 영상(실시간 프레임 보간 및 원본/보간 비교 슬라이드)·FBX/GLB 3D 모델을 초고속으로 열람하고 비교할 때 DollView를 사용하고, 선별된 에셋을 프로젝트 컷과 레퍼런스 보드로 묶어 드로잉·AI 작업으로 이어갈 때 amtool을 함께 쓰면 가장 매끄러운 로컬 파이프라인이 됩니다. 자세한 조합법은 <a href="/blog/amtool-dollview-pipeline.html">amtool + DollView 파이프라인 가이드</a>에서 확인하세요.</p>
+            <summary>rea_remesh는 오픈소스 라이선스인가요?</summary>
+            <p>아니요. GitHub 저장소에 소스를 공개하고 있으나 별도의 오픈소스 라이선스를 부여하지 않았습니다. 사용·수정·재배포 허락에 관한 문의는 저장소 소유자(<code>trackk81</code>)에게 별도로 연락해 주세요.</p>
+          </details>
+        </div>
+      </section>
+
+      <section class="faq-group">
+        <h2>4. DollView · SenseBridge · 기타 유틸리티</h2>
+        <div class="faq-list">
+          <details>
+            <summary>DollView는 개인과 회사 모두 무료인가요?</summary>
+            <p>네. <a href="https://dollview.refboard.org/" target="_blank" rel="noopener">DollView</a>는 개인 및 기업 업무용 모두 무료이며, 사용자가 열어본 이미지·PDF·영상·3D 모델을 외부 서버로 전송하지 않는 로컬 우선 뷰어입니다.</p>
+          </details>
+          <details>
+            <summary>DollView 프레임 보간은 AMD나 Intel 그래픽 카드에서도 동작하나요?</summary>
+            <p>네. NVIDIA RTX에서는 전용 <strong>NVOF 5.0</strong> 하드웨어 가속을 우선 사용하고, AMD·Intel 그래픽 카드에서는 최적화된 <strong>Direct3D 11 HLSL</strong> 광학 흐름 컴퓨트 셰이더로 자동 전환됩니다.</p>
+          </details>
+          <details>
+            <summary>SenseBridge는 Bluetooth 연결도 지원하나요?</summary>
+            <p>SenseBridge는 USB로 연결한 DualSense 및 DualSense Edge 환경을 기준으로 검증되었습니다. Bluetooth 연결, 타사 컨트롤러, 모든 게임의 반치트 호환은 보장하지 않으므로 USB 유선 연결을 권장합니다.</p>
+          </details>
+          <details>
+            <summary>버그 제보나 기능 제안은 어디로 보내면 되나요?</summary>
+            <p>각 프로젝트의 GitHub Issues(<code>github.com/trackk81/...</code>) 또는 <a href="/contact.html">문의 페이지</a>의 이메일(<code>trackk81@gmail.com</code>)로 사용 환경과 재현 순서를 남겨 주세요. API 키나 비공개 작업 원본은 첨부하지 마세요.</p>
           </details>
         </div>
       </section>
 
       <section class="cta-banner">
         <div>
-          <p class="eyebrow">NEED MORE HELP?</p>
-          <h2>원하는 답변을 찾지 못하셨나요?</h2>
-          <p>단계별 화면 구성과 실전 활용법은 공식 가이드에서 확인하거나 이메일로 직접 문의해 주세요.</p>
+          <p class="eyebrow">STILL HAVE QUESTIONS?</p>
+          <h2>도구별 상세 가이드를 확인하거나 문의해 주세요</h2>
+          <p>설치 오류나 파이프라인 연동 문의는 언제든 GitHub Issues 또는 이메일로 받고 있습니다.</p>
         </div>
         <div style="display:flex;gap:12px;flex-wrap:wrap;">
-          <a class="ghost-btn" href="/guide.html">사용 가이드</a>
+          <a class="ghost-btn" href="/tools/">전체 프로그램</a>
           <a class="primary" href="/contact.html">문의하기 →</a>
         </div>
       </section>
@@ -134,8 +154,9 @@
   </main>
 
   <footer>
-    <a class="brand" href="/">amtool</a>
+    <a class="brand" href="/">refboard<span>· amtool &amp; tools</span></a>
     <nav class="footer-links" aria-label="하단 메뉴">
+      <a href="/tools/">프로그램</a>
       <a href="/guide.html">가이드</a>
       <a href="/blog/">블로그</a>
       <a href="/faq.html">FAQ</a>
@@ -147,7 +168,7 @@
       <a href="/terms.html">이용약관</a>
       <a href="/disclaimer.html">면책공고</a>
     </nav>
-    <span>© 2026 amtool · refboard.org</span>
+    <span>© 2026 refboard.org · trackk81</span>
   </footer>
 </body>
 </html>

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>DollView — Windows 이미지 · EXR/PSD · 4K HDR10 영상 · 3D 모델 무료 뷰어 | refboard.org</title>
+  <meta name="description" content="개인 및 기업 업무용 무료 Windows 올인원 뷰어 DollView 소개. Direct2D GPU 비교 슬라이드, NVIDIA NVOF 5.0 / D3D11 실시간 프레임 보간, EXR·PSD·PDF·시퀀스(SQ)·FBX/GLB 3D 모델 검수 지원.">
+  <link rel="canonical" href="https://www.refboard.org/tools/dollview.html">
+  <link rel="icon" href="/media/app-icon.png">
+  <link rel="stylesheet" href="/am-site.css">
+  <link rel="stylesheet" href="/am-docs.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3835772846253175" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div class="read-progress" aria-hidden="true"></div>
+  <a class="skip-link" href="#main-content">본문으로 바로가기</a>
+  <div class="nav-wrap">
+    <header class="nav">
+      <a class="brand" href="/"><img src="/media/app-icon.png" alt="refboard.org amtool 아이콘" width="32" height="32">refboard<span>· amtool &amp; tools</span></a>
+      <nav aria-label="주 메뉴">
+        <a href="/tools/" class="active" aria-current="page">프로그램</a>
+        <a href="/guide.html">가이드</a>
+        <a href="/blog/">블로그</a>
+        <a href="/faq.html">FAQ</a>
+        <a href="/about.html">소개</a>
+      </nav>
+      <a class="small primary" href="https://dollview.refboard.org/" target="_blank" rel="noopener">DollView 사이트 ↗</a>
+    </header>
+  </div>
+
+  <main id="main-content" class="doc-shell">
+    <div class="doc-narrow">
+      <nav class="breadcrumb" aria-label="현재 위치">
+        <a href="/">홈</a><span>/</span><a href="/tools/">프로그램</a><span>/</span><span>DollView</span>
+      </nav>
+      <header class="doc-hero">
+        <p class="eyebrow">FREE ALL-IN-ONE WINDOWS VIEWER</p>
+        <h1>DollView</h1>
+        <p class="doc-lead">디자인·3D·영상 작업 폴더에 뒤섞여 있는 <strong>EXR·PSD·PDF·연번 시퀀스(SQ)·4K HDR10 영상·FBX/GLB 3D 모델</strong>을 무거운 제작 툴 없이 더블클릭과 마우스 휠만으로 초고속 열람·비교하는 Windows 무료 올인원 뷰어입니다.</p>
+        <div class="doc-meta">
+          <span class="meta-pill cyan">개인 · 기업 업무용 무료</span>
+          <span>Windows 10 / 11 x64</span>
+          <span>한국어 / English UI</span>
+        </div>
+        <div class="doc-actions">
+          <a class="primary" href="https://dollview.refboard.org/" target="_blank" rel="noopener">DollView 공식 사이트 열기 ↗</a>
+          <a class="secondary-btn" href="https://github.com/trackk81/LumaView/releases/latest" target="_blank" rel="noopener">GitHub 최신 다운로드 ↗</a>
+          <a class="secondary-btn" href="/blog/amtool-dollview-pipeline.html">amtool 연계 파이프라인 →</a>
+        </div>
+      </header>
+
+      <div class="spec-strip">
+        <div class="spec-item"><span>라이선스</span><strong>개인 · 기업 모두 무료</strong></div>
+        <div class="spec-item"><span>이미지 비교</span><strong>Direct2D GPU 동기화 슬라이드</strong></div>
+        <div class="spec-item"><span>영상 보간</span><strong>NVIDIA NVOF 5.0 + D3D11 HLSL</strong></div>
+        <div class="spec-item"><span>3D 뷰어</span><strong>FBX·GLB·OBJ·STL + 2K HDRI</strong></div>
+      </div>
+
+      <article class="article-body">
+        <h2>1. 왜 크리에이터에게 전용 올인원 뷰어가 필요한가</h2>
+        <p>한 컷의 작업 폴더를 열어 보면 참고 사진(JPG/PNG/WebP), 원화 레이어 파일(PSD/PSB), 3D 렌더 패스(EXR/HDR/TGA/DPX), 시퀀스 프레임, 4K HDR 리뷰 영상, 3D 프롭(FBX/GLB/OBJ)이 모두 섞여 있습니다. Windows 기본 사진 앱은 전문 포맷을 열지 못하고, 매번 Photoshop이나 Blender를 실행하면 수십 초의 로딩이 반복됩니다.</p>
+        <p><strong>DollView</strong>는 이 모든 형식을 하나의 가벼운 로컬 뷰어로 통합해, 파일 원본을 수정하거나 외부 서버에 업로드하지 않고 화면 표시 상에서만 즉각 검수할 수 있도록 설계되었습니다.</p>
+
+        <h2>2. 4대 핵심 기능</h2>
+        <ul>
+          <li><strong>Direct2D GPU 이미지 비교 슬라이드</strong>: 4K 이미지나 PSD 버전 두 장을 좌우 분할 슬라이드로 올려 확대·이동을 동기화한 채 픽셀 단위 디테일·색감 차이를 즉각 비교합니다.</li>
+          <li><strong>하이브리드 4K HDR10 실시간 60/120fps 프레임 보간</strong>: NVIDIA RTX 그래픽 카드에서는 전용 <code>NVOF 5.0</code> 하드웨어 광학 흐름 가속을 우선 사용하고, AMD·Intel GPU에서는 자체 Direct3D 11 HLSL 컴퓨트 셰이더로 자동 전환됩니다. 10비트 HDR10(PQ)/HLG 색 공간을 보존하면서 <strong>원본 | 보간 실시간 비교 슬라이드</strong>까지 지원합니다.</li>
+          <li><strong>전문 포맷 · 연번 시퀀스(SQ) · PDF · 탐색기 썸네일</strong>: EXR, PSD/PSB, TGA, HDR, DPX, DDS와 다중 페이지 PDF 휠 탐색·인쇄, 연번 이미지 시퀀스 자동 묶기, Windows 탐색기 썸네일 연동까지 제공합니다.</li>
+          <li><strong>3D 모델 &amp; 오프라인 2K HDRI 스카이돔</strong>: FBX, GLB/glTF, OBJ(MTL), STL 모델을 사실적·툰/외곽선·블룸 프리셋과 오프라인 2K HDRI 조명, 인터랙티브 포인트 라이트로 바로 회전 검수합니다.</li>
+        </ul>
+
+        <h2>3. 공식 심화 문서 바로가기</h2>
+        <ul>
+          <li><a href="https://dollview.refboard.org/guide.html" target="_blank" rel="noopener">DollView 공식 사용 가이드 ↗</a> — 설치, 단축키, 탐색기 썸네일 등록 안내</li>
+          <li><a href="https://dollview.refboard.org/hdr-interpolation.html" target="_blank" rel="noopener">4K HDR10 &amp; NVIDIA NVOF 60/120fps 프레임 보간 가이드 ↗</a> — GPU별 가속 구조와 HDR10 출력 체크리스트</li>
+          <li><a href="https://dollview.refboard.org/image-3d-guide.html" target="_blank" rel="noopener">4K 이미지 비교 · EXR/PSD/시퀀스 · 3D 모델 검수 가이드 ↗</a> — 전문 포맷과 3D 조명 검수 워크플로우</li>
+        </ul>
+
+        <div class="callout">
+          <strong>amtool · ReaPencil · rea_remesh와의 완벽한 연결</strong>
+          <p>Maya/Blender에서 <strong>rea_remesh</strong>와 <strong>ReaPencil</strong>로 뽑은 모델·라인·EXR 패스를 <strong>DollView</strong>로 1차 고속 비교 검수한 뒤, 채택본만 <strong>amtool</strong> 프로젝트 컷과 레퍼런스 보드로 넘기면 전체 로컬 파이프라인이 매끄럽게 이어집니다.</p>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <a class="brand" href="/">refboard<span>· amtool &amp; tools</span></a>
+    <nav class="footer-links" aria-label="하단 메뉴">
+      <a href="/tools/">프로그램</a>
+      <a href="/guide.html">가이드</a>
+      <a href="/blog/">블로그</a>
+      <a href="/faq.html">FAQ</a>
+      <a href="/changelog.html">업데이트</a>
+      <a href="https://dollview.refboard.org/">DollView</a>
+      <a href="/about.html">소개</a>
+      <a href="/contact.html">문의</a>
+      <a href="/privacy.html">개인정보처리방침</a>
+      <a href="/terms.html">이용약관</a>
+      <a href="/disclaimer.html">면책공고</a>
+    </nav>
+    <span>© 2026 refboard.org · trackk81</span>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ReaPencil for Maya 2025 — GPU/RTX 뷰포트 라인 프리뷰 &amp; CPU 선 렌더 플러그인 | refboard.org</title>
+  <meta name="description" content="Maya 2025 Windows x64용 선 렌더링 플러그인 ReaPencil 공식 소개. Viewport 2.0 OpenGL/OpenCL 프리뷰, D3D12 DXR 1.1 RTX 프리뷰(DLSS·FSR·XeSS), 실시간 aiToon 쉐이딩·UDIM, 최종 CPU 렌더 및 PNG·SVG·EPS 출력 지원.">
+  <link rel="canonical" href="https://www.refboard.org/tools/reapencil-maya.html">
+  <link rel="icon" href="/media/app-icon.png">
+  <link rel="stylesheet" href="/am-site.css">
+  <link rel="stylesheet" href="/am-docs.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3835772846253175" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div class="read-progress" aria-hidden="true"></div>
+  <a class="skip-link" href="#main-content">본문으로 바로가기</a>
+  <div class="nav-wrap">
+    <header class="nav">
+      <a class="brand" href="/"><img src="/media/app-icon.png" alt="refboard.org amtool 아이콘" width="32" height="32">refboard<span>· amtool &amp; tools</span></a>
+      <nav aria-label="주 메뉴">
+        <a href="/tools/" class="active" aria-current="page">프로그램</a>
+        <a href="/guide.html">가이드</a>
+        <a href="/blog/">블로그</a>
+        <a href="/faq.html">FAQ</a>
+        <a href="/about.html">소개</a>
+      </nav>
+      <a class="small primary" href="https://github.com/trackk81/ReaPencil/releases/latest" target="_blank" rel="noopener">릴리스 다운로드 ↗</a>
+    </header>
+  </div>
+
+  <main id="main-content" class="doc-shell">
+    <div class="doc-narrow">
+      <nav class="breadcrumb" aria-label="현재 위치">
+        <a href="/">홈</a><span>/</span><a href="/tools/">프로그램</a><span>/</span><span>ReaPencil for Maya</span>
+      </nav>
+      <header class="doc-hero">
+        <p class="eyebrow">MAYA 2025 LINE RENDERING PLUGIN</p>
+        <h1>ReaPencil for Maya</h1>
+        <p class="doc-lead">Autodesk Maya 2025(Windows x64)에서 <strong>실시간 GPU·RTX 뷰포트 라인 프리뷰</strong>와 <strong>정밀한 최종 CPU 선 렌더</strong>를 함께 제공하는 카툰·애니메이션 스타일 선 렌더링 플러그인입니다. 라인셋, 독립 브러시, Merge Groups, 렌더 요소와 <strong>PNG · SVG · EPS</strong> 출력을 지원합니다.</p>
+        <div class="doc-meta">
+          <span class="meta-pill violet">최신 v1.1.18</span>
+          <span>Maya 2025 · Windows x64</span>
+          <span>DXR 1.1 RTX · DLSS / FSR / XeSS</span>
+        </div>
+        <div class="doc-actions">
+          <a class="primary" href="https://github.com/trackk81/ReaPencil/releases/latest" target="_blank" rel="noopener">GitHub 최신 릴리스 받기 ↗</a>
+          <a class="secondary-btn" href="https://8553517708668.gumroad.com/l/wrtqnt" target="_blank" rel="noopener">Gumroad (Arnold RTX 플러그인) ↗</a>
+          <a class="secondary-btn" href="/blog/maya-line-rendering-reapencil.html">실전 워크플로우 가이드 →</a>
+        </div>
+      </header>
+
+      <div class="spec-strip">
+        <div class="spec-item"><span>대상 소프트웨어</span><strong>Maya 2025 (Windows x64)</strong></div>
+        <div class="spec-item"><span>프리뷰 엔진</span><strong>OpenGL/OpenCL · D3D12 DXR 1.1</strong></div>
+        <div class="spec-item"><span>RTX 업스케일러</span><strong>DLSS · FSR · XeSS 선택</strong></div>
+        <div class="spec-item"><span>최종 출력 형식</span><strong>PNG · SVG · EPS · 렌더 요소</strong></div>
+      </div>
+
+      <nav class="toc" aria-label="목차">
+        <p class="toc-title">목차</p>
+        <ol>
+          <li><a href="#features">핵심 기능과 프리뷰 / 최종 렌더 구조</a></li>
+          <li><a href="#rtx">GPU 라인 프리뷰와 DXR 1.1 RTX 프리뷰 요구 사양</a></li>
+          <li><a href="#install">설치 · 실행 및 인앱 업데이트 방법</a></li>
+          <li><a href="#update-1118">v1.1.18 주요 개선: Arnold U/V 램프 및 UDIM 수정</a></li>
+          <li><a href="#compat">장면 설정 이관 범위 및 고지 사항</a></li>
+          <li><a href="#build">무결성 검증(SHA-256) 및 네이티브 모듈 빌드</a></li>
+        </ol>
+      </nav>
+
+      <article class="article-body">
+        <h2 id="features">1. 핵심 기능과 프리뷰 / 최종 렌더 구조</h2>
+        <p>셀 애니메이션이나 일러스트 스타일의 3D 장면을 Maya에서 작업할 때 가장 큰 병목은 <em>"뷰포트에서 카메라를 돌리며 선 굵기와 교차선을 실시간으로 확인하기 어렵다"</em>는 점입니다. 매번 오프라인 렌더를 걸어야 선 결과를 알 수 있다면 룩뎁(LookDev)과 애니메이션 검수 속도가 크게 떨어집니다.</p>
+        <p><strong>ReaPencil for Maya</strong>는 빠른 인터랙티브 룩뎁을 위한 두 가지 뷰포트 프리뷰와, 최종 출력을 위한 고정밀 CPU 선 렌더 경로를 하나의 워크플로우로 통합했습니다.</p>
+        <ul>
+          <li><strong>ReaPencil Preview &amp; ReaPencil Fast Preview</strong>: Maya 뷰포트 상단의 <strong>Renderer</strong> 메뉴에서 바로 전환할 수 있습니다. 오른쪽 옵션 버튼에서 뷰포트 성능, 실시간 <code>aiToon</code> 면 쉐이딩·그림자, 교차선(기본 OFF) 옵션을 즉시 조절합니다.</li>
+          <li><strong>Line Window 통합 편집</strong>: 선 종류(외곽선·크리즈·재질 경계 등), 독립 브러시, 대상 오브젝트·재질, 라인셋과 <strong>Merge Groups</strong>를 전용 Line Window에서 체계적으로 관리합니다.</li>
+          <li><strong>고속 프리뷰와 최종 CPU 렌더의 역할 분담</strong>: 고속 프리뷰는 라인셋에 등록된 오브젝트나 재질에 빠르게 적용해 카메라·포즈를 잡는 데 쓰고, 정확한 최종 라인 품질과 렌더 요소, <strong>PNG · SVG · EPS</strong> 벡터 출력은 CPU 렌더 경로로 확정합니다.</li>
+        </ul>
+
+        <h2 id="rtx">2. GPU 라인 프리뷰와 DXR 1.1 RTX 프리뷰 요구 사양</h2>
+        <div class="table-wrap">
+          <table class="doc-table">
+            <thead>
+              <tr>
+                <th>모드</th>
+                <th>기반 그래픽 API / 요구 조건</th>
+                <th>주요 특징</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>GPU 라인 프리뷰</strong></td>
+                <td>Maya Viewport 2.0 <strong>OpenGL Core Profile</strong> + <strong>OpenCL fp64</strong> 지원 GPU</td>
+                <td>일반 라인셋 프리뷰, 실시간 <code>aiToon</code> 면 쉐이딩·그림자 및 교차선 토글</td>
+              </tr>
+              <tr>
+                <td><strong>RTX 프리뷰</strong></td>
+                <td><strong>Direct3D 12</strong> + <strong>DXR 1.1</strong> 지원 GPU 및 최신 드라이버</td>
+                <td>실시간 레이 트레이싱 기반 뷰포트 프리뷰 + <strong>NVIDIA DLSS / AMD FSR / Intel XeSS</strong> 업스케일러 선택 지원 (GPU·드라이버별 가용 기능 상이)</td>
+              </tr>
+              <tr>
+                <td><strong>최종 CPU 렌더</strong></td>
+                <td>Windows x64 CPU (멀티코어 권장)</td>
+                <td>정확한 최종 선 품질, 알파/세그먼트 커널, 맵 브러시, 렌더 요소 및 PNG·SVG·EPS 출력</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="install">3. 설치 · 실행 및 인앱 업데이트 방법</h2>
+        <ol>
+          <li><a href="https://github.com/trackk81/ReaPencil/releases/latest" target="_blank" rel="noopener">GitHub 최신 릴리스</a>의 Assets에서 <code>ReaPencil-버전-Maya2025-Windows-x64.zip</code>을 내려받습니다.</li>
+          <li>ZIP 파일 전체의 압축을 푼 뒤, 폴더 안의 <code>INSTALL.cmd</code>를 실행합니다.</li>
+          <li>설치가 끝나면 Maya 2025를 다시 실행합니다. Plug-in Manager의 주 플러그인은 <code>reaPencil.py</code>이며, 보안 경고가 표시되면 설치 위치와 플러그인 이름을 확인한 뒤 허용해 주세요.</li>
+          <li>UI 창을 직접 열어야 할 경우 Maya Script Editor의 <strong>Python</strong> 탭에서 아래 코드를 실행합니다.</li>
+        </ol>
+        <div class="code-block">import reapencil_start
+reapencil_start.launch()</div>
+        <p>이미 ReaPencil이 설치되어 있다면 새 ZIP을 매번 수동 설치할 필요 없이 Maya 내부 메뉴의 <strong>ReaPencil → 업데이트</strong> 기능을 통해 간편하게 최신 릴리스로 갱신할 수 있습니다.</p>
+
+        <h2 id="update-1118">4. v1.1.18 주요 개선: Arnold U/V 램프 및 UDIM 수정</h2>
+        <p>2026년 12월 공개된 <strong>v1.1.18</strong> 업데이트에서는 <strong>ReaPencil Preview가 Arnold U/V 램프와 UDIM 좌표를 올바르게 처리하도록 수정</strong>했습니다. 이전 버전에서는 일부 멀티-UDIM 캐릭터·소품 재질의 스페큘러(Specular)가 실제 Arnold 렌더 결과보다 과하게 강하게 표시되는 문제가 있었으나, 이번 수정으로 뷰포트 프리뷰와 최종 Arnold/CPU 쉐이딩의 일관성이 크게 높아졌습니다.</p>
+
+        <h2 id="compat">5. 장면 설정 이관 범위 및 고지 사항</h2>
+        <p>기존에 작업하던 프로젝트 자산을 이어갈 수 있도록, ReaPencil은 지원되는 Pencil+ 장면 설정을 읽어 이관할 수 있으며 Pencil+가 설치되지 않은 환경에서도 지원되는 저장 속성을 처리합니다.</p>
+        <div class="callout callout-warn">
+          <strong>호환성 한계 및 독립 구현 안내</strong>
+          <p>원본 Pencil+의 모든 기능이나 브러시·폐곡선·뷰포트 표현의 100% 일치를 보장하지는 않으므로, 이관 직후 표시되는 <strong>이관 검사 결과</strong>를 반드시 확인해 주세요. 또한 ReaPencil은 PSOFT의 원본 플러그인·바이너리·셰이더·라이선스 코드를 일절 배포하지 않는 독립 구현체입니다.</p>
+        </div>
+
+        <h2 id="build">6. 무결성 검증(SHA-256) 및 네이티브 모듈 빌드</h2>
+        <p>릴리스 ZIP 내부에는 구성 파일별 해시를 담은 <code>SHA256SUMS.json</code>이 포함되어 있으며, ZIP 파일 자체의 해시는 같은 릴리스의 <code>.sha256</code> 파일과 대조할 수 있습니다.</p>
+        <p>네이티브 Maya C++ 모듈을 직접 다시 빌드하려는 개발자는 <strong>Maya 2025 SDK와 MSVC</strong> 환경에서 각 PowerShell 빌드 스크립트를 사용할 수 있습니다.</p>
+        <ul>
+          <li>일반 프리뷰 외곽선: <code>tools/build_draw227.ps1</code></li>
+          <li><code>aiToon</code> 실시간 면 쉐이딩: <code>tools/build_toon.ps1</code></li>
+          <li>CPU 알파 커널 / 선 커널 / 맵 브러시: <code>tools/build_alpha219.ps1</code> · <code>tools/build_segments222.ps1</code> · <code>tools/build_brush223.ps1</code></li>
+          <li>고속 프리뷰: <code>tools/build_fast159.ps1</code></li>
+        </ul>
+      </article>
+
+      <section class="related-box">
+        <h2>함께 보면 좋은 도구 및 가이드</h2>
+        <div class="related-grid">
+          <a class="doc-card" href="/blog/maya-line-rendering-reapencil.html">
+            <span class="meta-pill violet">실전 가이드</span>
+            <h3>Maya 2025 카툰·라인 렌더링 실전 워크플로우</h3>
+            <p>GPU/RTX 프리뷰, aiToon 설정부터 SVG·EPS 벡터 후편집까지.</p>
+          </a>
+          <a class="doc-card" href="/tools/rea-remesh.html">
+            <span class="meta-pill emerald">Maya 2025</span>
+            <h3>rea_remesh — 크리즈 가이드 쿼드 리토폴로지</h3>
+            <p>깨끗한 라인 렌더링의 기반이 되는 크리즈·루프 토폴로지 정리 도구.</p>
+          </a>
+          <a class="doc-card" href="/tools/reapencil-blender.html">
+            <span class="meta-pill violet">Blender 4.4 · 4.5</span>
+            <h3>ReaPencil for Blender</h3>
+            <p>Blender 환경에서 독립 노드 기반 GPU/CPU 라인 렌더링을 쓰고 싶다면.</p>
+          </a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <a class="brand" href="/">refboard<span>· amtool &amp; tools</span></a>
+    <nav class="footer-links" aria-label="하단 메뉴">
+      <a href="/tools/">프로그램</a>
+      <a href="/guide.html">가이드</a>
+      <a href="/blog/">블로그</a>
+      <a href="/faq.html">FAQ</a>
+      <a href="/changelog.html">업데이트</a>
+      <a href="https://dollview.refboard.org/">DollView</a>
+      <a href="/about.html">소개</a>
+      <a href="/contact.html">문의</a>
+      <a href="/privacy.html">개인정보처리방침</a>
+      <a href="/terms.html">이용약관</a>
+      <a href="/disclaimer.html">면책공고</a>
+    </nav>
+    <span>© 2026 refboard.org · trackk81</span>
+  </footer>
+</body>
+</html>

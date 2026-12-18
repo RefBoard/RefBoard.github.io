@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Maya 2025 카툰·애니메이션 라인 렌더링 실전 가이드: ReaPencil GPU/RTX 프리뷰부터 PNG·SVG·EPS 출력까지</title>
+  <meta name="description" content="Maya 2025에서 ReaPencil을 활용해 OpenGL/OpenCL GPU 프리뷰, DXR 1.1 RTX 프리뷰(DLSS·FSR·XeSS), 실시간 aiToon 면 쉐이딩과 UDIM 대응, 라인셋·Merge Groups 구성 및 최종 CPU PNG·SVG·EPS 출력까지 연결하는 실무 워크플로우.">
+  <link rel="canonical" href="https://www.refboard.org/blog/maya-line-rendering-reapencil.html">
+  <link rel="icon" href="/media/app-icon.png">
+  <link rel="stylesheet" href="/am-site.css">
+  <link rel="stylesheet" href="/am-docs.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3835772846253175" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div class="read-progress" aria-hidden="true"></div>
+  <a class="skip-link" href="#main-content">본문으로 바로가기</a>
+  <div class="nav-wrap">
+    <header class="nav">
+      <a class="brand" href="/"><img src="/media/app-icon.png" alt="refboard.org amtool 아이콘" width="32" height="32">refboard<span>· amtool &amp; tools</span></a>
+      <nav aria-label="주 메뉴">
+        <a href="/tools/">프로그램</a>
+        <a href="/guide.html">가이드</a>
+        <a href="/blog/" class="active" aria-current="page">블로그</a>
+        <a href="/faq.html">FAQ</a>
+        <a href="/about.html">소개</a>
+      </nav>
+      <a class="small primary" href="https://github.com/trackk81/am-tool/releases/latest" target="_blank" rel="noopener">amtool 받기 ↗</a>
+    </header>
+  </div>
+
+  <main id="main-content" class="doc-shell">
+    <div class="doc-narrow">
+      <nav class="breadcrumb" aria-label="현재 위치">
+        <a href="/">홈</a><span>/</span><a href="/blog/">블로그</a><span>/</span><span>Maya 2025 라인 렌더링 가이드</span>
+      </nav>
+      <header class="doc-hero">
+        <p class="eyebrow">3D NPR &amp; LINE RENDERING</p>
+        <h1>Maya 2025 카툰·애니메이션 라인 렌더링 실전 가이드: ReaPencil GPU/RTX 프리뷰부터 PNG·SVG·EPS 출력까지</h1>
+        <p class="doc-lead">3D 캐릭터나 배경을 2D 애니메이션·일러스트 선화로 자연스럽게 뽑아내려면, 단순 외곽선 필터가 아니라 <strong>뷰포트 실시간 확인, 재질·오브젝트별 라인셋 설계, 정확한 최종 CPU/벡터 출력</strong>이 하나의 파이프라인으로 이어져야 합니다.</p>
+        <div class="doc-meta">
+          <span class="meta-pill violet">3D · Maya · Blender</span>
+          <time datetime="2026-12-18">2026년 12월 18일</time>
+          <span>읽기 약 9분</span>
+        </div>
+      </header>
+
+      <nav class="toc" aria-label="목차">
+        <p class="toc-title">목차</p>
+        <ol>
+          <li><a href="#why-npr">3D 라인 렌더링에서 룩뎁 속도가 품질을 결정하는 이유</a></li>
+          <li><a href="#viewport-modes">ReaPencil Preview · Fast Preview · DXR 1.1 RTX 프리뷰 선택 기준</a></li>
+          <li><a href="#lineset">라인셋 · 독립 브러시 · Merge Groups로 깔끔한 선 계층 짜기</a></li>
+          <li><a href="#aitoon-udim">aiToon 면 쉐이딩과 Arnold U/V 램프·UDIM 점검 포인트</a></li>
+          <li><a href="#cpu-vector">최종 CPU 렌더와 PNG · SVG · EPS 벡터 후편집 연결</a></li>
+        </ol>
+      </nav>
+
+      <article class="article-body">
+        <h2 id="why-npr">1. 3D 라인 렌더링에서 룩뎁 속도가 품질을 결정하는 이유</h2>
+        <p>카툰·셀 스타일 3D 작업에서는 카메라 각도가 5도만 바뀌어도 턱선, 머리카락 가닥, 옷깃 접힘 부위의 선 밀도가 크게 달라집니다. 오프라인 렌더러를 매번 10~30초씩 기다리며 확인하다 보면 결국 선 굵기나 브러시 강약 실험을 적게 하게 되고, 화면 전체가 기계적이고 균일한 철사선처럼 보이기 쉽습니다.</p>
+        <p><a href="/tools/reapencil-maya.html">ReaPencil for Maya</a>는 이 병목을 줄이기 위해 Maya 2025 뷰포트 안에서 실시간 선 프리뷰를 보며 라인셋과 <code>aiToon</code> 면 쉐이딩을 바로 다듬고, 최종 단계에서만 고정밀 CPU 렌더와 벡터 출력을 수행하는 2단계 구조를 제공합니다.</p>
+
+        <h2 id="viewport-modes">2. ReaPencil Preview · Fast Preview · DXR 1.1 RTX 프리뷰 선택 기준</h2>
+        <p>Maya 뷰포트 상단 <strong>Renderer</strong> 메뉴에서 작업 단계에 맞는 프리뷰 모드를 전환해 쓰면 프레임 속도와 시각적 정확도를 모두 챙길 수 있습니다.</p>
+
+        <div class="table-wrap">
+          <table class="doc-table">
+            <thead>
+              <tr>
+                <th>단계</th>
+                <th>권장 모드 및 설정</th>
+                <th>핵심 포인트</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>애니메이션 · 카메라 배치</strong></td>
+                <td><code>ReaPencil Fast Preview</code> + 교차선 OFF</td>
+                <td>라인셋에 등록된 오브젝트·재질에 초고속으로 선을 표시해 24/30fps 재생 확인에 유리</td>
+              </tr>
+              <tr>
+                <td><strong>일반 룩뎁 · 브러시 조정</strong></td>
+                <td><code>ReaPencil Preview</code> (OpenGL Core + OpenCL fp64)</td>
+                <td>실시간 <code>aiToon</code> 면 쉐이딩·그림자를 함께 보며 선 굵기와 색 대비를 즉시 조정</td>
+              </tr>
+              <tr>
+                <td><strong>고화질 RTX 라이팅 룩뎁</strong></td>
+                <td><strong>RTX 프리뷰 (D3D12 + DXR 1.1)</strong> + DLSS / FSR / XeSS</td>
+                <td>GPU 벤더에 맞는 RTX 업스케일러를 켜면 4K 뷰포트에서도 부드럽게 쉐이딩과 선 균형 확인 가능</td>
+              </tr>
+              <tr>
+                <td><strong>최종 시퀀스 · 정지화 확정</strong></td>
+                <td><strong>CPU 최종 렌더</strong></td>
+                <td>교차선, 알파 커널, 맵 브러시, 렌더 요소 및 PNG·SVG·EPS 최종 품질 확정</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout">
+          <strong>교차선(Intersection)은 룩뎁 후반부에만 켜세요</strong>
+          <p>메시끼리 파고드는 경계에 선을 긋는 교차선 연산은 프리뷰 부하가 큽니다. ReaPencil에서 교차선이 기본 OFF로 되어 있는 이유도 여기에 있습니다. 평상시에는 OFF로 작업하고, 캐릭터 의상·배경 접촉부 검수나 최종 CPU 렌더 단계에서 활성화하는 편이 가장 쾌적합니다.</p>
+        </div>
+
+        <h2 id="lineset">3. 라인셋 · 독립 브러시 · Merge Groups로 깔끔한 선 계층 짜기</h2>
+        <p>초보자가 가장 많이 하는 실수는 씬 전체 오브젝트를 단 하나의 라인셋에 몰아넣는 것입니다. 2D 일러스트와 애니메이션 작화가 보기 좋은 이유는 <strong>실루엣 외곽선, 얼굴 내부선, 배경 원경선의 굵기와 색이 전부 다르기 때문</strong>입니다. ReaPencil의 <strong>Line Window</strong>에서는 다음 3~4개 라인셋 계층을 기본 틀로 잡는 것을 권장합니다.</p>
+        <ol>
+          <li><strong>실루엣 / 외곽선 라인셋</strong>: 캐릭터 전체 외곽을 잡는 가장 뚜렷한 선. 짙은 갈색이나 짙은 남색 계열로 두면 순수 검정보다 채색 면과 훨씬 부드럽게 섞입니다.</li>
+          <li><strong>얼굴 · 눈 · 머리카락 전용 라인셋</strong>: 굵기를 외곽선의 50~65%로 줄이고 독립 브러시를 연결해 턱·코·앞머리에 지저분한 뭉침이 생기지 않게 제어합니다.</li>
+          <li><strong>의상 · 소품 디테일 라인셋</strong>: 크리즈(Crease)와 재질 경계 중심으로 선을 뽑아 옷 주름과 파츠 구분을 선명하게 살립니다.</li>
+          <li><strong>Merge Groups 활용</strong>: 팔·어깨·소품처럼 별도 오브젝트로 분리되어 있지만 실제로는 하나의 덩어리로 보여야 하는 파츠를 Merge Group으로 묶어 두면, 불필요한 이음새 외곽선이 끼어드는 현상을 깔끔하게 정리할 수 있습니다.</li>
+        </ol>
+
+        <h2 id="aitoon-udim">4. aiToon 면 쉐이딩과 Arnold U/V 램프·UDIM 점검 포인트</h2>
+        <p>카툰 렌더에서는 선(Line)만큼이나 면(Fill)의 그라데이션과 스페큘러 경계가 중요합니다. ReaPencil Preview의 오른쪽 옵션 버튼에서 <code>aiToon</code> 실시간 면 쉐이딩과 그림자를 함께 켜 두면 선과 면의 밸런스를 동시에 맞출 수 있습니다.</p>
+        <p>특히 멀티 타일 텍스처(<strong>UDIM</strong>)를 쓰는 캐릭터에서는 UV 타일 경계에서 램프나 스페큘러 마스크가 어긋나기 쉬운데, <strong>ReaPencil v1.1.18</strong>부터 Arnold U/V 램프와 UDIM 좌표를 올바르게 처리하도록 수정되어 프리뷰에서 스페큘러가 실제 Arnold 렌더보다 과하게 뜨던 문제가 해소되었습니다. 멀티-UDIM 에셋을 다루고 있다면 반드시 최신 버전으로 업데이트해 두세요.</p>
+
+        <h2 id="cpu-vector">5. 최종 CPU 렌더와 PNG · SVG · EPS 벡터 후편집 연결</h2>
+        <p>ReaPencil의 강력한 실무 장점 중 하나는 래스터 이미지(<strong>PNG</strong>)뿐 아니라 <strong>SVG · EPS 벡터 파일</strong>과 분리된 렌더 요소를 함께 뽑을 수 있다는 점입니다.</p>
+        <ul>
+          <li><strong>2D 후작업 리터칭 (Photoshop · Clip Studio · Illustrator)</strong>: 배경이나 메카닉 소품을 <code>SVG/EPS</code> 벡터 선으로 뽑아두면 4K~8K 포스터로 확대해도 계단 현상이 전혀 없고, 일러스트 후반 단계에서 특정 파츠 선 굵기나 색만 1초 만에 바꿀 수 있습니다.</li>
+          <li><strong>DollView + amtool 연계</strong>: 출력된 <code>PNG</code>·<code>EXR</code> 렌더 요소와 면/선 패스를 <a href="/tools/dollview.html">DollView</a>의 GPU 비교 슬라이드로 원본 쉐이딩과 1:1 대조하고, 채택된 컷과 룩뎁 참고 보드를 <a href="/guide.html">amtool</a> 프로젝트 컷 폴더에 모아 두면 3D→2D 마감 파이프라인이 한 번에 완성됩니다.</li>
+        </ul>
+
+        <p>Maya가 아닌 Blender 4.4·4.5 환경이라면 독립 애드온인 <a href="/tools/reapencil-blender.html">ReaPencil for Blender</a>를 통해 동일한 로컬 우선 철학의 GPU 라인 프리뷰와 F12 합성, 투명 배경 RGBA 라인 출력을 활용할 수 있습니다.</p>
+      </article>
+
+      <section class="related-box">
+        <h2>함께 읽으면 좋은 글</h2>
+        <div class="related-grid">
+          <a class="doc-card" href="/tools/reapencil-maya.html">
+            <span class="meta-pill violet">프로그램 소개</span>
+            <h3>ReaPencil for Maya 공식 설치 &amp; 스펙 안내</h3>
+            <p>INSTALL.cmd 설치, 인앱 업데이트, SHA-256 검증 및 빌드 스크립트.</p>
+          </a>
+          <a class="doc-card" href="/blog/maya-quad-retopology-rearemesh.html">
+            <span class="meta-pill emerald">3D · 리토폴로지</span>
+            <h3>Maya 2025에서 ZBrush 없이 깨끗한 쿼드 리토폴로지 만들기</h3>
+            <p>선 렌더링이 깔끔하게 떨어지도록 크리즈·루프 토폴로지를 정리하는 법.</p>
+          </a>
+          <a class="doc-card" href="/blog/amtool-dollview-pipeline.html">
+            <span class="meta-pill cyan">AI·파이프라인</span>
+            <h3>amtool + DollView Windows 로컬 파이프라인</h3>
+            <p>EXR·PSD·3D 렌더 결과 검수부터 2D 컷 마감까지 연결하기.</p>
+          </a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <a class="brand" href="/">refboard<span>· amtool &amp; tools</span></a>
+    <nav class="footer-links" aria-label="하단 메뉴">
+      <a href="/tools/">프로그램</a>
+      <a href="/guide.html">가이드</a>
+      <a href="/blog/">블로그</a>
+      <a href="/faq.html">FAQ</a>
+      <a href="/changelog.html">업데이트</a>
+      <a href="https://dollview.refboard.org/">DollView</a>
+      <a href="/about.html">소개</a>
+      <a href="/contact.html">문의</a>
+      <a href="/privacy.html">개인정보처리방침</a>
+      <a href="/terms.html">이용약관</a>
+      <a href="/disclaimer.html">면책공고</a>
+    </nav>
+    <span>© 2026 refboard.org · trackk81</span>
+  </footer>
+</body>
+</html>

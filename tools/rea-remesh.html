@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>rea_remesh for Maya 2025 — 크리즈 가이드 쿼드 리토폴로지 단일 Python 도구 | refboard.org</title>
+  <meta name="description" content="Maya 2025용 단일 Python 스크립트 쿼드 리토폴로지 도구 rea_remesh(v2.7.0). 크리즈 가이드 엣지 흐름, X 대칭, Adaptive Size, 크리즈 폴리시, 전체 표면 프로젝션 및 Python API 안내.">
+  <link rel="canonical" href="https://www.refboard.org/tools/rea-remesh.html">
+  <link rel="icon" href="/media/app-icon.png">
+  <link rel="stylesheet" href="/am-site.css">
+  <link rel="stylesheet" href="/am-docs.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3835772846253175" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div class="read-progress" aria-hidden="true"></div>
+  <a class="skip-link" href="#main-content">본문으로 바로가기</a>
+  <div class="nav-wrap">
+    <header class="nav">
+      <a class="brand" href="/"><img src="/media/app-icon.png" alt="refboard.org amtool 아이콘" width="32" height="32">refboard<span>· amtool &amp; tools</span></a>
+      <nav aria-label="주 메뉴">
+        <a href="/tools/" class="active" aria-current="page">프로그램</a>
+        <a href="/guide.html">가이드</a>
+        <a href="/blog/">블로그</a>
+        <a href="/faq.html">FAQ</a>
+        <a href="/about.html">소개</a>
+      </nav>
+      <a class="small primary" href="https://github.com/trackk81/rea_remesh/releases/latest" target="_blank" rel="noopener">릴리스 다운로드 ↗</a>
+    </header>
+  </div>
+
+  <main id="main-content" class="doc-shell">
+    <div class="doc-narrow">
+      <nav class="breadcrumb" aria-label="현재 위치">
+        <a href="/">홈</a><span>/</span><a href="/tools/">프로그램</a><span>/</span><span>rea_remesh</span>
+      </nav>
+      <header class="doc-hero">
+        <p class="eyebrow">MAYA 2025 QUAD RETOPOLOGY TOOL</p>
+        <h1>rea_remesh for Maya</h1>
+        <p class="doc-lead">ZBrush나 별도 외부 플러그인 없이 <strong>단일 Python 파일(<code>rea_remesh.py</code>)</strong> 하나로 Maya 2025 안에서 쿼드 리토폴로지, 크리즈를 따르는 엣지 흐름, 크리즈 폴리시, 전체 표면 프로젝션을 수행하는 독립 모델링 도구입니다.</p>
+        <div class="doc-meta">
+          <span class="meta-pill emerald">최신 v2.7.0</span>
+          <span>Maya 2025 · Windows x64 검증</span>
+          <span>단일 파일 · mayapy 백그라운드 연산</span>
+        </div>
+        <div class="doc-actions">
+          <a class="primary" href="https://github.com/trackk81/rea_remesh/releases/latest" target="_blank" rel="noopener">GitHub 최신 릴리스 받기 ↗</a>
+          <a class="secondary-btn" href="/blog/maya-quad-retopology-rearemesh.html">리토폴로지 실전 가이드 →</a>
+        </div>
+      </header>
+
+      <div class="spec-strip">
+        <div class="spec-item"><span>설치 파일</span><strong><code>rea_remesh.py</code> 단일 파일</strong></div>
+        <div class="spec-item"><span>기반 엔진</span><strong>Maya polyRetopo + API 2.0 + NumPy</strong></div>
+        <div class="spec-item"><span>실행 방식</span><strong>별도 <code>mayapy.exe</code> 프로세스(취소 가능)</strong></div>
+        <div class="spec-item"><span>자동화 지원</span><strong>UI + Python API 제공</strong></div>
+      </div>
+
+      <nav class="toc" aria-label="목차">
+        <p class="toc-title">목차</p>
+        <ol>
+          <li><a href="#install">1분 설치 및 실행 (Plug-in Manager 등록 불필요)</a></li>
+          <li><a href="#options">리토폴로지 핵심 옵션 상세 가이드</a></li>
+          <li><a href="#polish-project">크리즈 폴리시 &amp; 전체 표면 프로젝션</a></li>
+          <li><a href="#api">파이프라인 자동화를 위한 Python API</a></li>
+          <li><a href="#v270">v2.7.0 주요 개선 및 라이선스 안내</a></li>
+        </ol>
+      </nav>
+
+      <article class="article-body">
+        <h2 id="install">1. 1분 설치 및 실행 (Plug-in Manager 등록 불필요)</h2>
+        <p><code>rea_remesh</code>는 C++ 컴파일이나 Plug-in Manager 등록 과정이 필요 없습니다. Maya 2025에 기본 포함된 <code>polyRetopo</code>, Python API 2.0, NumPy를 활용하며, UI에서 실행하면 같은 Maya 설치 폴더의 <code>mayapy.exe</code> 별도 프로세스에서 계산하므로 진행 상태를 보며 중간에 취소할 수 있습니다.</p>
+        <ol>
+          <li><a href="https://github.com/trackk81/rea_remesh/releases/latest" target="_blank" rel="noopener">최신 릴리스</a>에서 <code>rea_remesh.py</code>를 내려받습니다.</li>
+          <li>Maya 사용자 스크립트 폴더(Windows 기본: <code>Documents\maya\2025\scripts\</code>)에 복사합니다. 작업 프로세스가 스크립트를 직접 읽으므로 파일은 디스크에 유지해야 합니다.</li>
+          <li>Maya Script Editor의 <strong>Python</strong> 탭에서 아래 코드를 실행하거나 Shelf 버튼으로 등록합니다.</li>
+        </ol>
+        <div class="code-block">import rea_remesh
+rea_remesh.show()</div>
+
+        <h2 id="options">2. 리토폴로지 핵심 옵션 상세 가이드</h2>
+        <p>폴리곤 메시를 하나 선택하고 실행하면 원본 메시를 건드리지 않고 새 결과 메시를 생성합니다.</p>
+        <div class="table-wrap">
+          <table class="doc-table">
+            <thead>
+              <tr>
+                <th>옵션</th>
+                <th>동작 설명 및 실무 팁</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>목표 폴리곤 수</strong></td>
+                <td>천 단위 명목 목표(예: <code>5</code> = 5,000). <strong>주의</strong>: v2.7.0에서는 숫자 목표 + X 대칭을 함께 켜면 내부 솔버 목표가 2배(10,000)로 적용됩니다.</td>
+              </tr>
+              <tr>
+                <td><strong>더블 / 절반 / 동일</strong></td>
+                <td>선택한 원본 메시 면 수 대비 2배 / 0.5배 / 1배를 요청합니다. 이 상대 목표에는 대칭의 2배 보정이 적용되지 않습니다.</td>
+              </tr>
+              <tr>
+                <td><strong>적정량 &amp; Adaptive Size</strong></td>
+                <td>곡률과 세부 형태에 맞춰 폴리곤 밀도를 자동 조절합니다. '적정량'을 끄면 목표 면 수에 더 가깝게 맞추려 시도합니다.</td>
+              </tr>
+              <tr>
+                <td><strong>X 대칭 / 방향</strong></td>
+                <td><code>+X → -X</code> 또는 <code>-X → +X</code> 기준 방향을 지정해 좌우 대칭 토폴로지를 생성합니다.</td>
+              </tr>
+              <tr>
+                <td><strong>크리즈 유지</strong></td>
+                <td>값이 0보다 큰 크리즈 엣지를 가이드로 삼아 닫힌 루프 흐름과 간격을 정리합니다. 서로 다른 크리즈가 합쳐지거나 끊어지면 자동 재시도하거나 오류를 보고합니다.</td>
+              </tr>
+              <tr>
+                <td><strong>쿼드 형태 &amp; 정밀 탐색</strong></td>
+                <td>낮은 값은 정사각형에 가까운 쿼드를, 높은 값은 긴 직사각형 쿼드를 허용합니다. 정밀 탐색은 추가 후보를 검사해 품질을 높입니다.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="polish-project">3. 크리즈 폴리시 &amp; 전체 표면 프로젝션</h2>
+        <ul>
+          <li><strong>크리즈 폴리시 (Crease Polish)</strong>: 선택한 메시의 크리즈 선과 주변 버텍스 간격을 매끄럽게 정돈합니다. 면이 뒤집히거나 뭉개지지 않도록 버텍스 이동량을 보호 범위 안으로 제한합니다.</li>
+          <li><strong>전체 프로젝션 (Project All)</strong>: 리토폴로지가 끝난 현재 선택 메시로 원본 하이폴리 메시의 표면 세부 형태를 투영해 복원합니다. UI에 원본 메시를 등록하거나 씬의 다른 보이는 메시를 원본으로 지정할 수 있으며, 대상과 원본이 같은 공간 위치에 정렬되어 있어야 합니다.</li>
+        </ul>
+
+        <h2 id="api">4. 파이프라인 자동화를 위한 Python API</h2>
+        <p>배치 처리나 사내 Maya 파이프라인 툴에 연결할 때는 Python API를 직접 호출할 수 있습니다. (직접 호출은 동기 방식이므로 일반 작업에는 UI 실행을 권장합니다.)</p>
+        <div class="code-block">import rea_remesh
+
+# 선택한 메시를 리메시하고 결과 노드 이름 반환
+result = rea_remesh.remesh(
+    target=5.0,
+    adaptive=50,
+    symmetry=True,
+    keep_creases=True,
+)
+
+# 크리즈 및 주변 버텍스 정리
+rea_remesh.polish()
+
+# 원본 하이폴리 표면 디테일 프로젝션
+# rea_remesh.project_all(sources=["sourceMesh"])</div>
+
+        <h2 id="v270">5. v2.7.0 주요 개선 및 라이선스 안내</h2>
+        <ul>
+          <li>면적을 고려한 표면 재배치로 큰 면과 작은 면이 급격히 전환되는 구간을 완화했습니다.</li>
+          <li>크리즈 교차점과 대칭 평면을 고정하면서 크리즈 간격을 정리하도록 개선했습니다.</li>
+          <li>경계 샘플링과 투영 검사 경로를 최적화하고, Maya 2025 회귀 검사 59개와 실제 메시 비교를 통과했습니다.</li>
+        </ul>
+        <div class="callout callout-warn">
+          <strong>검증 한계 및 사용 허락 안내</strong>
+          <p><code>rea_remesh</code>는 ZRemesher 엔진을 포함하거나 호출하지 않으며 Maya 내장 리토폴로지 엔진을 기반으로 동작합니다. 또한 GitHub 저장소는 코드를 공개하고 있으나 <strong>별도의 오픈소스 라이선스를 부여하지 않았으므로</strong>, 사용·수정·재배포 권한에 관한 문의는 <a href="/contact.html">개발자(trackk81)</a>에게 별도로 확인해 주세요.</p>
+        </div>
+      </article>
+
+      <section class="related-box">
+        <h2>함께 보면 좋은 도구 및 가이드</h2>
+        <div class="related-grid">
+          <a class="doc-card" href="/blog/maya-quad-retopology-rearemesh.html">
+            <span class="meta-pill emerald">실전 가이드</span>
+            <h3>Maya 2025 크리즈 가이드 쿼드 리토폴로지 실전 가이드</h3>
+            <p>캐릭터·하드서피스 크리즈 지정부터 폴리시·프로젝션 4단계 흐름.</p>
+          </a>
+          <a class="doc-card" href="/tools/reapencil-maya.html">
+            <span class="meta-pill violet">Maya 2025</span>
+            <h3>ReaPencil for Maya</h3>
+            <p>정리된 쿼드·크리즈 토폴로지 위에 GPU/RTX 카툰 라인 렌더링 적용.</p>
+          </a>
+          <a class="doc-card" href="/tools/dollview.html">
+            <span class="meta-pill cyan">올인원 뷰어</span>
+            <h3>DollView</h3>
+            <p>FBX·GLB로 내보낸 리토폴로지 결과를 2K HDRI 3D 뷰어로 즉시 검수.</p>
+          </a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <a class="brand" href="/">refboard<span>· amtool &amp; tools</span></a>
+    <nav class="footer-links" aria-label="하단 메뉴">
+      <a href="/tools/">프로그램</a>
+      <a href="/guide.html">가이드</a>
+      <a href="/blog/">블로그</a>
+      <a href="/faq.html">FAQ</a>
+      <a href="/changelog.html">업데이트</a>
+      <a href="https://dollview.refboard.org/">DollView</a>
+      <a href="/about.html">소개</a>
+      <a href="/contact.html">문의</a>
+      <a href="/privacy.html">개인정보처리방침</a>
+      <a href="/terms.html">이용약관</a>
+      <a href="/disclaimer.html">면책공고</a>
+    </nav>
+    <span>© 2026 refboard.org · trackk81</span>
+  </footer>
+</body>
+</html>

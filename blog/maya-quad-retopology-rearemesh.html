@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Maya 2025에서 ZBrush 없이 깨끗한 쿼드 리토폴로지 만들기: 크리즈 가이드와 표면 프로젝션 가이드</title>
+  <meta name="description" content="단일 Python 스크립트 rea_remesh(v2.7.0)를 사용해 Maya 2025 안에서 크리즈 가이드 엣지 흐름, X 대칭, Adaptive Size, 크리즈 폴리시, 전체 표면 프로젝션으로 깔끔한 쿼드 리토폴로지를 완성하는 실전 가이드.">
+  <link rel="canonical" href="https://www.refboard.org/blog/maya-quad-retopology-rearemesh.html">
+  <link rel="icon" href="/media/app-icon.png">
+  <link rel="stylesheet" href="/am-site.css">
+  <link rel="stylesheet" href="/am-docs.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3835772846253175" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div class="read-progress" aria-hidden="true"></div>
+  <a class="skip-link" href="#main-content">본문으로 바로가기</a>
+  <div class="nav-wrap">
+    <header class="nav">
+      <a class="brand" href="/"><img src="/media/app-icon.png" alt="refboard.org amtool 아이콘" width="32" height="32">refboard<span>· amtool &amp; tools</span></a>
+      <nav aria-label="주 메뉴">
+        <a href="/tools/">프로그램</a>
+        <a href="/guide.html">가이드</a>
+        <a href="/blog/" class="active" aria-current="page">블로그</a>
+        <a href="/faq.html">FAQ</a>
+        <a href="/about.html">소개</a>
+      </nav>
+      <a class="small primary" href="https://github.com/trackk81/am-tool/releases/latest" target="_blank" rel="noopener">amtool 받기 ↗</a>
+    </header>
+  </div>
+
+  <main id="main-content" class="doc-shell">
+    <div class="doc-narrow">
+      <nav class="breadcrumb" aria-label="현재 위치">
+        <a href="/">홈</a><span>/</span><a href="/blog/">블로그</a><span>/</span><span>Maya 쿼드 리토폴로지 가이드</span>
+      </nav>
+      <header class="doc-hero">
+        <p class="eyebrow">3D MODELING &amp; TOPOLOGY</p>
+        <h1>Maya 2025에서 ZBrush 없이 깨끗한 쿼드 리토폴로지 만들기: 크리즈 가이드와 표면 프로젝션 실전 가이드</h1>
+        <p class="doc-lead">불리언(Boolean)으로 합친 하드서피스 소품이나 하이폴리 스컬핑 메시를 정리할 때마다 외부 툴로 FBX를 왕복하는 일은 번거롭습니다. Maya 2025 기본 엔진과 단일 스크립트 <strong>rea_remesh</strong>로 크리즈 루프를 유지하며 쿼드를 정리하는 4단계 실무 흐름을 정리했습니다.</p>
+        <div class="doc-meta">
+          <span class="meta-pill emerald">3D · Maya · Blender</span>
+          <time datetime="2026-12-17">2026년 12월 17일</time>
+          <span>읽기 약 8분</span>
+        </div>
+      </header>
+
+      <nav class="toc" aria-label="목차">
+        <p class="toc-title">목차</p>
+        <ol>
+          <li><a href="#why-crease">자동 리토폴로지가 실패하는 진짜 이유: 가이드 없는 솔버</a></li>
+          <li><a href="#step1">1단계: 핵심 실루엣과 경계에 크리즈(Crease) 가이드 지정하기</a></li>
+          <li><a href="#step2">2단계: rea_remesh 옵션 조합 (목표 면 수 · X 대칭 · Adaptive Size)</a></li>
+          <li><a href="#step3">3단계: 크리즈 폴리시(Polish)와 전체 프로젝션(Project All)으로 디테일 복원</a></li>
+          <li><a href="#npr-bonus">깨끗한 쿼드 토폴로지가 ReaPencil 라인 렌더링 품질을 높이는 이유</a></li>
+        </ol>
+      </nav>
+
+      <article class="article-body">
+        <h2 id="why-crease">1. 자동 리토폴로지가 실패하는 진짜 이유: 가이드 없는 솔버</h2>
+        <p>자동 리토폴로지를 돌렸을 때 눈 주변 루프가 나선형으로 꼬이거나, 기계 파츠의 날카로운 모서리가 둥글게 뭉개지는 경험은 모든 3D 모델러가 한 번씩 겪습니다. 대부분의 원인은 알고리즘 자체가 아니라 <strong>솔버에게 "어디를 경계로 지켜야 하는지" 알려주지 않았기 때문</strong>입니다.</p>
+        <p>표면 곡률만 보고 쿼드를 깔면 솔버는 엣지를 가장 짧은 경로로 대각선 횡단시켜 버립니다. 반면 <a href="/tools/rea-remesh.html">rea_remesh</a>의 <strong>크리즈 유지(Keep Creases)</strong> 기능은 값이 0보다 큰 Maya 크리즈 엣지를 명시적인 구조 가이드로 인식해, 크리즈로 둘러싸인 영역의 닫힌 루프 흐름과 버텍스 간격을 우선적으로 정렬합니다.</p>
+
+        <h2 id="step1">2. 1단계: 핵심 실루엣과 경계에 크리즈(Crease) 가이드 지정하기</h2>
+        <p>리메시를 실행하기 전 2~3분만 투자해 <strong>꼭 살아 있어야 하는 경계 엣지</strong>에 크리즈 값을 주어 두면 결과 품질이 완전히 달라집니다.</p>
+        <ul>
+          <li><strong>하드서피스 · 소품</strong>: 패널 이음새, 베벨 경계, 원통 끝단 림(Rim), 불리언 교차선처럼 각도가 급격히 꺾이는 엣지에 크리즈를 지정합니다.</li>
+          <li><strong>캐릭터 · 의상</strong>: 옷깃 경계, 소매 끝단, 벨트·장식 경계선, 얼굴에서는 눈·입 외곽의 닫힌 루프 후보 라인을 크리즈로 잡아 주면 흐름이 훨씬 안정됩니다.</li>
+          <li><strong>주의할 점</strong>: 서로 다른 크리즈가 미세하게 떨어져 있거나 좁은 구간에 너무 촘촘하게 몰려 있으면 낮은 목표 폴리곤 수에서는 솔버가 크리즈를 유지하기 어렵습니다. 복잡하고 가까운 크리즈가 많을수록 목표 폴리곤 수를 넉넉하게 올리거나 불필요한 잔 크리즈를 정리해 두세요.</li>
+        </ul>
+
+        <h2 id="step2">3. 2단계: rea_remesh 옵션 조합 (목표 면 수 · X 대칭 · Adaptive Size)</h2>
+        <p><code>rea_remesh</code> UI는 계산을 별도 <code>mayapy.exe</code> 프로세스에서 실행하므로, 복잡한 메시에서 수치를 테스트하다가 예상보다 오래 걸리면 Maya를 강제 종료할 필요 없이 <strong>취소 버튼</strong>으로 안전하게 멈출 수 있습니다.</p>
+
+        <div class="table-wrap">
+          <table class="doc-table">
+            <thead>
+              <tr>
+                <th>상황</th>
+                <th>권장 옵션 세팅</th>
+                <th>실무 주의사항</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>좌우 대칭 캐릭터·소품</strong></td>
+                <td><code>X 대칭 ON</code> (+X→-X 또는 -X→+X) + <code>크리즈 유지 ON</code></td>
+                <td><strong>v2.7.0 핵심 팁</strong>: 숫자 목표(예: <code>5</code>) + X 대칭 조합은 내부 솔버 목표가 2배(10,000)로 적용됩니다. 예상보다 면 수가 많다면 숫자 목표를 절반으로 낮추거나 상대 목표(절반/동일)를 활용하세요.</td>
+              </tr>
+              <tr>
+                <td><strong>곡률 변화가 큰 유기체</strong></td>
+                <td><code>적정량 ON</code> + <code>Adaptive Size 50~70</code></td>
+                <td>평평한 면은 큰 쿼드로, 코·귀·주름처럼 곡률이 급한 구간은 촘촘한 쿼드로 자동 분배됩니다.</td>
+              </tr>
+              <tr>
+                <td><strong>균일한 스컬핑용 베이스</strong></td>
+                <td><code>쿼드 형태</code> 낮게(정사각형 지향) + <code>Adaptive Size</code> 낮게</td>
+                <td>이후 디테일 스컬핑이나 서브디비전 시 면적 왜곡이 적은 균등 쿼드 분포를 얻기 좋습니다.</td>
+              </tr>
+              <tr>
+                <td><strong>중요한 최종 정리</strong></td>
+                <td><code>정밀 탐색 ON</code></td>
+                <td>추가 후보를 검사해 루프 품질을 끌어올립니다(계산 시간 다소 증가).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="step3">4. 3단계: 크리즈 폴리시(Polish)와 전체 프로젝션(Project All)으로 디테일 복원</h2>
+        <p>리메시 1회 실행으로 끝내지 않고, 아래 두 후처리 단계를 이어 주면 실무에 바로 쓸 수 있는 완성도가 나옵니다.</p>
+        <ol>
+          <li><strong>크리즈 폴리시 (Crease Polish)</strong>: 리메시 직후 크리즈 선을 따라 미세하게 지그재그가 남아 있다면 결과 메시를 선택한 상태에서 <strong>크리즈 폴리시</strong>를 실행합니다. 면이 뒤집히지 않도록 이동량을 보호하면서 크리즈와 인접 버텍스 간격을 매끄럽게 펴 줍니다.</li>
+          <li><strong>전체 표면 프로젝션 (Project All)</strong>: 리토폴로지 결과 메시가 원본 하이폴리 대비 살짝 수축했거나 미세한 주름·볼륨이 빠졌다면, 원본 메시와 같은 위치에 정렬된 상태에서 <strong>전체 프로젝션</strong>을 실행해 표면 디테일을 새 쿼드 메시로 깔끔하게 옮겨 담습니다.</li>
+        </ol>
+
+        <div class="callout">
+          <strong>원본 메시 자동 보존 + 파이프라인 자동화</strong>
+          <p><code>rea_remesh</code>는 원본 메시를 덮어쓰지 않고 새 결과 노드를 생성하므로, 리메시 전·후를 뷰포트에서 겹쳐 보거나 <a href="/tools/dollview.html">DollView</a>의 3D 뷰어로 FBX/GLB를 꺼내 2K HDRI 조명 아래에서 표면 쉐이딩 결함을 빠르게 검수하기 좋습니다. 반복 자산이 많다면 <a href="/tools/rea-remesh.html#api">Python API(<code>remesh</code> · <code>polish</code> · <code>project_all</code>)</a>로 배치 자동화도 가능합니다.</p>
+        </div>
+
+        <h2 id="npr-bonus">5. 깨끗한 쿼드 토폴로지가 ReaPencil 라인 렌더링 품질을 높이는 이유</h2>
+        <p>카툰·애니메이션 스타일 3D 작업에서는 모델의 토폴로지 상태가 그대로 외곽선과 크리즈 선 품질로 드러납니다. 삼각면이 난잡하게 쪼개진 불리언 메시나 밀도가 들쭉날쭉한 스컬핑 메시에 라인 렌더러를 걸면 쉐이딩 노멀이 떨리면서 선이 자글자글하게 끊어지기 쉽습니다.</p>
+        <p>따라서 Maya 2025 안에서 <strong>① <code>rea_remesh</code>로 크리즈 가이드 쿼드 리토폴로지와 폴리시를 먼저 정리 → ② <a href="/tools/reapencil-maya.html">ReaPencil for Maya</a>로 외곽선·크리즈 라인셋과 <code>aiToon</code> 면 쉐이딩을 적용</strong>하는 순서로 연결하면, 외부 툴 왕복 없이도 매끄러운 카툰 선화와 안정적인 애니메이션 변형을 동시에 얻을 수 있습니다.</p>
+      </article>
+
+      <section class="related-box">
+        <h2>함께 읽으면 좋은 글</h2>
+        <div class="related-grid">
+          <a class="doc-card" href="/tools/rea-remesh.html">
+            <span class="meta-pill emerald">프로그램 소개</span>
+            <h3>rea_remesh for Maya 공식 설치 &amp; 옵션 매뉴얼</h3>
+            <p>단일 스크립트 설치, 전체 옵션 표, Python API 코드 예시.</p>
+          </a>
+          <a class="doc-card" href="/blog/maya-line-rendering-reapencil.html">
+            <span class="meta-pill violet">3D · Maya</span>
+            <h3>Maya 2025 카툰·라인 렌더링 실전 가이드 (ReaPencil)</h3>
+            <p>정리된 메시 위에 GPU/RTX 프리뷰와 SVG·EPS 라인을 얹는 실전 흐름.</p>
+          </a>
+          <a class="doc-card" href="/tools/dollview.html">
+            <span class="meta-pill cyan">올인원 뷰어</span>
+            <h3>DollView — FBX·GLB 3D 모델 &amp; 2K HDRI 검수</h3>
+            <p>리토폴로지 결과물을 툰·외곽선·사실적 프리셋으로 즉시 회전 확인.</p>
+          </a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <a class="brand" href="/">refboard<span>· amtool &amp; tools</span></a>
+    <nav class="footer-links" aria-label="하단 메뉴">
+      <a href="/tools/">프로그램</a>
+      <a href="/guide.html">가이드</a>
+      <a href="/blog/">블로그</a>
+      <a href="/faq.html">FAQ</a>
+      <a href="/changelog.html">업데이트</a>
+      <a href="https://dollview.refboard.org/">DollView</a>
+      <a href="/about.html">소개</a>
+      <a href="/contact.html">문의</a>
+      <a href="/privacy.html">개인정보처리방침</a>
+      <a href="/terms.html">이용약관</a>
+      <a href="/disclaimer.html">면책공고</a>
+    </nav>
+    <span>© 2026 refboard.org · trackk81</span>
+  </footer>
+</body>
+</html>
