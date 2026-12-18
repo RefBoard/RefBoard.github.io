@@ -9,6 +9,7 @@
   <link rel="icon" href="/media/app-icon.png">
   <link rel="stylesheet" href="/am-site.css">
   <link rel="stylesheet" href="/am-docs.css">
+  <script src="/site-ui.js" defer></script>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3835772846253175" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -16,7 +17,7 @@
   <a class="skip-link" href="#main-content">본문으로 바로가기</a>
   <div class="nav-wrap">
     <header class="nav">
-      <a class="brand" href="/"><img src="/media/app-icon.png" alt="refboard.org amtool 아이콘" width="32" height="32">refboard<span>· amtool &amp; tools</span></a>
+      <a class="brand" href="/"><img src="/media/app-icon.png" alt="refboard 로고" width="24" height="24">refboard</a>
       <nav aria-label="주 메뉴">
         <a href="/tools/" class="active" aria-current="page">프로그램</a>
         <a href="/guide.html">가이드</a>
@@ -24,7 +25,10 @@
         <a href="/faq.html">FAQ</a>
         <a href="/about.html">소개</a>
       </nav>
-      <a class="small primary" href="https://github.com/trackk81/rea-pencil-for-blender/releases" target="_blank" rel="noopener">릴리스 다운로드 ↗</a>
+      <div class="nav-right">
+        <button class="theme-btn" type="button" data-theme-toggle aria-label="테마 전환"></button>
+        <a class="primary small" href="https://github.com/trackk81/am-tool/releases/latest" target="_blank" rel="noopener">다운로드 ↗</a>
+      </div>
     </header>
   </div>
 
@@ -135,22 +139,51 @@
     </div>
   </main>
 
-  <footer>
-    <a class="brand" href="/">refboard<span>· amtool &amp; tools</span></a>
-    <nav class="footer-links" aria-label="하단 메뉴">
-      <a href="/tools/">프로그램</a>
-      <a href="/guide.html">가이드</a>
-      <a href="/blog/">블로그</a>
-      <a href="/faq.html">FAQ</a>
-      <a href="/changelog.html">업데이트</a>
-      <a href="https://dollview.refboard.org/">DollView</a>
-      <a href="/about.html">소개</a>
-      <a href="/contact.html">문의</a>
-      <a href="/privacy.html">개인정보처리방침</a>
-      <a href="/terms.html">이용약관</a>
-      <a href="/disclaimer.html">면책공고</a>
-    </nav>
-    <span>© 2026 refboard.org · trackk81</span>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="/"><img src="/media/app-icon.png" alt="refboard 로고" width="24" height="24">refboard</a>
+        <p>Windows 크리에이터와 3D 아티스트를 위한 로컬 우선 워크스페이스, 뷰어, Maya·Blender 플러그인 및 실전 워크플로우 문서 허브.</p>
+      </div>
+      <div class="footer-col">
+        <h4>프로그램</h4>
+        <ul>
+          <li><a href="/tools/">전체 프로그램 비교</a></li>
+          <li><a href="/guide.html">amtool (v2.6.32)</a></li>
+          <li><a href="/tools/dollview.html">DollView 뷰어</a></li>
+          <li><a href="/tools/reapencil-maya.html">ReaPencil for Maya</a></li>
+          <li><a href="/tools/reapencil-blender.html">ReaPencil for Blender</a></li>
+          <li><a href="/tools/rea-remesh.html">rea_remesh (Maya)</a></li>
+          <li><a href="/tools/utilities.html">SenseBridge · 유틸리티</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>문서 &amp; 블로그</h4>
+        <ul>
+          <li><a href="/blog/">기술 블로그 (12편)</a></li>
+          <li><a href="/blog/maya-line-rendering-reapencil.html">Maya 라인 렌더링 가이드</a></li>
+          <li><a href="/blog/maya-quad-retopology-rearemesh.html">Maya 쿼드 리토폴로지</a></li>
+          <li><a href="/blog/amtool-dollview-pipeline.html">amtool + DollView 파이프라인</a></li>
+          <li><a href="/faq.html">자주 묻는 질문 (FAQ)</a></li>
+          <li><a href="/changelog.html">업데이트 기록</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>정보 &amp; 정책</h4>
+        <ul>
+          <li><a href="/about.html">소개</a></li>
+          <li><a href="/contact.html">문의 및 기술 지원</a></li>
+          <li><a href="/privacy.html">개인정보처리방침</a></li>
+          <li><a href="/terms.html">이용약관</a></li>
+          <li><a href="/disclaimer.html">면책공고</a></li>
+          <li><a href="https://github.com/trackk81" target="_blank" rel="noopener">GitHub (@trackk81) ↗</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 refboard.org · trackk81</span>
+      <span>Local-First Creative &amp; 3D Tools for Windows</span>
+    </div>
   </footer>
 </body>
 </html>

@@ -3,19 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>refboard.org — amtool · DollView · ReaPencil · rea_remesh Windows 크리에이터 도구 허브</title>
-  <meta name="description" content="Windows 크리에이터와 3D 아티스트를 위한 로컬 우선 도구 생태계 refboard.org. amtool 워크스페이스, DollView 올인원 뷰어, Maya·Blender용 ReaPencil 라인 렌더러, rea_remesh 쿼드 리토폴로지, SenseBridge까지 한곳에서 소개합니다.">
+  <title>refboard.org — amtool · ReaPencil · rea_remesh · DollView 크리에이터 소프트웨어 스튜디오</title>
+  <meta name="description" content="Windows 크리에이터와 3D 아티스트를 위한 로컬 우선 소프트웨어 스튜디오 refboard.org. amtool, DollView, ReaPencil(Maya·Blender), rea_remesh, SenseBridge와 실전 워크플로우 가이드를 만나보세요.">
   <link rel="canonical" href="https://www.refboard.org/">
   <link rel="icon" href="/media/app-icon.png">
   <link rel="stylesheet" href="/am-site.css">
   <link rel="stylesheet" href="/am-docs.css">
+  <script src="/site-ui.js" defer></script>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3835772846253175" crossorigin="anonymous"></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">본문으로 바로가기</a>
   <div class="nav-wrap">
     <header class="nav">
-      <a class="brand" href="/"><img src="/media/app-icon.png" alt="refboard.org amtool 아이콘" width="32" height="32">refboard<span>· amtool &amp; tools</span></a>
+      <a class="brand" href="/"><img src="/media/app-icon.png" alt="refboard 로고" width="24" height="24">refboard</a>
       <nav aria-label="주 메뉴">
         <a href="/tools/">프로그램</a>
         <a href="/guide.html">가이드</a>
@@ -23,517 +24,652 @@
         <a href="/faq.html">FAQ</a>
         <a href="/about.html">소개</a>
       </nav>
-      <a class="small primary" href="https://github.com/trackk81/am-tool/releases/latest" target="_blank" rel="noopener">amtool 받기 ↗</a>
+      <div class="nav-right">
+        <button class="theme-btn" type="button" data-theme-toggle aria-label="테마 전환"></button>
+        <a class="primary small" href="https://github.com/trackk81/am-tool/releases/latest" target="_blank" rel="noopener">다운로드 ↗</a>
+      </div>
     </header>
   </div>
 
   <main id="main-content">
+    <!-- HERO -->
     <section class="hero">
-      <div class="eyebrow"><span class="line"></span> LOCAL-FIRST CREATIVE &amp; 3D SOFTWARE SUITE</div>
-      <p class="release">WINDOWS WORKSPACE · MAYA 2025 · BLENDER 4.4+ · 4K HDR &amp; 3D PIPELINE</p>
-      <h1>생각에서 작업까지.<br><span>창작의 모든 도구를 한곳에.</span></h1>
-      <p class="lead"><strong>refboard.org</strong>는 디지털 아티스트·3D 모델러·개발자 <strong>trackk81</strong>이 직접 제작한 Windows 로컬 우선 도구 생태계입니다. AI 생성과 레퍼런스 보드를 묶은 <strong>amtool</strong>부터 <strong>DollView</strong>, Maya·Blender용 <strong>ReaPencil</strong>, <strong>rea_remesh</strong>까지 끊김 없는 제작 흐름을 만나보세요.</p>
+      <span class="eyebrow-pill"><span class="pulse-dot" aria-hidden="true"></span>refboard.org · Local-First Software by trackk81</span>
+      <h1>창작의 속도를 지키는<br><span>로컬 워크스페이스와 3D 도구.</span></h1>
+      <p class="lead">레퍼런스 보드와 AI 생성을 묶은 amtool부터 Maya·Blender용 ReaPencil 라인 렌더러, rea_remesh 쿼드 리토폴로지, DollView 4K HDR·3D 뷰어까지. 클라우드 업로드 없이 Windows 위에서 바로 작동하는 크리에이터 도구 모음입니다.</p>
       <div class="hero-actions">
-        <a class="primary" href="#programs">전체 프로그램 둘러보기 ↓</a>
+        <a class="primary" href="#programs">전체 프로그램 보기 ↓</a>
         <a class="secondary-btn" href="https://github.com/trackk81/am-tool/releases/latest" target="_blank" rel="noopener">amtool 무료 다운로드 ↗</a>
-        <a class="secondary-btn" href="/guide.html">amtool 사용 가이드 →</a>
       </div>
-      <p class="fine">클라우드 강제 업로드 없음 · 로컬 PC 및 NAS 우선 · 무료 배포 및 오픈 릴리즈 중심</p>
+      <p class="hero-meta-line">WINDOWS x64 · MAYA 2025 · BLENDER 4.4+ · LOCAL-FIRST · SHA-256 VERIFIED</p>
 
-      <div class="quick-pills" aria-label="주요 프로그램 바로가기">
-        <a class="quick-pill" href="#programs"><span class="dot"></span>amtool v2.6</a>
-        <a class="quick-pill" href="/tools/dollview.html"><span class="dot dot-cyan"></span>DollView 뷰어</a>
-        <a class="quick-pill" href="/tools/reapencil-maya.html"><span class="dot dot-violet"></span>ReaPencil for Maya</a>
-        <a class="quick-pill" href="/tools/reapencil-blender.html"><span class="dot dot-violet"></span>ReaPencil for Blender</a>
-        <a class="quick-pill" href="/tools/rea-remesh.html"><span class="dot dot-emerald"></span>rea_remesh (Maya)</a>
-        <a class="quick-pill" href="/tools/utilities.html"><span class="dot dot-amber"></span>SenseBridge · 기타 도구</a>
-      </div>
-
-      <div class="workspace" id="workspace" aria-label="amtool 작업 흐름 예시">
-        <div class="window-bar">
-          <span class="brand-mini">AMTOOL / CREATIVE WORKSPACE</span>
-          <span>PROJECT　 /　 REFERENCE　 /　 GENERATE</span>
-          <span aria-hidden="true">—　□　×</span>
-        </div>
-        <div class="workspace-grid">
-          <aside class="project-demo">
-            <span class="micro">01 / PROJECT</span>
-            <h3>Everything,<br>in its place.</h3>
-            <div class="folder selected">▣ &nbsp; Personal project <small>03</small></div>
-            <div class="folder">　↳ Cut 001</div>
-            <div class="folder">　↳ Cut 002</div>
-            <div class="file"><span class="app ps">Ps</span>Concept.psd</div>
-            <div class="file"><span class="app kr">K</span>Sketch.kra</div>
-            <div class="file"><span class="app rb">▧</span>Mood.amboard</div>
-            <div class="demo-note">흩어진 작업 파일을<br>프로젝트와 컷으로 정리.</div>
-          </aside>
-          <div class="board-demo">
-            <div class="board-label">02 / REFERENCE BOARD <span>불투명도 ━━━　 집중 모드</span></div>
-            <div class="mood-card type-card">
-              <span>COLLECT<br>YOUR<br><i>IDEAS.</i></span>
-              <small>영감이 머무는 자리</small>
-            </div>
-            <div class="mood-card palette">
-              <span>COLOR STUDY</span>
-              <div><b></b><b></b><b></b><b></b></div>
-              <small>01 — 04 / blue hour</small>
-            </div>
-            <div class="note-card">
-              흐름을 잃지 않기.<br>이미지 · 영상 · 노트<br><span>그리고 다음 아이디어.</span>
-            </div>
-            <svg class="connector" viewBox="0 0 500 260" aria-hidden="true">
-              <path d="M210 105 C350 105 230 205 360 205"/>
-              <path d="m351 197 10 8-10 8"/>
-            </svg>
-            <span class="board-foot">배치 · 연결 · 함께 보기</span>
+      <!-- INTERACTIVE 4-TAB STUDIO STAGE -->
+      <div class="stage-shell" aria-label="주요 프로그램 인터랙티브 미리보기">
+        <div class="stage-bar">
+          <span class="stage-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <div class="stage-tabs" role="tablist" aria-label="프로그램 미리보기 선택">
+            <button class="stage-tab is-active" type="button" role="tab" aria-selected="true" data-stage-tab="amtool" data-stage-meta="amtool v2.6.32 · Windows x64 Free">amtool</button>
+            <button class="stage-tab" type="button" role="tab" aria-selected="false" data-stage-tab="reapencil" data-stage-meta="ReaPencil v1.1.18 · Maya 2025 DXR 1.1">ReaPencil Maya</button>
+            <button class="stage-tab" type="button" role="tab" aria-selected="false" data-stage-tab="dollview" data-stage-meta="DollView · Direct2D GPU &amp; NVOF 5.0">DollView</button>
+            <button class="stage-tab" type="button" role="tab" aria-selected="false" data-stage-tab="remesh" data-stage-meta="rea_remesh v2.7.0 · Maya 2025 Python">rea_remesh</button>
           </div>
-          <aside class="generate-demo">
-            <span class="micro">03 / GENERATE</span>
-            <h3>Make room<br>for possibility.</h3>
-            <div class="model">AI 이미지 생성 <span>⌄</span></div>
-            <div class="prompt">원하는 장면을 상상하고,<br>당신의 언어로 적어보세요.</div>
-            <div class="demo-generate">생성 →</div>
-            <p>생성 결과를 보드와<br>프로젝트로 드래그.</p>
-          </aside>
+          <span class="stage-status" id="stageStatus">amtool v2.6.32 · Windows x64 Free</span>
         </div>
-        <div class="workspace-foot">
-          <span>세 개의 작업 공간. 하나의 흐름.</span>
-          <span>amtool v2.6.32 · Windows x64 무료 배포</span>
+
+        <!-- Panel 1: amtool -->
+        <div class="stage-panel" data-stage-panel="amtool">
+          <div class="stage-visual">
+            <svg viewBox="0 0 640 330" role="img" aria-label="amtool 3단 작업 공간 인터페이스 구조: 프로젝트 트리, 레퍼런스 보드, AI 생성">
+              <rect x="8" y="8" width="624" height="314" rx="12" fill="#101218" stroke="rgba(255,255,255,0.1)"/>
+              <line x1="158" y1="8" x2="158" y2="322" stroke="rgba(255,255,255,0.08)"/>
+              <line x1="472" y1="8" x2="472" y2="322" stroke="rgba(255,255,255,0.08)"/>
+              <!-- Left: Project -->
+              <text x="26" y="38" fill="#71717a" font-size="10" font-family="monospace">01 / PROJECT</text>
+              <rect x="24" y="54" width="116" height="28" rx="6" fill="rgba(123,147,255,0.14)" stroke="rgba(123,147,255,0.35)"/>
+              <text x="36" y="72" fill="#e4e4e7" font-size="11" font-weight="600">BlueHour_2026</text>
+              <text x="34" y="104" fill="#a1a1aa" font-size="11">↳ Cut_001</text>
+              <rect x="34" y="116" width="104" height="24" rx="5" fill="#171922"/>
+              <text x="44" y="132" fill="#7dd3fc" font-size="10" font-family="monospace">PS</text>
+              <text x="64" y="132" fill="#d4d4d8" font-size="10.5">Concept.psd</text>
+              <rect x="34" y="146" width="104" height="24" rx="5" fill="#171922"/>
+              <text x="44" y="162" fill="#d8b4fe" font-size="10" font-family="monospace">KR</text>
+              <text x="64" y="162" fill="#d4d4d8" font-size="10.5">Sketch.kra</text>
+              <rect x="34" y="176" width="104" height="24" rx="5" fill="#171922"/>
+              <text x="44" y="192" fill="#93adff" font-size="10" font-family="monospace">AM</text>
+              <text x="64" y="192" fill="#d4d4d8" font-size="10.5">Mood.amboard</text>
+              <text x="34" y="226" fill="#71717a" font-size="11">↳ Cut_002</text>
+              <text x="34" y="248" fill="#71717a" font-size="11">↳ 00_Master</text>
+              <!-- Center: Board -->
+              <defs>
+                <pattern id="dotgrid" width="16" height="16" patternUnits="userSpaceOnUse">
+                  <circle cx="2" cy="2" r="0.9" fill="rgba(255,255,255,0.09)"/>
+                </pattern>
+              </defs>
+              <rect x="159" y="9" width="312" height="312" fill="url(#dotgrid)"/>
+              <text x="176" y="38" fill="#71717a" font-size="10" font-family="monospace">02 / REFERENCE BOARD · OVERLAY 45%</text>
+              <rect x="180" y="60" width="132" height="114" rx="8" fill="#181b25" stroke="rgba(123,147,255,0.4)"/>
+              <rect x="190" y="70" width="112" height="72" rx="5" fill="url(#heroGrad1)"/>
+              <defs>
+                <linearGradient id="heroGrad1" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#314285"/>
+                  <stop offset="100%" stop-color="#19213c"/>
+                </linearGradient>
+              </defs>
+              <text x="192" y="160" fill="#a1a1aa" font-size="9.5" font-family="monospace">ANCHOR · 01</text>
+              <rect x="336" y="76" width="114" height="84" rx="8" fill="#181b25" stroke="rgba(255,255,255,0.12)"/>
+              <rect x="348" y="90" width="22" height="44" rx="3" fill="#1e293b"/>
+              <rect x="373" y="90" width="22" height="44" rx="3" fill="#4f6ef7"/>
+              <rect x="398" y="90" width="22" height="44" rx="3" fill="#93b4ff"/>
+              <rect x="423" y="90" width="16" height="44" rx="3" fill="#e2e8f0"/>
+              <text x="348" y="150" fill="#a1a1aa" font-size="9" font-family="monospace">PALETTE · BLUE</text>
+              <path d="M312 118 C326 118 322 118 336 118" stroke="#7b93ff" stroke-width="1.4" fill="none"/>
+              <path d="M246 174 C246 218 280 232 316 232" stroke="rgba(255,255,255,0.35)" stroke-width="1.3" stroke-dasharray="3 3" fill="none"/>
+              <rect x="318" y="206" width="132" height="78" rx="8" fill="#171922" stroke="rgba(255,255,255,0.1)"/>
+              <text x="330" y="228" fill="#e4e4e7" font-size="10.5" font-weight="600">림라이트 메모</text>
+              <text x="330" y="247" fill="#a1a1aa" font-size="10">배경 안개 명도 70% 유지</text>
+              <text x="330" y="264" fill="#a1a1aa" font-size="10">좌표 링크 · /go/#x=420</text>
+              <!-- Right: Generate -->
+              <text x="488" y="38" fill="#71717a" font-size="10" font-family="monospace">03 / GENERATE</text>
+              <rect x="488" y="54" width="128" height="28" rx="6" fill="#171922" stroke="rgba(255,255,255,0.08)"/>
+              <text x="498" y="72" fill="#d4d4d8" font-size="10.5">BYOK · API 연결</text>
+              <rect x="488" y="92" width="128" height="94" rx="6" fill="#0c0d12" stroke="rgba(255,255,255,0.08)"/>
+              <text x="498" y="114" fill="#a1a1aa" font-size="10">rainy alley, cool rim</text>
+              <text x="498" y="130" fill="#a1a1aa" font-size="10">light, overcast sky</text>
+              <text x="498" y="172" fill="#52d6a0" font-size="9.5" font-family="monospace">store: false</text>
+              <rect x="488" y="198" width="128" height="30" rx="6" fill="#f4f4f6"/>
+              <text x="530" y="217" fill="#09090b" font-size="11" font-weight="700">생성 →</text>
+              <text x="490" y="252" fill="#71717a" font-size="10">결과를 보드·컷으로</text>
+              <text x="490" y="267" fill="#71717a" font-size="10">바로 드래그 배치</text>
+            </svg>
+          </div>
+          <div class="stage-info">
+            <div>
+              <span class="stage-info-tag">01 · CREATIVE WORKSPACE</span>
+              <h3>amtool</h3>
+              <p>프로젝트 컷 파일, 오버레이 레퍼런스 보드, 개인 API 키 기반 AI 생성을 한 창에 모았습니다. 무료 Windows 배포본으로 외부 앱 이미지 복사와 NAS 좌표 링크 공유를 지원합니다.</p>
+              <ul class="stage-specs">
+                <li>불투명도 · 항상 위 · 클릭 통과 · 집중 모드</li>
+                <li>Gemini 직접 요청 <code>store: false</code> 기본 적용</li>
+                <li><code>amtool://board</code> 무업로드 좌표 공유</li>
+              </ul>
+            </div>
+            <div class="stage-links">
+              <a class="primary small" href="/guide.html">사용 가이드 →</a>
+              <a class="ghost-btn" href="https://github.com/trackk81/am-tool/releases/latest" target="_blank" rel="noopener">GitHub 릴리스 ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 2: ReaPencil for Maya -->
+        <div class="stage-panel" data-stage-panel="reapencil" hidden>
+          <div class="stage-visual">
+            <svg viewBox="0 0 640 330" role="img" aria-label="ReaPencil for Maya 뷰포트 라인 렌더링 프리뷰 도식">
+              <rect x="8" y="8" width="624" height="314" rx="12" fill="#0e1017" stroke="rgba(255,255,255,0.1)"/>
+              <!-- Subtle perspective grid -->
+              <g stroke="rgba(255,255,255,0.06)" stroke-width="1">
+                <line x1="60" y1="268" x2="580" y2="268"/>
+                <line x1="110" y1="234" x2="530" y2="234"/>
+                <line x1="160" y1="204" x2="480" y2="204"/>
+                <line x1="320" y1="184" x2="320" y2="305"/>
+                <line x1="255" y1="184" x2="145" y2="305"/>
+                <line x1="385" y1="184" x2="495" y2="305"/>
+              </g>
+              <!-- Cel-shaded geometric 3D form with crisp NPR outline & crease lines -->
+              <polygon points="320,56 418,118 392,226 248,226 222,118" fill="#1c2235"/>
+              <polygon points="320,56 418,118 352,158 320,142" fill="#2c3554"/>
+              <polygon points="320,56 222,118 288,158 320,142" fill="#232b45"/>
+              <polygon points="222,118 288,158 248,226" fill="#161b2c"/>
+              <polygon points="418,118 352,158 392,226" fill="#121625"/>
+              <!-- NPR Outer Silhouette Line -->
+              <polygon points="320,56 418,118 392,226 248,226 222,118" fill="none" stroke="#f4f4f6" stroke-width="2.6" stroke-linejoin="round"/>
+              <!-- NPR Internal Crease Lines -->
+              <g stroke="#b69cff" stroke-width="1.5" stroke-linecap="round">
+                <line x1="320" y1="56" x2="320" y2="142"/>
+                <line x1="222" y1="118" x2="288" y2="158"/>
+                <line x1="418" y1="118" x2="352" y2="158"/>
+                <line x1="288" y1="158" x2="352" y2="158"/>
+                <line x1="288" y1="158" x2="248" y2="226"/>
+                <line x1="352" y1="158" x2="392" y2="226"/>
+              </g>
+              <!-- HUD Overlay -->
+              <text x="26" y="34" fill="#b69cff" font-size="10.5" font-family="monospace">VIEWPORT 2.0 · REAPENCIL PREVIEW</text>
+              <text x="454" y="34" fill="#a1a1aa" font-size="10" font-family="monospace">DXR 1.1 · DLSS / FSR / XeSS</text>
+              <rect x="24" y="274" width="186" height="30" rx="6" fill="rgba(9,9,11,0.75)" stroke="rgba(255,255,255,0.1)"/>
+              <text x="36" y="293" fill="#d4d4d8" font-size="10" font-family="monospace">aiToon · UDIM Fixed (v1.1.18)</text>
+              <rect x="448" y="274" width="168" height="30" rx="6" fill="rgba(9,9,11,0.75)" stroke="rgba(255,255,255,0.1)"/>
+              <text x="462" y="293" fill="#b69cff" font-size="10" font-family="monospace">OUT: PNG · SVG · EPS</text>
+            </svg>
+          </div>
+          <div class="stage-info">
+            <div>
+              <span class="stage-info-tag" style="color:var(--accent-violet);">02 · MAYA 2025 LINE RENDERER</span>
+              <h3>ReaPencil for Maya</h3>
+              <p>OpenGL/OpenCL GPU 라인 프리뷰와 Direct3D 12 DXR 1.1 RTX 프리뷰, 그리고 정밀한 최종 CPU 선 렌더를 제공합니다. v1.1.18에서 Arnold U/V 램프와 UDIM 처리가 개선되었습니다.</p>
+              <ul class="stage-specs">
+                <li>NVIDIA DLSS · AMD FSR · Intel XeSS 업스케일러</li>
+                <li>라인셋 · 독립 브러시 · Merge Groups · aiToon</li>
+                <li>최종 CPU 렌더 및 PNG · SVG · EPS 벡터 출력</li>
+              </ul>
+            </div>
+            <div class="stage-links">
+              <a class="primary small" href="/tools/reapencil-maya.html">상세 소개 →</a>
+              <a class="ghost-btn" href="https://github.com/trackk81/ReaPencil/releases/latest" target="_blank" rel="noopener">GitHub ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 3: DollView (Real Interactive Split Slider!) -->
+        <div class="stage-panel" data-stage-panel="dollview" hidden>
+          <div class="stage-visual">
+            <div class="compare-demo" id="dollviewCompareBox" style="--split:52%;">
+              <div class="compare-layer">
+                <svg viewBox="0 0 640 360" width="100%" height="100%" aria-hidden="true">
+                  <rect width="640" height="360" fill="#13161f"/>
+                  <circle cx="320" cy="180" r="96" fill="#23293a" stroke="#475569" stroke-width="1.5"/>
+                  <path d="M120 270 Q320 210 520 270 L520 360 L120 360 Z" fill="#1a1f2c"/>
+                  <text x="24" y="336" fill="#71717a" font-size="12" font-family="monospace">ORIGINAL · 24fps / SDR PASS</text>
+                </svg>
+              </div>
+              <div class="compare-layer compare-after">
+                <svg viewBox="0 0 640 360" width="100%" height="100%" aria-hidden="true">
+                  <defs>
+                    <radialGradient id="hdrOrb" cx="42%" cy="35%" r="65%">
+                      <stop offset="0%" stop-color="#93c5fd"/>
+                      <stop offset="48%" stop-color="#3b5bdb"/>
+                      <stop offset="100%" stop-color="#111827"/>
+                    </radialGradient>
+                  </defs>
+                  <rect width="640" height="360" fill="#0b1020"/>
+                  <circle cx="320" cy="180" r="118" fill="rgba(86,204,242,0.12)"/>
+                  <circle cx="320" cy="180" r="96" fill="url(#hdrOrb)" stroke="#7dd3fc" stroke-width="1.6"/>
+                  <path d="M120 270 Q320 210 520 270 L520 360 L120 360 Z" fill="#131c36"/>
+                  <text x="380" y="336" fill="#7dd3fc" font-size="12" font-family="monospace">NVIDIA NVOF 120 · HDR10</text>
+                </svg>
+              </div>
+              <span class="compare-pill left">원본 (Original)</span>
+              <span class="compare-pill right">보간 · HDR (Drag)</span>
+              <div class="compare-divider" aria-hidden="true"></div>
+              <div class="compare-handle" aria-hidden="true">↔</div>
+              <input class="compare-range" id="dollviewCompareRange" type="range" min="12" max="88" value="52" aria-label="DollView 원본과 보간 비교 슬라이더">
+            </div>
+          </div>
+          <div class="stage-info">
+            <div>
+              <span class="stage-info-tag" style="color:var(--accent-cyan);">03 · FREE ALL-IN-ONE VIEWER</span>
+              <h3>DollView</h3>
+              <p>왼쪽 슬라이더를 직접 드래그해 보세요. EXR·PSD·PDF·연번 시퀀스·4K HDR10 영상과 FBX/GLB 3D 모델을 더블클릭과 휠만으로 초고속 열람하고 GPU 슬라이드로 즉시 비교합니다.</p>
+              <ul class="stage-specs">
+                <li>Direct2D GPU 4K 이미지 동기화 비교 슬라이드</li>
+                <li>NVIDIA NVOF 5.0 + D3D11 HLSL 실시간 60/120fps</li>
+                <li>개인 및 기업 업무용 모두 무료 배포</li>
+              </ul>
+            </div>
+            <div class="stage-links">
+              <a class="primary small" href="/tools/dollview.html">상세 소개 →</a>
+              <a class="ghost-btn" href="https://dollview.refboard.org/" target="_blank" rel="noopener">공식 사이트 ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 4: rea_remesh -->
+        <div class="stage-panel" data-stage-panel="remesh" hidden>
+          <div class="stage-visual">
+            <svg viewBox="0 0 640 330" role="img" aria-label="rea_remesh 삼각 불리언 메시에서 크리즈 가이드 쿼드 토폴로지로 정리되는 도식">
+              <rect x="8" y="8" width="624" height="314" rx="12" fill="#0e1116" stroke="rgba(255,255,255,0.1)"/>
+              <!-- Left: Messy Triangulated Mesh -->
+              <text x="36" y="38" fill="#71717a" font-size="10" font-family="monospace">INPUT · TRIANGULATED MESH</text>
+              <g stroke="rgba(255,255,255,0.2)" stroke-width="1" fill="none">
+                <rect x="36" y="58" width="224" height="214" rx="10" fill="#13161e"/>
+                <path d="M36 95 L140 58 L260 112 L190 175 L82 146 Z"/>
+                <path d="M36 95 L82 146 L36 220 L145 272 L190 175 L260 238"/>
+                <path d="M140 58 L122 162 L190 175 M82 146 L145 272 M122 162 L260 112 M190 175 L220 58"/>
+              </g>
+              <!-- Arrow -->
+              <path d="M280 165 L354 165" stroke="#52d6a0" stroke-width="1.8"/>
+              <polygon points="354,160 364,165 354,170" fill="#52d6a0"/>
+              <text x="284" y="150" fill="#52d6a0" font-size="9.5" font-family="monospace">rea_remesh</text>
+              <!-- Right: Clean Quad Topology with Crease Highlight -->
+              <text x="380" y="38" fill="#52d6a0" font-size="10" font-family="monospace">OUTPUT · CREASE-GUIDED QUADS</text>
+              <rect x="380" y="58" width="224" height="214" rx="10" fill="#121918" stroke="rgba(82,214,160,0.4)"/>
+              <g stroke="rgba(255,255,255,0.22)" stroke-width="1">
+                <line x1="417" y1="58" x2="417" y2="272"/>
+                <line x1="454" y1="58" x2="454" y2="272"/>
+                <line x1="492" y1="58" x2="492" y2="272"/>
+                <line x1="530" y1="58" x2="530" y2="272"/>
+                <line x1="567" y1="58" x2="567" y2="272"/>
+                <line x1="380" y1="94" x2="604" y2="94"/>
+                <line x1="380" y1="130" x2="604" y2="130"/>
+                <line x1="380" y1="166" x2="604" y2="166"/>
+                <line x1="380" y1="202" x2="604" y2="202"/>
+                <line x1="380" y1="238" x2="604" y2="238"/>
+              </g>
+              <!-- Highlighted Crease Loop -->
+              <rect x="417" y="94" width="150" height="144" fill="none" stroke="#52d6a0" stroke-width="2.2"/>
+              <line x1="492" y1="58" x2="492" y2="272" stroke="#7b93ff" stroke-width="1.4" stroke-dasharray="4 3"/>
+              <text x="382" y="298" fill="#a1a1aa" font-size="10" font-family="monospace">Crease Polish · X-Symmetry · Project All</text>
+            </svg>
+          </div>
+          <div class="stage-info">
+            <div>
+              <span class="stage-info-tag" style="color:var(--accent-emerald);">04 · MAYA 2025 RETOPOLOGY</span>
+              <h3>rea_remesh</h3>
+              <p>ZBrush나 외부 엔진 없이 단일 Python 파일(<code>rea_remesh.py</code>)만으로 Maya 2025 안에서 크리즈 가이드 쿼드 리토폴로지, 크리즈 폴리시, 전체 표면 프로젝션을 실행합니다.</p>
+              <ul class="stage-specs">
+                <li>Plug-in Manager 불필요 · 별도 <code>mayapy</code> 취소 지원</li>
+                <li>크리즈 엣지 루프 유지 · X 대칭 · Adaptive Size</li>
+                <li>배치 자동화를 위한 Python API 제공</li>
+              </ul>
+            </div>
+            <div class="stage-links">
+              <a class="primary small" href="/tools/rea-remesh.html">상세 소개 →</a>
+              <a class="ghost-btn" href="https://github.com/trackk81/rea_remesh/releases/latest" target="_blank" rel="noopener">GitHub ↗</a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ALL PROGRAMS SHOWCASE -->
-    <section class="section-band" id="programs" aria-labelledby="programs-heading">
-      <div class="section-head">
+    <!-- ASYMMETRIC BENTO SOFTWARE SHOWCASE -->
+    <section class="band band-first" id="programs" aria-labelledby="programs-heading">
+      <div class="band-head">
         <div>
-          <p class="eyebrow">SOFTWARE SUITE BY TRACKK81</p>
+          <p class="eyebrow">SOFTWARE SUITE · 08 PROJECTS</p>
           <h2 id="programs-heading">제작·배포 중인 전체 프로그램</h2>
-          <p class="section-desc">2D 일러스트 워크스페이스부터 Maya·Blender 3D 라인 렌더러와 쿼드 리토폴로지, 4K HDR 미디어 뷰어, Windows 게이밍·개발 유틸리티까지 모든 도구를 한눈에 확인하세요.</p>
+          <p class="band-desc">2D 일러스트 워크스페이스부터 Maya·Blender 3D 라인 렌더링과 리토폴로지, 올인원 미디어 뷰어, Windows 게이밍·개발 유틸리티까지 한곳에 모았습니다.</p>
         </div>
-        <a class="home-guides-more" href="/tools/">전체 비교표 &amp; 스펙 보기 →</a>
+        <a class="text-arrow" href="/tools/">전체 비교표 보기 →</a>
       </div>
 
-      <div class="filter-bar" role="tablist" aria-label="프로그램 분류 필터">
-        <button class="filter-btn is-active" type="button" data-suite-filter="all" aria-pressed="true">전체 (7)</button>
-        <button class="filter-btn" type="button" data-suite-filter="2d" aria-pressed="false">2D · 워크스페이스 · 뷰어 (2)</button>
-        <button class="filter-btn" type="button" data-suite-filter="3d" aria-pressed="false">3D · Maya · Blender (3)</button>
-        <button class="filter-btn" type="button" data-suite-filter="util" aria-pressed="false">Windows · 개발 유틸리티 (2)</button>
+      <div class="filter-bar" role="tablist" aria-label="프로그램 분류 필터" data-filter-group="bentoSuite">
+        <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true">전체</button>
+        <button class="filter-btn" type="button" data-filter="2d" aria-pressed="false">2D · 뷰어</button>
+        <button class="filter-btn" type="button" data-filter="3d" aria-pressed="false">3D · Maya · Blender</button>
+        <button class="filter-btn" type="button" data-filter="util" aria-pressed="false">유틸리티 · 랩</button>
       </div>
 
-      <div class="suite-grid" id="suiteGrid">
-        <!-- 1. amtool -->
-        <div class="suite-card-wrap reveal-on-scroll" data-suite-cat="2d">
-          <article class="suite-card">
-            <div class="suite-card-top">
-              <span class="suite-badge">2D 워크스페이스 · 무료</span>
-              <span class="suite-ver">v2.6.32 · Windows x64</span>
+      <div class="bento-grid" id="bentoSuite">
+        <!-- Flagship 1: amtool (span-6) -->
+        <div class="bento-slot span-6 reveal-on-scroll" data-cat="2d">
+          <article class="bento-card">
+            <div class="bento-top">
+              <span class="bento-cat"><span class="cat-dot"></span>2D WORKSPACE · FREE</span>
+              <span class="bento-ver">v2.6.32 · Win x64</span>
+            </div>
+            <div class="bento-art">
+              <svg viewBox="0 0 460 116" aria-hidden="true">
+                <rect x="4" y="6" width="96" height="104" rx="8" fill="#161822" stroke="rgba(255,255,255,0.08)"/>
+                <rect x="14" y="20" width="76" height="14" rx="4" fill="rgba(123,147,255,0.2)"/>
+                <rect x="14" y="42" width="60" height="8" rx="3" fill="rgba(255,255,255,0.12)"/>
+                <rect x="14" y="58" width="68" height="8" rx="3" fill="rgba(255,255,255,0.08)"/>
+                <rect x="14" y="74" width="52" height="8" rx="3" fill="rgba(255,255,255,0.08)"/>
+                <rect x="112" y="6" width="234" height="104" rx="8" fill="#12141c" stroke="rgba(255,255,255,0.08)"/>
+                <rect x="128" y="22" width="84" height="68" rx="6" fill="#232c4d" stroke="rgba(123,147,255,0.4)"/>
+                <rect x="238" y="30" width="90" height="54" rx="6" fill="#1c202d" stroke="rgba(255,255,255,0.1)"/>
+                <path d="M212 56 L238 56" stroke="#7b93ff" stroke-width="1.4"/>
+                <rect x="358" y="6" width="98" height="104" rx="8" fill="#161822" stroke="rgba(255,255,255,0.08)"/>
+                <rect x="368" y="20" width="78" height="44" rx="5" fill="#0d0e14"/>
+                <rect x="368" y="74" width="78" height="22" rx="5" fill="#f4f4f6"/>
+              </svg>
             </div>
             <h3>amtool</h3>
-            <p class="suite-sub">AI 생성 · 프로젝트 컷 정리 · 레퍼런스 보드 통합</p>
-            <p class="suite-desc">Photoshop, Clip Studio, Krita 작업 파일과 레퍼런스 보드, 개인 API 키 기반 AI 이미지·영상 생성을 한 화면으로 묶었습니다. 불투명도·항상 위·클릭 통과 오버레이와 NAS 좌표 링크 공유, 외부 앱 이미지 복사·붙여넣기를 지원합니다.</p>
-            <ul class="suite-specs">
-              <li>무료 배포 (API 별도)</li>
-              <li>클릭 통과 오버레이</li>
-              <li>amtool:// 좌표 공유</li>
-              <li>Gemini store:false</li>
-            </ul>
-            <div class="suite-actions">
-              <a class="suite-link-primary" href="/guide.html">상세 가이드 →</a>
-              <a class="suite-link-ghost" href="https://github.com/trackk81/am-tool/releases/latest" target="_blank" rel="noopener">GitHub 다운로드 ↗</a>
-              <a class="suite-link-ghost" href="https://www.youtube.com/watch?v=m6mN5mLZT6s" target="_blank" rel="noopener">소개 영상 ↗</a>
+            <p>AI 이미지·영상 생성(BYOK 개인 API 키), 프로젝트·컷 파일 정리, 불투명도·클릭 통과 오버레이 레퍼런스 보드를 한 화면으로 묶은 무료 Windows 크리에이티브 워크스페이스입니다.</p>
+            <div class="bento-foot">
+              <div class="bento-links">
+                <a href="/guide.html">사용 가이드 →</a>
+                <a class="muted-link" href="https://github.com/trackk81/am-tool/releases/latest" target="_blank" rel="noopener">GitHub ↗</a>
+                <a class="muted-link" href="https://www.youtube.com/watch?v=m6mN5mLZT6s" target="_blank" rel="noopener">영상 ↗</a>
+              </div>
+              <span class="bento-meta-text">PSD · KRA · .amboard</span>
             </div>
           </article>
         </div>
 
-        <!-- 2. DollView -->
-        <div class="suite-card-wrap reveal-on-scroll" data-suite-cat="2d">
-          <article class="suite-card">
-            <div class="suite-card-top">
-              <span class="suite-badge cyan">올인원 뷰어 · 무료</span>
-              <span class="suite-ver">Windows 10/11 x64</span>
+        <!-- Flagship 2: ReaPencil for Maya (span-6) -->
+        <div class="bento-slot span-6 reveal-on-scroll" data-cat="3d">
+          <article class="bento-card">
+            <div class="bento-top">
+              <span class="bento-cat"><span class="cat-dot violet"></span>MAYA 2025 · LINE RENDERER</span>
+              <span class="bento-ver">v1.1.18 · Win x64</span>
             </div>
-            <h3>DollView</h3>
-            <p class="suite-sub">EXR · PSD · PDF · 4K HDR10 영상 · 3D 모델 고속 뷰어</p>
-            <p class="suite-desc">무거운 편집기 없이 폴더 안의 이미지·전문 포맷·연번 시퀀스(SQ)·4K HDR10 영상·FBX/GLB 3D 모델을 마우스 휠만으로 빠르게 넘겨봅니다. Direct2D GPU 비교 슬라이드와 NVIDIA NVOF 5.0 / D3D11 실시간 프레임 보간을 지원합니다.</p>
-            <ul class="suite-specs">
-              <li>개인·기업 무료</li>
-              <li>EXR·PSD 탐색기 썸네일</li>
-              <li>NVOF 5.0 60/120fps</li>
-              <li>2K HDRI 3D 뷰어</li>
-            </ul>
-            <div class="suite-actions">
-              <a class="suite-link-primary" href="/tools/dollview.html">상세 소개 →</a>
-              <a class="suite-link-ghost" href="https://dollview.refboard.org/" target="_blank" rel="noopener">공식 사이트 ↗</a>
-            </div>
-          </article>
-        </div>
-
-        <!-- 3. ReaPencil for Maya -->
-        <div class="suite-card-wrap reveal-on-scroll" data-suite-cat="3d">
-          <article class="suite-card">
-            <div class="suite-card-top">
-              <span class="suite-badge violet">Maya 2025 플러그인</span>
-              <span class="suite-ver">v1.1.18 · Windows x64</span>
+            <div class="bento-art">
+              <svg viewBox="0 0 460 116" aria-hidden="true">
+                <rect x="4" y="6" width="452" height="104" rx="8" fill="#12131c" stroke="rgba(255,255,255,0.08)"/>
+                <polygon points="150,20 202,48 188,96 112,96 98,48" fill="#1f2338" stroke="#f4f4f6" stroke-width="2"/>
+                <line x1="150" y1="20" x2="150" y2="62" stroke="#b69cff" stroke-width="1.4"/>
+                <line x1="98" y1="48" x2="150" y2="62" stroke="#b69cff" stroke-width="1.4"/>
+                <line x1="202" y1="48" x2="150" y2="62" stroke="#b69cff" stroke-width="1.4"/>
+                <text x="234" y="42" fill="#e4e4e7" font-size="11" font-family="monospace">DXR 1.1 RTX · OpenGL/OpenCL</text>
+                <text x="234" y="64" fill="#a1a1aa" font-size="10.5" font-family="monospace">DLSS · FSR · XeSS · aiToon</text>
+                <text x="234" y="86" fill="#b69cff" font-size="10.5" font-family="monospace">EXPORT: PNG · SVG · EPS</text>
+              </svg>
             </div>
             <h3>ReaPencil for Maya</h3>
-            <p class="suite-sub">GPU/RTX 실시간 뷰포트 라인 프리뷰 &amp; CPU 최종 렌더러</p>
-            <p class="suite-desc">Maya 2025용 선 렌더링 플러그인입니다. Viewport 2.0(OpenGL/OpenCL)과 D3D12 DXR 1.1 RTX 프리뷰(DLSS·FSR·XeSS 업스케일러), 실시간 aiToon 면 쉐이딩·UDIM 대응, 라인셋·Merge Groups·독립 브러시 및 PNG·SVG·EPS 벡터 출력을 지원합니다.</p>
-            <ul class="suite-specs">
-              <li>GPU &amp; DXR 1.1 RTX</li>
-              <li>DLSS · FSR · XeSS</li>
-              <li>PNG · SVG · EPS 출력</li>
-              <li>인앱 업데이트</li>
-            </ul>
-            <div class="suite-actions">
-              <a class="suite-link-primary" href="/tools/reapencil-maya.html">상세 소개 →</a>
-              <a class="suite-link-ghost" href="https://github.com/trackk81/ReaPencil/releases/latest" target="_blank" rel="noopener">GitHub 릴리스 ↗</a>
-              <a class="suite-link-ghost" href="https://8553517708668.gumroad.com/l/wrtqnt" target="_blank" rel="noopener">Gumroad ↗</a>
+            <p>Maya 2025 뷰포트 실시간 GPU·DXR 1.1 RTX 라인 프리뷰와 최종 CPU 선 렌더를 함께 제공합니다. 라인셋·독립 브러시·Merge Groups·UDIM 대응과 PNG·SVG·EPS 출력을 지원합니다.</p>
+            <div class="bento-foot">
+              <div class="bento-links">
+                <a href="/tools/reapencil-maya.html">상세 소개 →</a>
+                <a class="muted-link" href="https://github.com/trackk81/ReaPencil/releases/latest" target="_blank" rel="noopener">GitHub ↗</a>
+                <a class="muted-link" href="https://8553517708668.gumroad.com/l/wrtqnt" target="_blank" rel="noopener">Gumroad ↗</a>
+              </div>
+              <span class="bento-meta-text">GPU / RTX / CPU</span>
             </div>
           </article>
         </div>
 
-        <!-- 4. ReaPencil for Blender -->
-        <div class="suite-card-wrap reveal-on-scroll" data-suite-cat="3d">
-          <article class="suite-card">
-            <div class="suite-card-top">
-              <span class="suite-badge violet">Blender 4.4 · 4.5 애드온</span>
-              <span class="suite-ver">v0.28.19 · 독립 제품</span>
+        <!-- Core 3: DollView (span-4) -->
+        <div class="bento-slot reveal-on-scroll" data-cat="2d">
+          <article class="bento-card">
+            <div class="bento-top">
+              <span class="bento-cat"><span class="cat-dot cyan"></span>ALL-IN-ONE VIEWER</span>
+              <span class="bento-ver">개인·기업 무료</span>
+            </div>
+            <h3>DollView</h3>
+            <p>EXR·PSD·PDF·시퀀스(SQ)·4K HDR10 영상과 FBX/GLB 3D 모델을 더블클릭과 휠만으로 열람하는 고속 뷰어. Direct2D GPU 비교 슬라이드와 NVIDIA NVOF 5.0 실시간 프레임 보간을 지원합니다.</p>
+            <div class="bento-foot">
+              <div class="bento-links">
+                <a href="/tools/dollview.html">상세 소개 →</a>
+                <a class="muted-link" href="https://dollview.refboard.org/" target="_blank" rel="noopener">공식 사이트 ↗</a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Core 4: ReaPencil for Blender (span-4) -->
+        <div class="bento-slot reveal-on-scroll" data-cat="3d">
+          <article class="bento-card">
+            <div class="bento-top">
+              <span class="bento-cat"><span class="cat-dot violet"></span>BLENDER 4.4 · 4.5</span>
+              <span class="bento-ver">v0.28.19</span>
             </div>
             <h3>ReaPencil for Blender</h3>
-            <p class="suite-sub">노드 기반 GPU 라인 프리뷰 · F12 자동 합성 · 투명 라인 출력</p>
-            <p class="suite-desc">Blender 4.4·4.5용 독립 라인 렌더링 애드온입니다. Solid·재질 미리보기·EEVEE/Cycles 뷰에서 실시간 GPU 라인 프리뷰를 표시하고, F12 렌더 자동 합성, 투명 배경(PNG/RGBA) 라인 전용 출력, 거리별 굵기·알파 감소와 안전한 GitHub 인앱 업데이트를 지원합니다.</p>
-            <ul class="suite-specs">
-              <li>실시간 GPU 라인</li>
-              <li>F12 자동 합성</li>
-              <li>투명 RGBA 라인 출력</li>
-              <li>자동 백업 업데이트</li>
-            </ul>
-            <div class="suite-actions">
-              <a class="suite-link-primary" href="/tools/reapencil-blender.html">상세 소개 →</a>
-              <a class="suite-link-ghost" href="https://github.com/trackk81/rea-pencil-for-blender/releases" target="_blank" rel="noopener">GitHub 릴리스 ↗</a>
+            <p>Blender 전용 독립 노드 기반 라인 렌더링 애드온. 자유 시점 GPU 라인 프리뷰, F12 자동 합성, 투명 배경 PNG/RGBA 라인 출력과 재시작 안전 GitHub 자동 업데이트를 제공합니다.</p>
+            <div class="bento-foot">
+              <div class="bento-links">
+                <a href="/tools/reapencil-blender.html">상세 소개 →</a>
+                <a class="muted-link" href="https://github.com/trackk81/rea-pencil-for-blender/releases" target="_blank" rel="noopener">GitHub ↗</a>
+              </div>
             </div>
           </article>
         </div>
 
-        <!-- 5. rea_remesh -->
-        <div class="suite-card-wrap reveal-on-scroll" data-suite-cat="3d">
-          <article class="suite-card">
-            <div class="suite-card-top">
-              <span class="suite-badge emerald">Maya 2025 리토폴로지</span>
-              <span class="suite-ver">v2.7.0 · 단일 Python</span>
+        <!-- Core 5: rea_remesh (span-4) -->
+        <div class="bento-slot reveal-on-scroll" data-cat="3d">
+          <article class="bento-card">
+            <div class="bento-top">
+              <span class="bento-cat"><span class="cat-dot emerald"></span>MAYA 2025 RETOPOLOGY</span>
+              <span class="bento-ver">v2.7.0</span>
             </div>
             <h3>rea_remesh</h3>
-            <p class="suite-sub">크리즈 가이드 쿼드 리메시 · 크리즈 폴리시 · 전체 표면 프로젝션</p>
-            <p class="suite-desc">ZBrush나 외부 엔진 없이 Maya 2025 내장 <code>polyRetopo</code>와 Python API 2.0·NumPy만으로 동작하는 단일 스크립트(<code>rea_remesh.py</code>) 리토폴로지 도구입니다. 크리즈 엣지를 따르는 닫힌 루프 흐름, X 대칭, 백그라운드 연산 및 취소, Python API를 지원합니다.</p>
-            <ul class="suite-specs">
-              <li>단일 파일 설치</li>
-              <li>크리즈 가이드 루프</li>
-              <li>크리즈 폴리시</li>
-              <li>전체 프로젝션</li>
-            </ul>
-            <div class="suite-actions">
-              <a class="suite-link-primary" href="/tools/rea-remesh.html">상세 소개 →</a>
-              <a class="suite-link-ghost" href="https://github.com/trackk81/rea_remesh/releases/latest" target="_blank" rel="noopener">GitHub 릴리스 ↗</a>
+            <p>ZBrush 없이 단일 Python 파일 하나로 Maya 2025 안에서 크리즈 가이드 쿼드 리메시, 크리즈 폴리시, 전체 표면 프로젝션을 실행합니다. 백그라운드 취소와 Python API를 지원합니다.</p>
+            <div class="bento-foot">
+              <div class="bento-links">
+                <a href="/tools/rea-remesh.html">상세 소개 →</a>
+                <a class="muted-link" href="https://github.com/trackk81/rea_remesh/releases/latest" target="_blank" rel="noopener">GitHub ↗</a>
+              </div>
             </div>
           </article>
         </div>
 
-        <!-- 6. SenseBridge -->
-        <div class="suite-card-wrap reveal-on-scroll" data-suite-cat="util">
-          <article class="suite-card">
-            <div class="suite-card-top">
-              <span class="suite-badge amber">Windows 게이밍 유틸</span>
-              <span class="suite-ver">v0.1.8 · DualSense USB</span>
-            </div>
-            <h3>SenseBridge</h3>
-            <p class="suite-sub">게임별 DualSense 오디오 햅틱 &amp; 어댑티브 트리거 매니저</p>
-            <p class="suite-desc">Windows에서 USB DualSense·DualSense Edge의 오디오 햅틱과 L2/R2 어댑티브 트리거를 게임별 프로필로 자동 적용하는 유틸리티입니다. Steam 표지 자동 로드, 전면 게임 창 감지, <code>.sensebridge.json</code> 프리셋 공유, SHA-256 앱 내 업데이트를 지원합니다.</p>
-            <ul class="suite-specs">
-              <li>WASAPI + SDL3</li>
-              <li>전면 게임 자동 전환</li>
-              <li>프리셋 JSON 공유</li>
-              <li>한·영·일 UI</li>
-            </ul>
-            <div class="suite-actions">
-              <a class="suite-link-primary" href="/tools/utilities.html#sensebridge">상세 소개 →</a>
-              <a class="suite-link-ghost" href="https://github.com/trackk81/SenseBridge/releases" target="_blank" rel="noopener">GitHub 릴리스 ↗</a>
-            </div>
-          </article>
-        </div>
-
-        <!-- 7. Dev & Creative Labs -->
-        <div class="suite-card-wrap reveal-on-scroll" data-suite-cat="util">
-          <article class="suite-card">
-            <div class="suite-card-top">
-              <span class="suite-badge amber">개발 스킬 &amp; 실험작</span>
-              <span class="suite-ver">Python · JS</span>
-            </div>
-            <h3>gemini-collab &amp; Vesper</h3>
-            <p class="suite-sub">AI 코드 협업 스킬 &amp; 2.5D 브라우저 보스전 프로젝트</p>
-            <p class="suite-desc">Codex와 Antigravity CLI(Gemini)를 연동해 반례 검토와 테스트 검증을 자동화하는 <strong>gemini-collab</strong> 스킬, 그리고 웹 캔버스 기반 2.5D 보스전 실험작 <strong>은방울꽃 회랑 · Vesper</strong>까지 함께 공개하고 있습니다.</p>
-            <ul class="suite-specs">
-              <li>Codex × Gemini 리뷰</li>
-              <li>민감 정보 자동 차단</li>
-              <li>2.5D 브라우저 게임</li>
-            </ul>
-            <div class="suite-actions">
-              <a class="suite-link-primary" href="/tools/utilities.html#labs">상세 소개 →</a>
-              <a class="suite-link-ghost" href="https://github.com/trackk81/gemini-collab" target="_blank" rel="noopener">gemini-collab ↗</a>
-            </div>
-          </article>
+        <!-- Compact 3-Column Utility Strip (span-12) -->
+        <div class="bento-slot span-12 reveal-on-scroll" data-cat="util">
+          <div class="util-strip">
+            <a class="util-cell" href="/tools/utilities.html#sensebridge">
+              <span class="bento-cat"><span class="cat-dot amber"></span>WINDOWS · v0.1.8</span>
+              <h3>SenseBridge <span>→</span></h3>
+              <p>DualSense USB 오디오 햅틱(WASAPI+SDL3), 어댑티브 트리거, Steam 전면 게임 자동 프로필 &amp; 프리셋 공유.</p>
+            </a>
+            <a class="util-cell" href="/tools/utilities.html#labs">
+              <span class="bento-cat"><span class="cat-dot amber"></span>DEV SKILL · PYTHON</span>
+              <h3>gemini-collab <span>→</span></h3>
+              <p>Codex와 Google Antigravity CLI(Gemini)를 연결해 반례 코드 리뷰와 로컬 테스트 검증을 자동화하는 협업 스킬.</p>
+            </a>
+            <a class="util-cell" href="/tools/utilities.html#vesper">
+              <span class="bento-cat"><span class="cat-dot amber"></span>WEB LAB · 2.5D</span>
+              <h3>은방울꽃 회랑 · Vesper <span>→</span></h3>
+              <p>설치 없이 웹 브라우저에서 바로 체험하는 JavaScript 기반 2.5D 보스전 인터랙티브 프로젝트.</p>
+            </a>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- END-TO-END PIPELINE DIAGRAM -->
-    <section class="section-band" aria-labelledby="pipeline-heading">
-      <div class="section-head">
+    <!-- QUIET 4-STEP PIPELINE RAIL -->
+    <section class="band" aria-labelledby="pipeline-heading">
+      <div class="band-head">
         <div>
-          <p class="eyebrow">CONNECTED LOCAL WORKFLOW</p>
-          <h2 id="pipeline-heading">3D 모델링 · 라인 렌더 · 고속 검수 · 2D 마감까지 하나의 로컬 흐름</h2>
-          <p class="section-desc">refboard.org의 크리에이티브 도구들은 각각 독립 실행되지만, 실제 2D·3D 제작 파이프라인에서 서로의 출력을 바로 이어받을 수 있도록 설계했습니다.</p>
+          <p class="eyebrow">END-TO-END LOCAL PIPELINE</p>
+          <h2 id="pipeline-heading">3D 모델 정리부터 2D 최종 마감까지,<br>하나의 로컬 폴더 위에서.</h2>
+        </div>
+        <p class="band-desc">각 프로그램은 독립 실행되지만, 실무에서는 출력 파일이 자연스럽게 다음 단계로 이어지도록 설계했습니다.</p>
+      </div>
+      <div class="pipeline-rail">
+        <div class="pipeline-step">
+          <span class="step-idx">01 / TOPOLOGY</span>
+          <h3>rea_remesh</h3>
+          <p>Maya 2025에서 크리즈 가이드로 쿼드 루프를 정리하고 폴리시·표면 프로젝션으로 깔끔한 메시를 완성합니다.</p>
+        </div>
+        <div class="pipeline-step">
+          <span class="step-idx">02 / LINE RENDER</span>
+          <h3>ReaPencil</h3>
+          <p>Maya 또는 Blender 뷰포트에서 실시간 GPU/RTX 선과 면 쉐이딩을 다듬고 PNG·SVG·EPS 패스를 출력합니다.</p>
+        </div>
+        <div class="pipeline-step">
+          <span class="step-idx">03 / INSPECT</span>
+          <h3>DollView</h3>
+          <p>출력된 EXR·PSD·4K HDR10 영상과 3D 모델을 휠과 GPU 비교 슬라이드로 0.1초 단위로 검수·선별합니다.</p>
+        </div>
+        <div class="pipeline-step">
+          <span class="step-idx">04 / WORKSPACE</span>
+          <h3>amtool</h3>
+          <p>선별된 자료와 컷 파일, 개인 API AI 시안을 레퍼런스 보드 위에 모으고 오버레이 드로잉으로 마무리합니다.</p>
         </div>
       </div>
-      <div class="diagram-card">
-        <svg viewBox="0 0 920 200" role="img" aria-label="refboard.org 로컬 파이프라인: 1단계 rea_remesh 쿼드 토폴로지, 2단계 ReaPencil Maya와 Blender 라인 렌더링, 3단계 DollView EXR PSD 4K HDR 3D 고속 검수, 4단계 amtool 프로젝트 컷과 레퍼런스 보드 및 AI 시안 통합">
-          <rect x="10" y="24" width="206" height="152" rx="14" fill="#171b27" stroke="#34d399" stroke-opacity="0.5"/>
-          <text x="28" y="52" fill="#6ee7b7" font-size="11" font-weight="700" letter-spacing="1">01 · TOPOLOGY</text>
-          <text x="28" y="80" fill="#ffffff" font-size="17" font-weight="800">rea_remesh</text>
-          <text x="28" y="106" fill="#a8b0c4" font-size="12.5">• Maya 2025 쿼드 리메시</text>
-          <text x="28" y="128" fill="#a8b0c4" font-size="12.5">• 크리즈 가이드 루프 정리</text>
-          <text x="28" y="150" fill="#a8b0c4" font-size="12.5">• 폴리시 &amp; 표면 프로젝션</text>
-
-          <path d="M222 100 L244 100" stroke="#8da5ff" stroke-width="2"/>
-          <polygon points="244,95 253,100 244,105" fill="#8da5ff"/>
-
-          <rect x="255" y="24" width="206" height="152" rx="14" fill="#171b27" stroke="#a78bfa" stroke-opacity="0.55"/>
-          <text x="273" y="52" fill="#d8b4fe" font-size="11" font-weight="700" letter-spacing="1">02 · LINE RENDER</text>
-          <text x="273" y="80" fill="#ffffff" font-size="17" font-weight="800">ReaPencil</text>
-          <text x="273" y="106" fill="#a8b0c4" font-size="12.5">• Maya 2025 GPU/RTX 라인</text>
-          <text x="273" y="128" fill="#a8b0c4" font-size="12.5">• Blender 4.4/4.5 GPU 합성</text>
-          <text x="273" y="150" fill="#a8b0c4" font-size="12.5">• PNG · SVG · EPS 출력</text>
-
-          <path d="M467 100 L489 100" stroke="#8da5ff" stroke-width="2"/>
-          <polygon points="489,95 498,100 489,105" fill="#8da5ff"/>
-
-          <rect x="500" y="24" width="206" height="152" rx="14" fill="#171b27" stroke="#38bdf8" stroke-opacity="0.55"/>
-          <text x="518" y="52" fill="#7dd3fc" font-size="11" font-weight="700" letter-spacing="1">03 · INSPECT</text>
-          <text x="518" y="80" fill="#ffffff" font-size="17" font-weight="800">DollView</text>
-          <text x="518" y="106" fill="#a8b0c4" font-size="12.5">• EXR·PSD·SQ 고속 열람</text>
-          <text x="518" y="128" fill="#a8b0c4" font-size="12.5">• Direct2D GPU 비교 슬라이드</text>
-          <text x="518" y="150" fill="#a8b0c4" font-size="12.5">• 4K HDR10·NVOF·3D 뷰어</text>
-
-          <path d="M712 100 L734 100" stroke="#8da5ff" stroke-width="2"/>
-          <polygon points="734,95 743,100 734,105" fill="#8da5ff"/>
-
-          <rect x="745" y="24" width="165" height="152" rx="14" fill="#1b2238" stroke="#5d7eff" stroke-width="1.5"/>
-          <text x="761" y="52" fill="#a8bcff" font-size="11" font-weight="700" letter-spacing="1">04 · WORKSPACE</text>
-          <text x="761" y="80" fill="#ffffff" font-size="17" font-weight="800">amtool</text>
-          <text x="761" y="106" fill="#c2c9dc" font-size="12.5">• 컷별 PSD·보드 정리</text>
-          <text x="761" y="128" fill="#c2c9dc" font-size="12.5">• 오버레이 드로잉</text>
-          <text x="761" y="150" fill="#c2c9dc" font-size="12.5">• 개인 API AI 시안</text>
-        </svg>
-        <p class="diagram-caption">모든 단계가 외부 클라우드 업로드 없이 Windows 로컬 폴더와 사내 NAS 위에서 완결됩니다.</p>
-      </div>
     </section>
 
-    <section class="intro" id="features">
-      <p class="eyebrow">AMTOOL CORE HIGHLIGHTS</p>
-      <h2>창작에 필요한 것들이<br>가까이 있으면 좋으니까.</h2>
-      <div class="feature-grid">
-        <article>
-          <span class="feature-number">01 — CREATE</span>
-          <h3>생성에서 작업으로,<br>자연스럽게.</h3>
-          <p>개인 API 키로 AI 이미지와 영상을 생성하고, 결과를 프로젝트 또는 레퍼런스 보드로 끌어오세요. Gemini 요청 시 <code>store: false</code>를 명시해 불필요한 요청 로그 저장을 끕니다.</p>
-          <span class="tag">BYOK 개인 API 키 · 무료 앱</span>
-        </article>
-        <article>
-          <span class="feature-number">02 — ORGANIZE</span>
-          <h3>작업 파일이<br>제자리를 찾도록.</h3>
-          <p>프로젝트와 컷 단위로 파일을 관리하세요. Photoshop(<code>.psd</code>), Clip Studio, Krita(<code>.kra</code>)와 <code>.amboard</code>를 한곳에서 확인하고 바로 편집기로 이어갑니다.</p>
-          <span class="tag">프로젝트 · 컷 · 미리보기</span>
-        </article>
-        <article>
-          <span class="feature-number">03 — FOCUS</span>
-          <h3>레퍼런스는 곁에.<br>시선은 작업에.</h3>
-          <p>이미지와 영상을 배치하고 노트와 화살표로 연결하세요. 집중 모드·불투명도·클릭 통과로 그림 위에 레퍼런스를 겹쳐보고, 보드 이미지를 외부 앱으로 바로 복사·붙여넣기 할 수 있습니다.</p>
-          <span class="tag">오버레이 · 클릭 통과 · 좌표 링크</span>
-        </article>
-      </div>
-    </section>
-
-    <section class="migration">
-      <span class="migration-mark">R → AM</span>
-      <div>
-        <p class="eyebrow">REFBOARD, NOW PART OF AMTOOL &amp; SUITE</p>
-        <h2>레퍼런스 보드에서 크리에이터 도구 생태계로.</h2>
-        <p>RefBoard에서 시작한 로컬 우선 철학을 <strong>amtool</strong>, <strong>DollView</strong>, <strong>ReaPencil</strong>, <strong>rea_remesh</strong> 전반으로 확장했습니다. 기존 RefBoard 파일 형식의 자동 호환은 보장되지 않으므로 원본 파일과 이미지 폴더를 함께 보관해 주세요.</p>
-      </div>
-    </section>
-
-    <section class="workflow" id="workflow">
-      <div>
-        <p class="eyebrow">LESS SWITCHING. MORE MAKING.</p>
-        <h2>작업에 맞춰,<br>공간도 유연하게.</h2>
-        <p>모아둔 영감을 바로 곁에 두고,<br>떠오른 생각을 다음 작업으로 이어가세요.</p>
-      </div>
-      <div class="workflow-list">
-        <article>
-          <span>01</span>
-          <div>
-            <h3>곁에 두고 그리기</h3>
-            <p>불투명도와 항상 위, 클릭 통과를 함께 사용해 레퍼런스를 겹쳐보면서 아래 편집기에서 작업하세요.</p>
-          </div>
-        </article>
-        <article>
-          <span>02</span>
-          <div>
-            <h3>필요한 것만 남기기</h3>
-            <p>집중 모드로 보드에 몰입하고, 자주 쓰는 조작은 손에 익은 단축키로 바꾸세요.</p>
-          </div>
-        </article>
-        <article>
-          <span>03</span>
-          <div>
-            <h3>바로 그 자리로 돌아오기</h3>
-            <p>좌표 즐겨찾기로 원하는 위치를 다시 찾으세요. 보드 위치 링크(<code>/go/</code>)로 같은 NAS·공유 폴더에 접근하는 팀원에게 그 자리를 전달할 수도 있습니다.</p>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section class="home-guides" aria-labelledby="guides-heading">
-      <div class="home-guides-head">
+    <!-- STUDIO PRINCIPLES -->
+    <section class="band" aria-labelledby="principles-heading">
+      <div class="band-head">
         <div>
-          <p class="eyebrow">TECHNICAL GUIDES &amp; ARTICLES</p>
-          <h2 id="guides-heading">실전 워크플로우 가이드 &amp; 기술 아티클</h2>
+          <p class="eyebrow">DESIGN PRINCIPLES</p>
+          <h2 id="principles-heading">도구를 만들 때 지키는 세 가지 기준</h2>
         </div>
-        <a class="home-guides-more" href="/blog/">블로그 전체 보기 (12편) →</a>
       </div>
-      <div class="card-grid">
-        <a class="doc-card" href="/blog/maya-line-rendering-reapencil.html">
-          <span class="meta-pill violet">3D · Maya</span>
-          <h3>Maya 2025 카툰·라인 렌더링 실전 가이드: ReaPencil GPU/RTX부터 SVG·EPS 출력까지</h3>
-          <p>OpenGL/OpenCL·DXR 1.1 RTX 프리뷰, DLSS·FSR·XeSS 업스케일러, aiToon·UDIM 설정과 최종 CPU 벡터 출력을 정리했습니다.</p>
-          <div class="doc-card-foot"><span>2026.12.18 · 9분 읽기</span><span class="read-link">읽기 →</span></div>
-        </a>
-        <a class="doc-card" href="/blog/maya-quad-retopology-rearemesh.html">
-          <span class="meta-pill emerald">3D · 리토폴로지</span>
-          <h3>Maya 2025에서 ZBrush 없이 깨끗한 쿼드 리토폴로지 만들기 (rea_remesh)</h3>
-          <p>크리즈 가이드 루프 흐름, X 대칭, Adaptive Size, 크리즈 폴리시와 전체 표면 프로젝션으로 하이폴리 디테일을 복원하는 법.</p>
-          <div class="doc-card-foot"><span>2026.12.17 · 8분 읽기</span><span class="read-link">읽기 →</span></div>
-        </a>
-        <a class="doc-card" href="/guide.html">
-          <span class="meta-pill">공식 매뉴얼</span>
-          <h3>amtool 완벽 사용 가이드</h3>
-          <p>프로젝트·컷 폴더 정리, 오버레이 드로잉, 좌표 링크 공유, 개인 API 키 AI 생성 연결까지 단계별로 안내합니다.</p>
-          <div class="doc-card-foot"><span>2026.12 · 9분 읽기</span><span class="read-link">읽기 →</span></div>
-        </a>
-        <a class="doc-card" href="/blog/amtool-dollview-pipeline.html">
-          <span class="meta-pill cyan">생태계 파이프라인</span>
-          <h3>amtool + DollView로 완성하는 Windows 크리에이터 로컬 파이프라인</h3>
-          <p>EXR·PSD·4K HDR10 영상·3D 모델을 DollView로 검수하고 amtool 보드와 컷 폴더로 넘기는 2단계 로컬 제작 흐름.</p>
-          <div class="doc-card-foot"><span>2026.12.15 · 8분 읽기</span><span class="read-link">읽기 →</span></div>
-        </a>
-        <a class="doc-card" href="/blog/ai-generation-workflow.html">
-          <span class="meta-pill">AI · 파이프라인</span>
-          <h3>개인 API 키(BYOK) 기반 AI 이미지·영상 생성 파이프라인</h3>
-          <p>다운로드 폴더 혼잡을 없애고 시안 생성부터 레퍼런스 보드 비교, 컷 폴더 정리, 편집기 완성까지 연결하는 실전 전략.</p>
-          <div class="doc-card-foot"><span>2026.12.08 · 8분 읽기</span><span class="read-link">읽기 →</span></div>
-        </a>
-        <a class="doc-card" href="/blog/workflow-optimization.html">
-          <span class="meta-pill">워크플로우</span>
-          <h3>싱글·듀얼 모니터 오버레이 드로잉 세팅법</h3>
-          <p>불투명도·항상 위·클릭 통과와 집중 모드를 조합해 창 전환을 줄이는 모니터·액정 타블렛별 실무 세팅.</p>
-          <div class="doc-card-foot"><span>2026.11.09 · 7분 읽기</span><span class="read-link">읽기 →</span></div>
-        </a>
+      <div class="principles-grid">
+        <article>
+          <span class="step-idx">01 · LOCAL-FIRST</span>
+          <h3>내 디스크와 NAS가 기준입니다</h3>
+          <p>미공개 클라이언트 PSD, 사내 3D 메시, 레퍼런스를 외부 클라우드에 올리지 않습니다. amtool의 보드 위치 링크조차 경로와 좌표만 전달하며, Gemini 직접 API 요청에는 <code>store: false</code>를 기본 적용합니다.</p>
+        </article>
+        <article>
+          <span class="step-idx">02 · ZERO FRICTION</span>
+          <h3>쓰던 편집기 옆에 가볍게 얹습니다</h3>
+          <p>Photoshop, Clip Studio, Krita, Maya, Blender를 대체하려 하지 않습니다. 클릭 통과 오버레이, 단일 스크립트 리메시, 휠 단위 고속 뷰어로 작업 전환 비용만 걷어냅니다.</p>
+        </article>
+        <article>
+          <span class="step-idx">03 · TRANSPARENT</span>
+          <h3>검증 가능한 릴리스와 실무 문서</h3>
+          <p>GitHub 공식 릴리스에 SHA-256 체크섬과 변경 이력을 함께 제공하며, 실제 제작 현장에서 바로 적용할 수 있는 2D·3D 워크플로우 문서를 꾸준히 공개합니다.</p>
+        </article>
       </div>
     </section>
 
-    <section class="download-section" id="download">
-      <div>
-        <p class="eyebrow">START WITH LOCAL-FIRST TOOLS</p>
-        <h2>지금 Windows에서<br>무료로 시작해 보세요.</h2>
-        <p>amtool과 DollView, ReaPencil, rea_remesh, SenseBridge 모두 GitHub 공식 릴리스(SHA-256 체크섬 제공) 또는 Gumroad에서 바로 내려받을 수 있습니다.</p>
+    <!-- EDITORIAL MAGAZINE JOURNAL -->
+    <section class="band" aria-labelledby="journal-heading">
+      <div class="band-head">
+        <div>
+          <p class="eyebrow">TECHNICAL JOURNAL · 12 ARTICLES</p>
+          <h2 id="journal-heading">실전 워크플로우 가이드 &amp; 기술 아티클</h2>
+        </div>
+        <a class="text-arrow" href="/blog/">아티클 전체 보기 (12편) →</a>
       </div>
-      <div class="download-card">
-        <div class="download-meta"><span>AM TOOL · v2.6.32</span><span>WINDOWS x64 · FREE</span></div>
-        <h3>창작의 흐름을 이어가세요.</h3>
-        <a class="primary" href="https://github.com/trackk81/am-tool/releases/latest" target="_blank" rel="noopener">GitHub에서 amtool 다운로드 ↗</a>
-        <a class="secondary-btn" href="https://8553517708668.gumroad.com/l/fjymab" target="_blank" rel="noopener">Gumroad 페이지 보기 ↗</a>
-        <p>ZIP 전체 압축 해제 후 <code>amtool.exe</code> 실행 · <code>SHA256SUMS.txt</code> 검증 지원</p>
-        <p class="api-note">AM Tool 본체는 무료이며, 외부 AI 제공사 API 이용 요금만 별도로 적용됩니다.</p>
+
+      <div class="journal-split">
+        <a class="journal-featured" href="/blog/maya-line-rendering-reapencil.html">
+          <span class="meta-pill violet">FEATURED · 3D / MAYA 2025</span>
+          <h3>Maya 2025 카툰·애니메이션 라인 렌더링 실전 가이드: ReaPencil GPU/RTX부터 PNG·SVG·EPS 출력까지</h3>
+          <p>OpenGL/OpenCL과 DXR 1.1 RTX 프리뷰의 선택 기준, DLSS·FSR·XeSS 업스케일러, 라인셋·Merge Groups 계층 설계, v1.1.18의 Arnold U/V 램프·UDIM 점검과 벡터 후편집 파이프라인을 단계별로 정리했습니다.</p>
+          <div class="bento-foot" style="margin-top:auto;">
+            <span class="bento-meta-text">2026.12.18 · 9분 읽기</span>
+            <span class="text-arrow" style="color:var(--ink);">가이드 읽기 →</span>
+          </div>
+        </a>
+
+        <div class="journal-list">
+          <a class="journal-row" href="/blog/maya-quad-retopology-rearemesh.html">
+            <div>
+              <h3>Maya 2025에서 ZBrush 없이 깨끗한 쿼드 리토폴로지 만들기 (rea_remesh)</h3>
+              <p>크리즈 가이드 루프, X 대칭, 크리즈 폴리시와 전체 표면 프로젝션 4단계 실무 흐름</p>
+            </div>
+            <span class="journal-row-meta">2026.12.17</span>
+          </a>
+          <a class="journal-row" href="/guide.html">
+            <div>
+              <h3>amtool 완벽 사용 가이드 — 프로젝트 · 레퍼런스 보드 · AI 생성</h3>
+              <p>무료 설치부터 컷 폴더 구조, 오버레이 드로잉, 좌표 링크 등록까지 공식 매뉴얼</p>
+            </div>
+            <span class="journal-row-meta">OFFICIAL</span>
+          </a>
+          <a class="journal-row" href="/blog/amtool-dollview-pipeline.html">
+            <div>
+              <h3>amtool + DollView로 완성하는 Windows 크리에이터 로컬 파이프라인</h3>
+              <p>EXR·PSD·4K HDR10·3D 고속 검수에서 레퍼런스 보드와 컷 마감까지 연결하기</p>
+            </div>
+            <span class="journal-row-meta">2026.12.15</span>
+          </a>
+          <a class="journal-row" href="/blog/ai-generation-workflow.html">
+            <div>
+              <h3>개인 API 키(BYOK) 기반 AI 이미지·영상 생성 파이프라인</h3>
+              <p>다운로드 폴더 혼잡을 없애고 시안 비교·선별·편집기 후작업까지 한 화면에서 관리</p>
+            </div>
+            <span class="journal-row-meta">2026.12.08</span>
+          </a>
+          <a class="journal-row" href="/blog/workflow-optimization.html">
+            <div>
+              <h3>싱글·듀얼 모니터 오버레이 드로잉 세팅법 (불투명도·항상 위·클릭 통과)</h3>
+              <p>Alt+Tab 창 전환을 절반 이하로 줄이는 모니터·액정 타블렛별 실무 세팅</p>
+            </div>
+            <span class="journal-row-meta">2026.11.09</span>
+          </a>
+        </div>
       </div>
     </section>
 
-    <section class="faq" id="questions">
-      <div>
-        <h2>조금 더 알아보기.</h2>
-        <p style="color:var(--muted);font-size:14.5px;margin-top:8px;">3D 플러그인과 뷰어를 포함한 전체 질문은 <a href="/faq.html" style="color:#93adff;text-decoration:underline;">전체 FAQ 페이지</a>에서 확인할 수 있습니다.</p>
-      </div>
-      <div>
-        <details name="home-faq" open>
-          <summary>amtool은 무료인가요?</summary>
-          <p>네, AM Tool 본체는 무료로 사용할 수 있으며 GitHub 릴리스와 Gumroad를 통해 배포됩니다. 외부 AI 제공사를 연결해 이미지·영상을 생성할 때만 해당 제공사의 API 요금이 별도로 발생합니다.</p>
-        </details>
-        <details name="home-faq">
-          <summary>Maya용 ReaPencil과 Blender용 ReaPencil은 같은 제품인가요?</summary>
-          <p>아닙니다. <strong>ReaPencil for Maya</strong>는 Maya 2025(Windows x64)의 Viewport 2.0·DXR 1.1 RTX·CPU 렌더에 맞춘 플러그인이고, <strong>ReaPencil for Blender</strong>는 Blender 4.4·4.5용 독립 노드 기반 애드온입니다. 각 전용 페이지에서 설치와 지원 범위를 확인할 수 있습니다.</p>
-        </details>
-        <details name="home-faq">
-          <summary>rea_remesh를 쓰려면 ZBrush나 별도 플러그인이 필요한가요?</summary>
-          <p>필요하지 않습니다. <code>rea_remesh.py</code> 단일 Python 스크립트를 Maya 2025 사용자 스크립트 폴더에 복사하기만 하면 Maya 내장 <code>polyRetopo</code>와 Python API 2.0·NumPy로 바로 동작합니다.</p>
-        </details>
-        <details name="home-faq">
-          <summary>보드 위치 링크는 어떻게 공유하나요?</summary>
-          <p>amtool 보드에서 아이템을 우클릭해 좌표 주소를 복사하고 공유하세요. 받는 사람도 같은 NAS나 공유 폴더의 <code>.amboard</code> 및 이미지 폴더에 접근할 수 있어야 하며, 링크만으로 파일이 외부 서버에 업로드되지는 않습니다.</p>
-        </details>
-        <details name="home-faq">
-          <summary>DollView는 기업 업무용으로도 무료인가요?</summary>
-          <p>네, <a href="https://dollview.refboard.org/" style="color:#93adff;text-decoration:underline;">DollView</a>는 개인 및 기업 업무용 모두 무료로 제공되며, 모든 파일 처리는 사용자 로컬 PC에서만 수행됩니다.</p>
-        </details>
+    <!-- FAQ -->
+    <section class="band" id="questions" aria-labelledby="faq-heading">
+      <div class="faq-split">
+        <div>
+          <p class="eyebrow">QUESTIONS</p>
+          <h2 id="faq-heading">자주 묻는 질문</h2>
+          <p class="band-desc" style="margin-bottom:20px;">설치, 무료 배포, Maya·Blender 요구 사양, 로컬 데이터 보안에 대한 핵심 답변입니다.</p>
+          <a class="text-arrow" href="/faq.html">전체 FAQ 18개 보기 →</a>
+        </div>
+        <div>
+          <details name="home-faq" open>
+            <summary>amtool과 DollView는 무료인가요?</summary>
+            <p>네. AM Tool 본체는 무료로 사용할 수 있으며 GitHub 릴리스와 Gumroad를 통해 배포됩니다(외부 AI 제공사 API 호출 요금만 별도). DollView 역시 개인 및 기업 업무용 모두 무료입니다.</p>
+          </details>
+          <details name="home-faq">
+            <summary>ReaPencil for Maya와 ReaPencil for Blender는 어떤 차이가 있나요?</summary>
+            <p>두 프로그램은 별도 제품입니다. Maya 버전은 Maya 2025(Windows x64)의 Viewport 2.0·DXR 1.1 RTX·CPU 렌더(PNG·SVG·EPS)에 맞춰 개발되었고, Blender 버전은 Blender 4.4·4.5용 독립 노드 기반 GPU/CPU 애드온입니다.</p>
+          </details>
+          <details name="home-faq">
+            <summary>rea_remesh 실행에 ZBrush나 별도 플러그인이 필요한가요?</summary>
+            <p>필요하지 않습니다. <code>rea_remesh.py</code> 단일 스크립트를 Maya 2025 스크립트 폴더에 복사하면 내장 <code>polyRetopo</code>와 Python API 2.0·NumPy만으로 동작합니다.</p>
+          </details>
+          <details name="home-faq">
+            <summary>보드 위치 링크를 공유하면 파일이 외부 서버로 올라가나요?</summary>
+            <p>올라가지 않습니다. 링크의 해시 구간에는 보드 파일 경로와 좌표만 담겨 브라우저에서 직접 <code>amtool://</code>로 전달되며, 같은 NAS나 공유 폴더에 접근 권한이 있는 팀원만 보드를 열 수 있습니다.</p>
+          </details>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer>
-    <a class="brand" href="/">refboard<span>· amtool &amp; tools</span></a>
-    <nav class="footer-links" aria-label="하단 메뉴">
-      <a href="/tools/">프로그램</a>
-      <a href="/guide.html">가이드</a>
-      <a href="/blog/">블로그</a>
-      <a href="/faq.html">FAQ</a>
-      <a href="/changelog.html">업데이트</a>
-      <a href="https://dollview.refboard.org/">DollView</a>
-      <a href="/about.html">소개</a>
-      <a href="/contact.html">문의</a>
-      <a href="/privacy.html">개인정보처리방침</a>
-      <a href="/terms.html">이용약관</a>
-      <a href="/disclaimer.html">면책공고</a>
-    </nav>
-    <span>© 2026 refboard.org · trackk81</span>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="/"><img src="/media/app-icon.png" alt="refboard 로고" width="24" height="24">refboard</a>
+        <p>Windows 크리에이터와 3D 아티스트를 위한 로컬 우선 워크스페이스, 뷰어, Maya·Blender 플러그인 및 실전 워크플로우 문서 허브.</p>
+      </div>
+      <div class="footer-col">
+        <h4>프로그램</h4>
+        <ul>
+          <li><a href="/tools/">전체 프로그램 비교</a></li>
+          <li><a href="/guide.html">amtool (v2.6.32)</a></li>
+          <li><a href="/tools/dollview.html">DollView 뷰어</a></li>
+          <li><a href="/tools/reapencil-maya.html">ReaPencil for Maya</a></li>
+          <li><a href="/tools/reapencil-blender.html">ReaPencil for Blender</a></li>
+          <li><a href="/tools/rea-remesh.html">rea_remesh (Maya)</a></li>
+          <li><a href="/tools/utilities.html">SenseBridge · 유틸리티</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>문서 &amp; 블로그</h4>
+        <ul>
+          <li><a href="/blog/">기술 블로그 (12편)</a></li>
+          <li><a href="/blog/maya-line-rendering-reapencil.html">Maya 라인 렌더링 가이드</a></li>
+          <li><a href="/blog/maya-quad-retopology-rearemesh.html">Maya 쿼드 리토폴로지</a></li>
+          <li><a href="/blog/amtool-dollview-pipeline.html">amtool + DollView 파이프라인</a></li>
+          <li><a href="/faq.html">자주 묻는 질문 (FAQ)</a></li>
+          <li><a href="/changelog.html">업데이트 기록</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>정보 &amp; 정책</h4>
+        <ul>
+          <li><a href="/about.html">소개</a></li>
+          <li><a href="/contact.html">문의 및 기술 지원</a></li>
+          <li><a href="/privacy.html">개인정보처리방침</a></li>
+          <li><a href="/terms.html">이용약관</a></li>
+          <li><a href="/disclaimer.html">면책공고</a></li>
+          <li><a href="https://github.com/trackk81" target="_blank" rel="noopener">GitHub (@trackk81) ↗</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 refboard.org · trackk81</span>
+      <span>Local-First Creative &amp; 3D Tools for Windows</span>
+    </div>
   </footer>
-
-  <script>
-    (function () {
-      const buttons = document.querySelectorAll('[data-suite-filter]');
-      const cards = document.querySelectorAll('#suiteGrid [data-suite-cat]');
-      buttons.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          const target = btn.getAttribute('data-suite-filter');
-          buttons.forEach(function (b) {
-            const active = b === btn;
-            b.classList.toggle('is-active', active);
-            b.setAttribute('aria-pressed', active ? 'true' : 'false');
-          });
-          cards.forEach(function (card) {
-            const match = target === 'all' || card.getAttribute('data-suite-cat') === target;
-            card.hidden = !match;
-          });
-        });
-      });
-    })();
-  </script>
 </body>
 </html>
